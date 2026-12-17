@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /app/
+Disallow: /admin/
+Disallow: /design-system
+
+Sitemap: https://lumora.example/sitemap.xml

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Clean paths: serve the app with a history-API router (BrowserRouter) + SPA fallback in production. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://lumora.example/</loc></url>
+  <url><loc>https://lumora.example/features</loc></url>
+  <url><loc>https://lumora.example/features/photo-editor</loc></url>
+  <url><loc>https://lumora.example/features/collage-maker</loc></url>
+  <url><loc>https://lumora.example/features/video-editor</loc></url>
+  <url><loc>https://lumora.example/features/resize</loc></url>
+  <url><loc>https://lumora.example/features/filters</loc></url>
+  <url><loc>https://lumora.example/features/retouch</loc></url>
+  <url><loc>https://lumora.example/features/background-remover</loc></url>
+  <url><loc>https://lumora.example/features/ai-tools</loc></url>
+  <url><loc>https://lumora.example/templates</loc></url>
+  <url><loc>https://lumora.example/pricing</loc></url>
+  <url><loc>https://lumora.example/download</loc></url>
+  <url><loc>https://lumora.example/blog</loc></url>
+  <url><loc>https://lumora.example/about</loc></url>
+  <url><loc>https://lumora.example/careers</loc></url>
+  <url><loc>https://lumora.example/press</loc></url>
+  <url><loc>https://lumora.example/contact</loc></url>
+  <url><loc>https://lumora.example/help</loc></url>
+  <url><loc>https://lumora.example/faq</loc></url>
+  <url><loc>https://lumora.example/changelog</loc></url>
+  <url><loc>https://lumora.example/roadmap</loc></url>
+  <url><loc>https://lumora.example/community</loc></url>
+  <url><loc>https://lumora.example/creators</loc></url>
+  <url><loc>https://lumora.example/affiliates</loc></url>
+  <url><loc>https://lumora.example/enterprise</loc></url>
+  <url><loc>https://lumora.example/status</loc></url>
+  <url><loc>https://lumora.example/legal/privacy</loc></url>
+  <url><loc>https://lumora.example/legal/terms</loc></url>
+  <url><loc>https://lumora.example/legal/cookies</loc></url>
+  <url><loc>https://lumora.example/legal/dmca</loc></url>
+  <url><loc>https://lumora.example/legal/accessibility</loc></url>
+  <url><loc>https://lumora.example/login</loc></url>
+  <url><loc>https://lumora.example/signup</loc></url>
+  <url><loc>https://lumora.example/blog/edit-photos-like-a-pro-in-five-minutes</loc></url>
+  <url><loc>https://lumora.example/blog/the-complete-guide-to-social-media-image-sizes</loc></url>
+  <url><loc>https://lumora.example/blog/color-theory-for-everyday-creators</loc></url>
+  <url><loc>https://lumora.example/blog/how-to-build-a-photo-collage-that-tells-a-story</loc></url>
+  <url><loc>https://lumora.example/blog/retouching-portraits-without-the-plastic-look</loc></url>
+  <url><loc>https://lumora.example/blog/plan-a-month-of-content-in-one-afternoon</loc></url>
+  <url><loc>https://lumora.example/blog/accessible-design-is-better-design</loc></url>
+  <url><loc>https://lumora.example/blog/whats-new-in-the-autumn-release</loc></url>
+</urlset>
