@@ -72,7 +72,6 @@ export function Login() {
         {err && <p role="alert" className="text-sm text-danger">{err}</p>}
         <div className="flex justify-end"><Link to="/forgot-password" className="text-sm font-semibold text-brand hover:underline">Forgot password?</Link></div>
         <Button type="submit" size="lg" className="w-full" loading={isSubmitting}>Log in</Button>
-        <Button type="button" variant="secondary" className="w-full" onClick={async () => { await signIn("demo@lumora.example", "demo"); nav(from); }}>Continue with demo account</Button>
       </form>
     </AuthShell>
   );
