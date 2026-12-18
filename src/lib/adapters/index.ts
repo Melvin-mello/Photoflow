@@ -7,7 +7,8 @@ import type { Adapters } from "./types";
 import { mockAI } from "./mock/ai";
 import { supabaseAuth, supabaseUsers } from "./supabase/account";
 import { mockAnalytics, mockBilling, mockContact, mockNotifications, mockScheduler, mockTeam } from "./mock/business";
-import { mockBlog, mockComments, mockTemplates } from "./mock/content";
+import { mockBlog, mockComments } from "./mock/content";
+import { supabaseTemplates } from "./supabase/templates";
 import { supabaseProjects } from "./supabase/projects";
 import { supabaseAssets } from "./supabase/assets";
 
@@ -16,7 +17,7 @@ export const adapters: Adapters = {
   users: supabaseUsers,
   projects: supabaseProjects,
   assets: supabaseAssets,
-  templates: mockTemplates,
+  templates: supabaseTemplates,
   blog: mockBlog,
   comments: mockComments,
   team: mockTeam,
