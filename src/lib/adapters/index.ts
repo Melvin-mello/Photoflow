@@ -5,14 +5,14 @@
  */
 import type { Adapters } from "./types";
 import { mockAI } from "./mock/ai";
-import { mockAuth, mockUsers } from "./mock/account";
+import { supabaseAuth, supabaseUsers } from "./supabase/account";
 import { mockAnalytics, mockBilling, mockContact, mockNotifications, mockScheduler, mockTeam } from "./mock/business";
 import { mockBlog, mockComments, mockTemplates } from "./mock/content";
 import { mockAssets, mockProjects } from "./mock/projects";
 
 export const adapters: Adapters = {
-  auth: mockAuth,
-  users: mockUsers,
+  auth: supabaseAuth,
+  users: supabaseUsers,
   projects: mockProjects,
   assets: mockAssets,
   templates: mockTemplates,
