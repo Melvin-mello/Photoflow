@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Bookmark, Plus, Trash2, Upload, X } from "lucide-react";
 import { adapters } from "@/lib/adapters";
-import { getBrandKit, saveBrandKit, type BrandKit } from "@/lib/adapters/brandKit";
+import { defaultBrandKit, getBrandKit, saveBrandKit, type BrandKit } from "@/lib/adapters/brandKit";
 import type { Asset } from "@/lib/adapters/types";
 import { FILTERS } from "@/lib/editor/filterDefs";
 import { FONTS } from "@/lib/editor/stickers";
@@ -61,9 +61,10 @@ export function Assets() {
 export function BrandKitPage() {
   useSeo({ title: "Brand kit", path: "app/brand-kit", noindex: true });
   const { toast } = useToast();
-  const [kit, setKit] = useState<BrandKit>(getBrandKit);
+  const [kit, setKit] = useState<BrandKit>(defaultBrandKit);
+  useEffect(() => { void getBrandKit().then(setKit); }, []);
   const [color, setColor] = useState("#5b3df5");
-  const update = (k: BrandKit) => { setKit(k); saveBrandKit(k); };
+  const update = (k: BrandKit) => { setKit(k); saveBrandKit(k).catch((e) => toast(e instanceof Error ? e.message : "Could not save")); };
   return (
     <div className="mx-auto max-w-4xl space-y-6">
       <div><h1 className="text-3xl font-extrabold">Brand kit</h1><p className="text-muted">Auto-apply your logos, colours and fonts from the editor's AI panel.</p></div>

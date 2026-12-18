@@ -71,7 +71,7 @@ export function AIPanel() {
   };
 
   const autoBrand = async () => {
-    const kit = getBrandKit();
+    const kit = await getBrandKit();
     const bgHex = doc.background.kind === "color" ? doc.background.color : "#ffffff";
     const ink = kit.colors.slice().sort((a, b) => contrastRatio(hexToRgb(b), hexToRgb(bgHex)) - contrastRatio(hexToRgb(a), hexToRgb(bgHex)))[0] ?? readableOn(bgHex);
     let firstText = true;
@@ -142,8 +142,8 @@ export function AIPanel() {
       {tab === "brand" && (
         <Section title="Brand kit"><p className="text-xs text-muted">Restyle this design with your brand colours and fonts, and drop in your logo.</p>
           <button type="button" className={cn(btn, "w-full !bg-brand !text-brand-fg")} onClick={() => void autoBrand()}>Auto-apply brand kit</button>
-          <button type="button" className={cn(btn, "w-full")} disabled={!img} onClick={() => { if (!img) return; const k = getBrandKit(); saveBrandKit({ ...k, styles: [...k.styles, { id: `s${Date.now()}`, name: `Style ${k.styles.length + 1}`, filterId: img.filter.id, color: palette[0] ?? "#5b3df5" }] }); toast("Saved to brand kit"); }}>Save this photo's look as a style</button>
-          <button type="button" className={cn(btn, "w-full")} onClick={() => { const k = getBrandKit(); const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="${k.colors[0]}"/><circle cx="50" cy="50" r="18" fill="none" stroke="#fff" stroke-width="9"/></svg>`; st.addLayer(createStickerLayer(svg, "Brand mark", doc.width, doc.height)); }}>Add brand mark sticker</button></Section>
+          <button type="button" className={cn(btn, "w-full")} disabled={!img} onClick={async () => { if (!img) return; const k = await getBrandKit(); await saveBrandKit({ ...k, styles: [...k.styles, { id: `s${Date.now()}`, name: `Style ${k.styles.length + 1}`, filterId: img.filter.id, color: palette[0] ?? "#5b3df5" }] }); toast("Saved to brand kit"); }}>Save this photo's look as a style</button>
+          <button type="button" className={cn(btn, "w-full")} onClick={async () => { const k = await getBrandKit(); const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="${k.colors[0]}"/><circle cx="50" cy="50" r="18" fill="none" stroke="#fff" stroke-width="9"/></svg>`; st.addLayer(createStickerLayer(svg, "Brand mark", doc.width, doc.height)); }}>Add brand mark sticker</button></Section>
       )}
       {tab === "upscale" && (
         !img ? <NeedPhoto /> : <Section title="Upscale & denoise">
