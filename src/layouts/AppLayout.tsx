@@ -58,7 +58,7 @@ export function AppLayout() {
         </header>
         <main id="app-main" tabIndex={-1} className="flex-1 px-4 py-6 pb-24 sm:px-8 lg:pb-10"><Outlet /></main>
         <nav aria-label="App navigation" className="fixed inset-x-0 bottom-0 z-30 flex justify-around border-t border-line bg-surface/95 px-2 py-1.5 backdrop-blur lg:hidden">
-          {NAV.filter((n) => ["/app", "/app/projects", "/app/assets", "/app/schedule", "/app/settings/profile"].includes(n.to)).map((n) => <NavLink key={n.to} to={n.to} end={n.end} className={({ isActive }) => cn("flex flex-col items-center gap-0.5 rounded-xl px-3 py-1.5 text-[11px] font-semibold", isActive ? "text-brand" : "text-muted")}><n.icon className="h-5 w-5" aria-hidden />{n.label.split(" ")[0]}</NavLink>)}
+          {NAV.filter((n) => ["/app", "/app/projects", "/app/assets", "/app/brand-kit", "/app/schedule", "/app/settings/profile"].includes(n.to)).map((n) => <NavLink key={n.to} to={n.to} end={n.end} className={({ isActive }) => cn("flex flex-col items-center gap-0.5 rounded-xl px-3 py-1.5 text-[11px] font-semibold", isActive ? "text-brand" : "text-muted")}><n.icon className="h-5 w-5" aria-hidden />{n.label.split(" ")[0]}</NavLink>)}
         </nav>
       </div>
       <NewDesignModal open={newOpen} onClose={() => setNewOpen(false)} />
