@@ -59,14 +59,14 @@ export function Templates() {
       <PageHero eyebrow="Templates" title="Find a starting point in seconds" body="Search the way you think: try “birthday story pink minimal”.">
         <div className="relative w-full max-w-xl">
           <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted" aria-hidden />
-          <input type="search" aria-label="Search templates" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="birthday story pink minimal" className="h-13 w-full rounded-full border border-line bg-surface pl-12 pr-5 text-base shadow-soft" />
+          <input type="search" aria-label="Search templates" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="birthday story pink minimal" className="h-13 w-full rounded-full border-2 border-line bg-surface pl-12 pr-5 text-base shadow-soft" />
         </div>
       </PageHero>
       <Section className="pt-10">
         <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
           <div role="group" aria-label="Filter by category" className="no-scrollbar flex gap-2 overflow-x-auto">
             {["All", ...(cats ?? [])].map((c) => (
-              <button key={c} type="button" aria-pressed={category === c} onClick={() => setCategory(c)} className={cn("shrink-0 rounded-full border px-4 py-2 text-sm font-semibold transition", category === c ? "border-brand bg-brand text-brand-fg" : "border-line bg-surface hover:bg-surface-2")}>{c}</button>
+              <button key={c} type="button" aria-pressed={category === c} onClick={() => setCategory(c)} className={cn("shrink-0 rounded-full border px-4 py-2 text-sm font-semibold transition", category === c ? "border-ref-ink bg-ref-pink text-ref-ink contrast:border-line contrast:bg-brand contrast:text-brand-fg" : "border-line bg-surface hover:bg-surface-2")}>{c}</button>
             ))}
           </div>
           <label className="flex items-center gap-2 text-sm font-medium">Sort
@@ -110,10 +110,10 @@ export function TemplateDetail() {
       <Section className="pb-10">
         <nav aria-label="Breadcrumb" className="mb-6 text-sm text-muted"><Link to="/templates" className="hover:underline">Templates</Link> / {t.category} / <span className="text-fg">{t.name}</span></nav>
         <div className="grid gap-10 lg:grid-cols-[minmax(0,420px)_1fr]">
-          <div className="mx-auto w-full max-w-md overflow-hidden rounded-3xl border border-line bg-surface-2 shadow-lift"><DocThumb doc={t.doc} width={520} alt={`${t.name} preview`} /></div>
+          <div className="mx-auto w-full max-w-md overflow-hidden rounded-3xl border-[3px] border-line bg-surface-2 shadow-lift"><DocThumb doc={t.doc} width={520} alt={`${t.name} preview`} /></div>
           <div>
             <div className="flex flex-wrap gap-2">{t.premium ? <Badge><Crown className="h-3 w-3" aria-hidden /> Pro template</Badge> : <Badge tone="success">Free</Badge>}<Badge tone="neutral">{t.platform}</Badge></div>
-            <h1 className="mt-3 text-4xl font-extrabold">{t.name}</h1>
+            <h1 className="mt-3 font-display text-4xl font-normal uppercase tracking-[-1px]">{t.name}</h1>
             <p className="mt-3 text-lg text-muted">{t.width}×{t.height}px · fully editable text, colours and photos. Resize to any platform with Magic Resize.</p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Button size="lg" variant="gradient" onClick={() => nav(`/app/editor/new?template=${t.slug}`)}>Use this template</Button>

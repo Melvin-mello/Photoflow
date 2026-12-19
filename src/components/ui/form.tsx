@@ -2,7 +2,7 @@ import { forwardRef, useId, type InputHTMLAttributes, type ReactNode, type Selec
 import { cn } from "@/utils/cn";
 
 const fieldBase =
-  "w-full rounded-xl border border-line bg-surface px-3.5 text-sm text-fg placeholder:text-muted/80 transition focus-visible:border-brand disabled:opacity-60";
+  "w-full rounded-xl border-2 border-line bg-surface px-3.5 text-sm font-medium text-fg placeholder:text-muted shadow-soft transition-colors disabled:opacity-60";
 
 interface FieldProps {
   label: string;
@@ -17,7 +17,7 @@ export function Field({ label, error, hint, children, className }: FieldProps) {
   const msgId = `${id}-msg`;
   return (
     <div className={cn("space-y-1.5", className)}>
-      <label htmlFor={id} className="block text-sm font-semibold">
+      <label htmlFor={id} className="block text-sm font-extrabold">
         {label}
       </label>
       {children({ id, describedBy: error || hint ? msgId : undefined, invalid: Boolean(error) })}
@@ -101,7 +101,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
 /** Compact, label-less select for dense toolbars (always pass aria-label). */
 export function MiniSelect({ className, children, ...rest }: SelectHTMLAttributes<HTMLSelectElement>) {
   return (
-    <select className={cn("h-9 rounded-lg border border-line bg-surface px-2 text-sm", className)} {...rest}>
+    <select className={cn("h-9 rounded-lg border-2 border-line bg-surface px-2 text-sm font-bold text-fg", className)} {...rest}>
       {children}
     </select>
   );
@@ -120,7 +120,7 @@ export function Switch({ checked, onChange, label, description, className }: Swi
   return (
     <div className={cn("flex items-center justify-between gap-4", className)}>
       <div className="min-w-0">
-        <label htmlFor={id} className="block cursor-pointer text-sm font-semibold">
+        <label htmlFor={id} className="block cursor-pointer text-sm font-extrabold">
           {label}
         </label>
         {description && <p className="text-xs text-muted">{description}</p>}
@@ -131,9 +131,9 @@ export function Switch({ checked, onChange, label, description, className }: Swi
         type="button"
         aria-checked={checked}
         onClick={() => onChange(!checked)}
-        className={cn("relative h-6 w-11 shrink-0 rounded-full transition", checked ? "bg-brand" : "bg-line")}
+        className={cn("relative h-6 w-11 shrink-0 rounded-full ring-2 ring-line transition-colors", checked ? "bg-ref-green" : "bg-ref-ink")}
       >
-        <span className={cn("absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform", checked && "translate-x-5")} />
+        <span className={cn("absolute left-0.5 top-0.5 h-5 w-5 rounded-full transition-transform duration-250", checked ? "translate-x-5 bg-ref-ink" : "bg-white")} />
       </button>
     </div>
   );
@@ -141,8 +141,8 @@ export function Switch({ checked, onChange, label, description, className }: Swi
 
 export function Checkbox({ label, className, ...rest }: InputHTMLAttributes<HTMLInputElement> & { label: ReactNode }) {
   return (
-    <label className={cn("flex cursor-pointer items-start gap-2.5 text-sm", className)}>
-      <input type="checkbox" className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--c-brand)]" {...rest} />
+    <label className={cn("flex cursor-pointer items-start gap-2.5 text-sm font-medium", className)}>
+      <input type="checkbox" className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--c-ink)]" {...rest} />
       <span>{label}</span>
     </label>
   );

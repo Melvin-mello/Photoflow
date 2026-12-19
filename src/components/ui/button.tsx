@@ -7,24 +7,25 @@ export type ButtonVariant = "primary" | "gradient" | "secondary" | "outline" | "
 export type ButtonSize = "sm" | "md" | "lg" | "icon";
 
 const variants: Record<ButtonVariant, string> = {
-  primary: "bg-brand text-brand-fg hover:opacity-90 shadow-soft",
-  gradient: "bg-brand-gradient hover:brightness-110 shadow-lift",
-  secondary: "bg-surface-2 text-fg hover:bg-line/60",
-  outline: "border border-line bg-surface text-fg hover:bg-surface-2",
-  ghost: "text-fg hover:bg-surface-2",
-  danger: "bg-danger text-white hover:opacity-90",
+  primary: "ui-button-solid bg-brand text-brand-fg",
+  gradient: "ui-button-solid bg-brand text-brand-fg",
+  secondary: "ui-button-solid bg-ref-yellow text-ref-ink",
+  outline: "ui-button-solid bg-surface text-fg",
+  ghost: "text-fg hover:bg-ref-green hover:text-ref-ink",
+  danger: "ui-button-solid bg-danger text-white dark:text-ref-ink contrast:text-ref-ink",
 };
 const sizes: Record<ButtonSize, string> = {
-  sm: "h-9 px-3.5 text-sm gap-1.5",
-  md: "h-11 px-5 text-sm gap-2",
-  lg: "h-13 px-7 text-base gap-2",
-  icon: "h-10 w-10 justify-center",
+  sm: "min-h-10 px-4 py-2 text-xs gap-1.5",
+  md: "min-h-[50px] px-5 py-3 text-sm gap-2 sm:px-[25px]",
+  lg: "min-h-[60px] px-6 py-4 text-base gap-2 sm:px-[35px]",
+  icon: "h-10 w-10 shrink-0 justify-center",
 };
 
 export const buttonStyles = (variant: ButtonVariant = "primary", size: ButtonSize = "md", className?: string): string =>
   cn(
-    "inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-full font-semibold transition",
-    "active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50",
+    "inline-flex min-w-0 max-w-full items-center justify-center whitespace-normal rounded-full text-center font-sans font-extrabold [overflow-wrap:anywhere]",
+    "uppercase tracking-[1.3px] leading-[1.2] transition-colors",
+    "disabled:pointer-events-none disabled:opacity-50",
     variants[variant],
     sizes[size],
     className,

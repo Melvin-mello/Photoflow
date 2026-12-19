@@ -23,7 +23,7 @@ export function Logo({ className, to = "/" }: { className?: string; to?: string 
   return (
     <Link to={to} aria-label={`${BRAND.name} home`} className={cn("inline-flex items-center gap-2.5", className)}>
       <LogoMark />
-      <span className="font-display text-xl font-extrabold tracking-tight">{BRAND.name}</span>
+      <span className="font-sans text-xl font-extrabold tracking-tight">{BRAND.name}</span>
     </Link>
   );
 }

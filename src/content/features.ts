@@ -7,7 +7,7 @@ export interface FeatureDef {
 
 export const FEATURES: FeatureDef[] = [
   {
-    slug: "photo-editor", title: "Photo editor", short: "Pro-grade adjustments, curves and a fast canvas.", icon: SlidersHorizontal, hue: "from-violet-500 to-fuchsia-500",
+    slug: "photo-editor", title: "Photo editor", short: "Pro-grade adjustments, curves and a fast canvas.", icon: SlidersHorizontal, hue: "bg-ref-pink",
     headline: "Edit with precision. Finish in seconds.",
     body: "Seventeen adjustment controls, curves, an HSL mixer and non-destructive layers — wrapped in an interface that stays out of your way.",
     bullets: [
@@ -22,7 +22,7 @@ export const FEATURES: FeatureDef[] = [
     faqs: [{ q: "Are edits destructive?", a: "Never. Your original photo is kept and every adjustment can be changed or reset at any time." }, { q: "What formats can I import?", a: "PNG, JPG, WebP and GIF up to 25 MB, plus paste from clipboard, URL and camera." }],
   },
   {
-    slug: "collage-maker", title: "Collage maker", short: "100+ layouts with adjustable gutters and corners.", icon: LayoutGrid, hue: "from-pink-500 to-orange-400",
+    slug: "collage-maker", title: "Collage maker", short: "100+ layouts with adjustable gutters and corners.", icon: LayoutGrid, hue: "bg-ref-yellow",
     headline: "Turn many photos into one story.",
     body: "Pick from over a hundred procedural grid layouts, drag photos between cells, round the corners and tune the gutter until it feels just right.",
     bullets: [
@@ -37,7 +37,7 @@ export const FEATURES: FeatureDef[] = [
     faqs: [{ q: "How many photos can I add?", a: "Up to nine per layout in the free plan and twelve in Pro." }],
   },
   {
-    slug: "video-editor", title: "Video editor", short: "Trim, split, speed, text and music in the browser.", icon: Film, hue: "from-sky-500 to-indigo-500",
+    slug: "video-editor", title: "Video editor", short: "Trim, split, speed, text and music in the browser.", icon: Film, hue: "bg-ref-purple",
     headline: "Short-form video, no downloads.",
     body: "Trim and split clips, change speed, add text overlays and a music track, then export — all locally in your browser.",
     bullets: [
@@ -52,7 +52,7 @@ export const FEATURES: FeatureDef[] = [
     faqs: [{ q: "Which format is exported?", a: "The demo build records WebM in-browser. Connect the FFmpeg adapter to export H.264 MP4." }],
   },
   {
-    slug: "resize", title: "Social resizer", short: "One design, every platform size — instantly.", icon: Crop, hue: "from-emerald-500 to-teal-400",
+    slug: "resize", title: "Social resizer", short: "One design, every platform size — instantly.", icon: Crop, hue: "bg-ref-green",
     headline: "Design once. Post everywhere.",
     body: "Magic Resize re-flows your layout to Instagram, TikTok, YouTube, Pinterest, LinkedIn and more — then exports them all as a ZIP.",
     bullets: [
@@ -67,7 +67,7 @@ export const FEATURES: FeatureDef[] = [
     faqs: [{ q: "Does resizing distort my photos?", a: "No. Photos are re-cropped with cover fit and you can adjust the focus point per size." }],
   },
   {
-    slug: "filters", title: "Filters", short: "48 original looks with an intensity slider.", icon: Palette, hue: "from-amber-400 to-rose-500",
+    slug: "filters", title: "Filters", short: "48 original looks with an intensity slider.", icon: Palette, hue: "bg-ref-orange",
     headline: "Looks that feel like yours.",
     body: "Our filters are built from real colour science, grouped by mood, and always adjustable — scale any look from subtle to bold.",
     bullets: [
@@ -82,7 +82,7 @@ export const FEATURES: FeatureDef[] = [
     faqs: [{ q: "Can I create my own filter?", a: "Save any combination of adjustments as a style in your Brand Kit." }],
   },
   {
-    slug: "retouch", title: "Retouch", short: "Skin, blemishes, teeth, eyes and red-eye.", icon: Smile, hue: "from-rose-400 to-pink-600",
+    slug: "retouch", title: "Retouch", short: "Skin, blemishes, teeth, eyes and red-eye.", icon: Smile, hue: "bg-ref-pink",
     headline: "Natural-looking portrait polish.",
     body: "Gentle skin smoothing limited to skin tones, plus brushes for blemishes, teeth whitening, eye brightening and red-eye correction.",
     bullets: [
@@ -97,7 +97,7 @@ export const FEATURES: FeatureDef[] = [
     faqs: [{ q: "Is retouching reversible?", a: "Yes. Strokes are stored as editable data, so you can undo or clear them at any time." }],
   },
   {
-    slug: "background-remover", title: "Background remover", short: "Cut out subjects and replace the backdrop.", icon: Scissors, hue: "from-cyan-500 to-blue-600",
+    slug: "background-remover", title: "Background remover", short: "Cut out subjects and replace the backdrop.", icon: Scissors, hue: "bg-ref-green",
     headline: "Cutouts without the scissors.",
     body: "Remove a background in one click, feather the edges, and swap in a colour, gradient, image or blur.",
     bullets: [
@@ -112,7 +112,7 @@ export const FEATURES: FeatureDef[] = [
     faqs: [{ q: "Which photos work best?", a: "Subjects against a fairly uniform background give the cleanest result with the built-in model." }],
   },
   {
-    slug: "ai-tools", title: "AI tools", short: "Auto-enhance, captions, palettes and upscaling.", icon: Sparkles, hue: "from-purple-500 to-blue-500",
+    slug: "ai-tools", title: "AI tools", short: "Auto-enhance, captions, palettes and upscaling.", icon: Sparkles, hue: "bg-ref-yellow",
     headline: "A creative assistant that gets out of the way.",
     body: "Auto-enhance, filter suggestions, caption and hashtag generation, best-crop suggestions, palette extraction, upscaling and denoise.",
     bullets: [

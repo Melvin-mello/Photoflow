@@ -13,10 +13,10 @@ const email = z.string().trim().min(1, "Email is required").email("Enter a valid
 
 function Success({ title, body }: { title: string; body: string }) {
   return (
-    <div role="status" className="rounded-3xl border border-success/30 bg-success/10 p-8 text-center">
-      <CheckCircle2 className="mx-auto mb-3 h-10 w-10 text-success" aria-hidden />
-      <h3 className="text-xl font-bold">{title}</h3>
-      <p className="mt-1 text-sm text-muted">{body}</p>
+    <div role="status" className="ui-cta-surface p-8 text-center">
+      <CheckCircle2 className="mx-auto mb-3 h-10 w-10 text-current" aria-hidden />
+      <h3 className="font-display text-xl font-normal uppercase leading-[1.1] tracking-[-1px]">{title}</h3>
+      <p className="mt-1 text-sm font-semibold leading-[1.6]">{body}</p>
     </div>
   );
 }
@@ -34,7 +34,7 @@ export function ContactForm() {
       <div className="grid gap-4 sm:grid-cols-2"><Input label="Name" autoComplete="name" error={errors.name?.message} {...register("name")} /><Input label="Email" type="email" autoComplete="email" error={errors.email?.message} {...register("email")} /></div>
       <Select label="Topic" options={[{ value: "support", label: "Product support" }, { value: "billing", label: "Billing" }, { value: "press", label: "Press & partnerships" }, { value: "feedback", label: "Feedback" }]} {...register("topic")} />
       <Textarea label="Message" error={errors.message?.message} {...register("message")} />
-      {err && <p role="alert" className="text-sm text-danger">{err}</p>}
+      {err && <p role="alert" className="text-sm font-bold leading-[1.5] text-danger">{err}</p>}
       <Button type="submit" loading={isSubmitting} size="lg" className="w-full sm:w-auto">Send message</Button>
     </form>
   );

@@ -19,9 +19,9 @@ export function Legal({ slug: forced }: { slug?: string }) {
   if (!doc) return <NotFound />;
   return (
     <Container className="grid max-w-5xl gap-10 py-14 lg:grid-cols-[200px_1fr]">
-      <nav aria-label="Legal" className="lg:sticky lg:top-24 lg:self-start"><ul className="space-y-1">{LEGAL.map((l) => <li key={l.slug}><Link aria-current={l.slug === doc.slug ? "page" : undefined} to={`/legal/${l.slug}`} className={`block rounded-lg px-3 py-2 text-sm ${l.slug === doc.slug ? "bg-brand-soft font-semibold text-brand" : "text-muted hover:bg-surface-2"}`}>{l.title}</Link></li>)}</ul></nav>
+      <nav aria-label="Legal" className="lg:sticky lg:top-24 lg:self-start"><ul className="space-y-1">{LEGAL.map((l) => <li key={l.slug}><Link aria-current={l.slug === doc.slug ? "page" : undefined} to={`/legal/${l.slug}`} className={`block rounded-lg px-3 py-2 text-sm ${l.slug === doc.slug ? "bg-ref-pink font-extrabold text-ref-ink ring-2 ring-ref-ink" : "text-muted hover:bg-surface-2"}`}>{l.title}</Link></li>)}</ul></nav>
       <article className="prose-lumora">
-        <h1 className="text-4xl font-extrabold">{doc.title}</h1><p className="mb-6 text-sm text-muted">Last updated {doc.updated}</p><p>{doc.intro}</p>
+        <h1 className="font-display text-4xl font-normal uppercase tracking-[-1px]">{doc.title}</h1><p className="mb-6 text-sm text-muted">Last updated {doc.updated}</p><p>{doc.intro}</p>
         {doc.sections.map((s) => <section key={s.h}><h2>{s.h}</h2><p>{s.p}</p></section>)}
       </article>
     </Container>
@@ -72,8 +72,8 @@ export function SharePage() {
   if (!data) return <NotFound />;
   return (
     <Container className="max-w-3xl py-14 text-center">
-      <Badge>Shared design</Badge><h1 className="mt-3 text-3xl font-extrabold">{data.name}</h1>
-      <div className="mx-auto mt-8 max-w-md overflow-hidden rounded-3xl border border-line shadow-lift"><DocThumb doc={data.doc} width={480} alt={data.name} /></div>
+      <Badge>Shared design</Badge><h1 className="mt-3 font-display text-3xl font-normal uppercase tracking-[-1px]">{data.name}</h1>
+      <div className="mx-auto mt-8 max-w-md overflow-hidden rounded-3xl border-[3px] border-line shadow-lift"><DocThumb doc={data.doc} width={480} alt={data.name} /></div>
       <div className="mt-8 flex justify-center gap-3"><Button size="lg" variant="gradient" icon={<Repeat2 className="h-5 w-5" aria-hidden />} onClick={() => nav(data.template ? `/app/editor/new?template=${data.template}` : `/app/editor/new?remix=${id}`)}>Remix this design</Button><ButtonLink to="/templates" size="lg" variant="outline">More templates</ButtonLink></div>
     </Container>
   );

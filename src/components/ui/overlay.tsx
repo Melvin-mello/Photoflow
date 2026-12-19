@@ -67,21 +67,21 @@ export function Modal({ open, onClose, title, description, children, size = "md"
         aria-label={title}
         tabIndex={-1}
         className={cn(
-          "relative flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-3xl border border-line bg-surface shadow-lift sm:rounded-3xl",
+          "relative flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-3xl border-[3px] border-line bg-surface shadow-lift sm:rounded-3xl",
           modalSizes[size],
         )}
       >
-        <header className="flex items-start justify-between gap-4 border-b border-line px-6 py-4">
+        <header className="flex items-start justify-between gap-4 border-b-2 border-line px-6 py-4">
           <div>
-            <h2 className="text-lg font-bold">{title}</h2>
+            <h2 className="font-display text-lg font-normal uppercase leading-[1.1] tracking-[-0.5px]">{title}</h2>
             {description && <p className="text-sm text-muted">{description}</p>}
           </div>
-          <button type="button" onClick={onClose} aria-label="Close dialog" className="rounded-full p-2 hover:bg-surface-2">
+          <button type="button" onClick={onClose} aria-label="Close dialog" className="rounded-full p-2 transition-colors hover:bg-ref-green hover:text-ref-ink">
             <X className="h-5 w-5" />
           </button>
         </header>
         <div className="scroll-thin flex-1 overflow-y-auto px-6 py-5">{children}</div>
-        {footer && <footer className="flex flex-wrap justify-end gap-2 border-t border-line px-6 py-4">{footer}</footer>}
+        {footer && <footer className="flex flex-wrap justify-end gap-2 border-t-2 border-line px-6 py-4">{footer}</footer>}
       </div>
     </div>,
     document.body,
@@ -118,7 +118,7 @@ export function Menu({ trigger, items, label, align = "right" }: { trigger: Reac
         {trigger}
       </button>
       {open && (
-        <div role="menu" className={cn("absolute z-50 mt-2 min-w-48 rounded-2xl border border-line bg-surface p-1.5 shadow-lift", align === "right" ? "right-0" : "left-0")}>
+        <div role="menu" className={cn("absolute z-50 mt-2 min-w-48 rounded-[var(--ui-radius-menu)] border-[3px] border-line bg-bg p-1.5 shadow-[var(--ui-shadow-menu)]", align === "right" ? "right-0" : "left-0")}>
           {items.map((it) => (
             <button
               key={it.label}
@@ -128,7 +128,7 @@ export function Menu({ trigger, items, label, align = "right" }: { trigger: Reac
                 setOpen(false);
                 it.onSelect();
               }}
-              className={cn("flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-sm hover:bg-surface-2", it.danger && "text-danger")}
+              className={cn("flex w-full items-center gap-2 rounded-[11px] px-3 py-2 text-left text-sm font-extrabold transition-colors hover:bg-ref-green hover:text-ref-ink", it.danger && "text-danger")}
             >
               {it.icon}
               {it.label}
@@ -169,8 +169,8 @@ export function ToastProvider({ children }: { children: ReactNode }) {
         {items.map((t) => {
           const Icon = icons[t.kind];
           return (
-            <div key={t.id} role="status" className="pointer-events-auto flex items-center gap-3 rounded-2xl border border-line bg-surface px-4 py-3 text-sm font-medium shadow-lift">
-              <Icon className={cn("h-5 w-5 shrink-0", t.kind === "success" && "text-success", t.kind === "error" && "text-danger", t.kind === "info" && "text-brand")} aria-hidden />
+            <div key={t.id} role="status" className="pointer-events-auto flex items-center gap-3 rounded-2xl border-[3px] border-line bg-surface px-4 py-3 text-sm font-extrabold shadow-[var(--ui-shadow-button)]">
+              <Icon className={cn("h-5 w-5 shrink-0", t.kind === "success" && "text-success", t.kind === "error" && "text-danger", t.kind === "info" && "text-brand-text")} aria-hidden />
               {t.message}
             </div>
           );

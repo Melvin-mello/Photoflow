@@ -22,7 +22,7 @@ export function About() {
       <PageHero eyebrow="About us" title="We're building the friendliest creative studio on the web" body={`${BRAND.name} started in 2021 when two designers got tired of juggling five apps to post one photo.`} />
       <Section>
         <div className="grid items-center gap-10 lg:grid-cols-2">
-          <img src={img("about-team", 1000, 720)} alt="The team gathered around a table, reviewing prints" className="aspect-[25/18] w-full rounded-3xl border border-line object-cover shadow-lift" loading="lazy" />
+          <img src={img("about-team", 1000, 720)} alt="The team gathered around a table, reviewing prints" className="aspect-[25/18] w-full rounded-3xl border-[3px] border-line object-cover shadow-lift" loading="lazy" />
           <div className="space-y-4 text-lg text-muted"><p>Today, 64 of us across 14 countries ship a faster, more capable editor every month — and give most of it away for free.</p><p>We believe great design tools should be as easy as sending a text, and as deep as you want them to be.</p></div>
         </div>
       </Section>

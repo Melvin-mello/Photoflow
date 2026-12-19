@@ -33,13 +33,13 @@ export function CookieBanner() {
   return (
     <>
       {!consent && (
-        <div role="region" aria-label="Cookie consent" className="fixed inset-x-3 bottom-3 z-[90] mx-auto max-w-3xl rounded-2xl border border-line bg-surface p-4 shadow-lift sm:p-5">
+        <div role="region" aria-label="Cookie consent" className="fixed inset-x-3 bottom-3 z-[90] mx-auto max-w-3xl rounded-2xl border-[3px] border-line bg-surface p-4 shadow-lift sm:p-5">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-            <Cookie className="hidden h-8 w-8 shrink-0 text-brand sm:block" aria-hidden />
+            <Cookie className="hidden h-8 w-8 shrink-0 text-fg sm:block" aria-hidden />
             <div className="flex-1">
-              <p className="font-bold">{t("cookie.title")}</p>
-              <p className="text-sm text-muted">
-                We use essential cookies to run the app and optional ones to improve it. Read our <Link className="underline" to="/legal/cookies">cookie policy</Link>.
+              <p className="font-display font-normal uppercase leading-[1.1] tracking-[-1px]">{t("cookie.title")}</p>
+              <p className="text-sm font-semibold leading-[1.6] text-fg">
+                We use essential cookies to run the app and optional ones to improve it. Read our <Link className="font-bold underline decoration-ref-purple decoration-[3px] underline-offset-[5px]" to="/legal/cookies">cookie policy</Link>.
               </p>
             </div>
             <div className="flex flex-wrap gap-2">

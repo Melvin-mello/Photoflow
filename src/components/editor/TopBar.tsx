@@ -8,7 +8,7 @@ import { Logo } from "@/components/Logo";
 import { cn } from "@/utils/cn";
 import type { Peer } from "./useCollab";
 
-const ib = "inline-flex h-9 w-9 items-center justify-center rounded-full hover:bg-surface-2 disabled:opacity-40";
+const ib = "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-fg transition-colors hover:bg-ref-green hover:text-ref-ink disabled:opacity-40";
 
 export function TopBar({ mode, onMode, onExport, onPalette, onShortcuts, peers }: { mode: "photo" | "video"; onMode: () => void; onExport: () => void; onPalette: () => void; onShortcuts: () => void; peers: Peer[] }) {
   const doc = useDoc();

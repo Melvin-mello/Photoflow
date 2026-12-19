@@ -24,7 +24,7 @@ function Notifications() {
   const { data, reload } = useAsync(() => adapters.notifications.list(), []);
   const unread = data?.filter((n) => !n.read).length ?? 0;
   return (
-    <Menu label={`Notifications, ${unread} unread`} trigger={<span className="relative inline-flex h-10 w-10 items-center justify-center rounded-full hover:bg-surface-2"><Bell className="h-5 w-5" />{unread > 0 && <span className="absolute right-1.5 top-1.5 h-2.5 w-2.5 rounded-full bg-accent" />}</span>}
+    <Menu label={`Notifications, ${unread} unread`} trigger={<span className="relative inline-flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:bg-ref-green hover:text-ref-ink"><Bell className="h-5 w-5" />{unread > 0 && <span className="absolute right-1.5 top-1.5 h-2.5 w-2.5 rounded-full bg-accent" />}</span>}
       items={[...(data ?? []).map((n) => ({ label: `${n.read ? "" : "● "}${n.title}`, onSelect: () => void adapters.notifications.markRead(n.id).then(reload) })), { label: "Mark all as read", onSelect: () => void adapters.notifications.markRead("all").then(reload) }]} />
   );
 }
@@ -37,17 +37,17 @@ export function AppLayout() {
   return (
     <div className="min-h-screen lg:grid lg:grid-cols-[250px_1fr]">
       <SkipLink target="app-main" label="Skip to content" />
-      <aside className="hidden border-r border-line bg-surface lg:flex lg:flex-col" aria-label="App navigation">
+      <aside className="hidden border-r-[3px] border-line bg-surface lg:flex lg:flex-col" aria-label="App navigation">
         <div className="flex h-16 items-center px-5"><Logo to="/app" /></div>
         <div className="px-4"><Button className="w-full" variant="gradient" icon={<Plus className="h-4 w-4" />} onClick={() => setNewOpen(true)}>New design</Button></div>
         <nav className="mt-5 flex-1 space-y-0.5 px-3">
-          {NAV.map((n) => <NavLink key={n.to} to={n.to} end={n.end} className={({ isActive }) => cn("flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold", isActive ? "bg-brand-soft text-brand" : "text-muted hover:bg-surface-2 hover:text-fg")}><n.icon className="h-5 w-5" aria-hidden />{n.label}</NavLink>)}
-          {user.role === "admin" && <NavLink to="/admin" className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-muted hover:bg-surface-2 hover:text-fg"><Shield className="h-5 w-5" aria-hidden />Admin</NavLink>}
+          {NAV.map((n) => <NavLink key={n.to} to={n.to} end={n.end} className={({ isActive }) => cn("flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-extrabold transition-colors", isActive ? "bg-brand text-brand-fg ring-2 ring-ref-ink" : "text-fg hover:bg-ref-green hover:text-ref-ink")}><n.icon className="h-5 w-5" aria-hidden />{n.label}</NavLink>)}
+          {user.role === "admin" && <NavLink to="/admin" className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-extrabold text-fg transition-colors hover:bg-ref-green hover:text-ref-ink"><Shield className="h-5 w-5" aria-hidden />Admin</NavLink>}
         </nav>
-        <div className="m-4 rounded-2xl bg-brand-soft p-4 text-sm"><p className="font-bold">{user.plan === "free" ? "Upgrade to Pro" : `${user.plan[0].toUpperCase()}${user.plan.slice(1)} plan`}</p><p className="mt-1 text-xs text-muted">{user.plan === "free" ? "Unlock retouch, background remover & 4× export." : "Thanks for supporting us!"}</p>{user.plan === "free" && <Link to="/app/settings/billing" className="mt-2 inline-block text-xs font-bold text-brand underline">See plans</Link>}</div>
+        <div className="m-4 rounded-2xl border-[3px] border-ref-ink bg-ref-yellow p-4 text-sm text-ref-ink shadow-soft"><p className="font-extrabold">{user.plan === "free" ? "Upgrade to Pro" : `${user.plan[0].toUpperCase()}${user.plan.slice(1)} plan`}</p><p className="mt-1 text-xs font-medium text-ref-ink">{user.plan === "free" ? "Unlock retouch, background remover & 4× export." : "Thanks for supporting us!"}</p>{user.plan === "free" && <Link to="/app/settings/billing" className="mt-2 inline-block text-xs font-extrabold text-ref-ink underline underline-offset-4">See plans</Link>}</div>
       </aside>
       <div className="flex min-w-0 flex-col">
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-line bg-bg/85 px-4 backdrop-blur-xl sm:px-6">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b-2 border-[color:var(--ui-nav-line)] bg-[color:var(--ui-nav-glass)] px-4 backdrop-blur-[var(--ui-nav-blur)] shadow-[var(--ui-nav-shadow)] sm:px-6">
           <div className="lg:hidden"><Logo to="/app" /></div>
           <div className="hidden lg:block"><Badge tone="neutral">{user.plan.toUpperCase()}</Badge></div>
           <div className="flex items-center gap-1">
@@ -57,8 +57,8 @@ export function AppLayout() {
           </div>
         </header>
         <main id="app-main" tabIndex={-1} className="flex-1 px-4 py-6 pb-24 sm:px-8 lg:pb-10"><Outlet /></main>
-        <nav aria-label="App navigation" className="fixed inset-x-0 bottom-0 z-30 flex justify-around border-t border-line bg-surface/95 px-2 py-1.5 backdrop-blur lg:hidden">
-          {NAV.filter((n) => ["/app", "/app/projects", "/app/assets", "/app/brand-kit", "/app/schedule", "/app/settings/profile"].includes(n.to)).map((n) => <NavLink key={n.to} to={n.to} end={n.end} className={({ isActive }) => cn("flex flex-col items-center gap-0.5 rounded-xl px-3 py-1.5 text-[11px] font-semibold", isActive ? "text-brand" : "text-muted")}><n.icon className="h-5 w-5" aria-hidden />{n.label.split(" ")[0]}</NavLink>)}
+        <nav aria-label="App navigation" className="fixed inset-x-0 bottom-0 z-30 flex justify-around border-t-[3px] border-line bg-surface px-2 py-1.5 lg:hidden">
+          {NAV.filter((n) => ["/app", "/app/projects", "/app/assets", "/app/brand-kit", "/app/schedule", "/app/settings/profile"].includes(n.to)).map((n) => <NavLink key={n.to} to={n.to} end={n.end} className={({ isActive }) => cn("flex min-w-0 flex-1 flex-col items-center gap-0.5 rounded-xl px-0.5 py-1.5 text-center text-[10px] font-extrabold transition-colors sm:px-3 sm:text-[11px]", isActive ? "bg-brand text-brand-fg" : "text-fg hover:bg-ref-green hover:text-ref-ink")}><n.icon className="h-5 w-5" aria-hidden />{n.label.split(" ")[0]}</NavLink>)}
         </nav>
       </div>
       <NewDesignModal open={newOpen} onClose={() => setNewOpen(false)} />

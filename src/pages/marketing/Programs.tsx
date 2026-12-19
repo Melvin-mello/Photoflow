@@ -8,7 +8,7 @@ import { Card, SectionHeading } from "@/components/ui/misc";
 
 type Perk = { icon: typeof Gift; t: string; b: string };
 const Perks = ({ items }: { items: Perk[] }) => (
-  <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{items.map((p) => <Card key={p.t} className="p-6"><p.icon className="mb-3 h-7 w-7 text-brand" aria-hidden /><h3 className="font-bold">{p.t}</h3><p className="mt-1 text-sm text-muted">{p.b}</p></Card>)}</div>
+  <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{items.map((p) => <Card key={p.t} className="p-6"><p.icon className="mb-3 h-7 w-7 text-brand-text" aria-hidden /><h3 className="font-bold">{p.t}</h3><p className="mt-1 text-sm text-muted">{p.b}</p></Card>)}</div>
 );
 
 export function Creators() {
@@ -39,9 +39,9 @@ export function Affiliates() {
       <PageHero eyebrow="Affiliates" title="Earn 30% recurring commission" body="Recommend the tools you already use. We handle the tracking, you get paid every month." />
       <Section>
         <div className="grid gap-10 lg:grid-cols-[1fr_1.1fr]">
-          <div><h2 className="mb-4 text-2xl font-bold">How it works</h2><ol className="space-y-4">{["Apply — we review within 3 business days.", "Share your link in videos, newsletters and posts.", "Earn 30% of every payment for 12 months. Paid monthly via your preferred method."].map((s, i) => <li key={s} className="flex gap-3"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-bold text-brand-fg">{i + 1}</span><span className="pt-1 text-muted">{s}</span></li>)}</ol>
-            <dl className="mt-8 grid grid-cols-3 gap-4 text-center"><div><dt className="text-xs text-muted">Commission</dt><dd className="font-display text-2xl font-extrabold">30%</dd></div><div><dt className="text-xs text-muted">Cookie</dt><dd className="font-display text-2xl font-extrabold">60d</dd></div><div><dt className="text-xs text-muted">Min. payout</dt><dd className="font-display text-2xl font-extrabold">$50</dd></div></dl></div>
-          <Card className="p-6 sm:p-8"><h2 className="mb-4 text-xl font-bold">Apply now</h2><AffiliateForm /></Card>
+          <div><h2 className="mb-4 font-display text-[clamp(28px,5vw,44px)] font-normal uppercase leading-[1.15] tracking-[-1px]">How it works</h2><ol className="space-y-4">{["Apply — we review within 3 business days.", "Share your link in videos, newsletters and posts.", "Earn 30% of every payment for 12 months. Paid monthly via your preferred method."].map((s, i) => <li key={s} className="flex gap-3"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-ref-ink bg-brand text-sm font-extrabold text-brand-fg contrast:border-line">{i + 1}</span><span className="pt-1 text-muted">{s}</span></li>)}</ol>
+            <dl className="mt-8 grid grid-cols-3 gap-4 text-center"><div><dt className="text-xs text-muted">Commission</dt><dd className="font-display text-2xl font-normal tracking-[-0.5px]">30%</dd></div><div><dt className="text-xs text-muted">Cookie</dt><dd className="font-display text-2xl font-normal tracking-[-0.5px]">60d</dd></div><div><dt className="text-xs text-muted">Min. payout</dt><dd className="font-display text-2xl font-normal tracking-[-0.5px]">$50</dd></div></dl></div>
+          <Card className="p-6 sm:p-8"><h2 className="mb-4 font-sans text-xl font-extrabold leading-tight">Apply now</h2><AffiliateForm /></Card>
         </div>
       </Section>
     </>

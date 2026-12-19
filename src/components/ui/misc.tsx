@@ -3,19 +3,19 @@ import { ChevronDown, type LucideIcon } from "lucide-react";
 import { cn } from "@/utils/cn";
 
 export function Card({ className, ...rest }: HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn("rounded-2xl border border-line bg-surface shadow-soft", className)} {...rest} />;
+  return <div className={cn("rounded-2xl border-[3px] border-line bg-surface shadow-soft", className)} {...rest} />;
 }
 
 type BadgeTone = "brand" | "neutral" | "success" | "warning" | "danger";
 const tones: Record<BadgeTone, string> = {
-  brand: "bg-brand-soft text-brand",
-  neutral: "bg-surface-2 text-muted",
-  success: "bg-success/15 text-success",
-  warning: "bg-warning/15 text-warning",
-  danger: "bg-danger/15 text-danger",
+  brand: "bg-brand text-brand-fg",
+  neutral: "bg-ref-bg text-ref-ink",
+  success: "bg-ref-green text-ref-ink",
+  warning: "bg-ref-yellow text-ref-ink",
+  danger: "bg-ref-dark text-ref-pink",
 };
 export function Badge({ tone = "brand", className, ...rest }: HTMLAttributes<HTMLSpanElement> & { tone?: BadgeTone }) {
-  return <span className={cn("inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold", tones[tone], className)} {...rest} />;
+  return <span className={cn("inline-flex items-center gap-1 rounded-full border-2 border-ref-ink px-2.5 py-0.5 text-xs font-extrabold tracking-[0.5px]", tones[tone], className)} {...rest} />;
 }
 
 export function Avatar({ src, name, size = 36 }: { src?: string; name: string; size?: number }) {
@@ -31,7 +31,7 @@ export function Avatar({ src, name, size = 36 }: { src?: string; name: string; s
     <span
       role="img"
       aria-label={name}
-      className="inline-flex shrink-0 items-center justify-center rounded-full bg-brand-soft text-xs font-bold text-brand"
+      className="inline-flex shrink-0 items-center justify-center rounded-full border-2 border-ref-ink bg-ref-yellow text-xs font-extrabold text-ref-ink"
       style={{ width: size, height: size }}
     >
       {initials}
@@ -45,11 +45,11 @@ export function Skeleton({ className }: { className?: string }) {
 
 export function EmptyState({ icon: Icon, title, body, action }: { icon: LucideIcon; title: string; body: string; action?: ReactNode }) {
   return (
-    <div className="flex flex-col items-center rounded-3xl border border-dashed border-line px-6 py-14 text-center">
-      <span className="mb-4 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-soft text-brand">
+    <div className="flex flex-col items-center rounded-3xl border-2 border-dashed border-line px-6 py-14 text-center">
+      <span className="mb-4 inline-flex h-14 w-14 items-center justify-center rounded-2xl border-2 border-ref-ink bg-ref-green text-ref-ink shadow-soft">
         <Icon className="h-7 w-7" aria-hidden />
       </span>
-      <h3 className="text-lg font-bold">{title}</h3>
+      <h3 className="font-sans text-xl font-extrabold leading-tight tracking-normal">{title}</h3>
       <p className="mt-1 max-w-sm text-sm text-muted">{body}</p>
       {action && <div className="mt-5">{action}</div>}
     </div>
@@ -58,8 +58,8 @@ export function EmptyState({ icon: Icon, title, body, action }: { icon: LucideIc
 
 export function Progress({ value, label }: { value: number; label: string }) {
   return (
-    <div role="progressbar" aria-label={label} aria-valuenow={Math.round(value)} aria-valuemin={0} aria-valuemax={100} className="h-2 w-full overflow-hidden rounded-full bg-surface-2">
-      <div className="h-full rounded-full bg-brand-gradient transition-all" style={{ width: `${Math.min(100, Math.max(0, value))}%` }} />
+    <div role="progressbar" aria-label={label} aria-valuenow={Math.round(value)} aria-valuemin={0} aria-valuemax={100} className="h-2 w-full overflow-hidden rounded-full bg-surface-2 ring-1 ring-line">
+      <div className="h-full rounded-full bg-brand transition-all" style={{ width: `${Math.min(100, Math.max(0, value))}%` }} />
     </div>
   );
 }
@@ -75,7 +75,7 @@ interface TabsProps<T extends string> {
 
 export function Tabs<T extends string>({ tabs, value, onChange, label, className, size = "md" }: TabsProps<T>) {
   return (
-    <div role="tablist" aria-label={label} className={cn("no-scrollbar inline-flex max-w-full gap-1 overflow-x-auto rounded-full bg-surface-2 p-1", className)}>
+    <div role="tablist" aria-label={label} className={cn("no-scrollbar inline-flex max-w-full gap-1 overflow-x-auto rounded-full border-2 border-line bg-surface p-1", className)}>
       {tabs.map((t) => (
         <button
           key={t.id}
@@ -84,9 +84,9 @@ export function Tabs<T extends string>({ tabs, value, onChange, label, className
           aria-selected={value === t.id}
           onClick={() => onChange(t.id)}
           className={cn(
-            "inline-flex shrink-0 items-center gap-1.5 rounded-full font-semibold transition",
+            "inline-flex shrink-0 items-center gap-1.5 rounded-full font-extrabold transition-colors",
             size === "sm" ? "px-3 py-1 text-xs" : "px-4 py-2 text-sm",
-            value === t.id ? "bg-surface text-fg shadow-soft" : "text-muted hover:text-fg",
+            value === t.id ? "bg-ref-green text-ref-ink ring-2 ring-ref-ink" : "text-fg hover:bg-ref-yellow hover:text-ref-ink",
           )}
         >
           {t.icon}
@@ -101,7 +101,7 @@ export function Accordion({ items }: { items: readonly { q: string; a: ReactNode
   const [open, setOpen] = useState<number | null>(0);
   const base = useId();
   return (
-    <div className="divide-y divide-line rounded-2xl border border-line bg-surface">
+    <div className="divide-y-2 divide-line rounded-2xl border-[3px] border-line bg-surface shadow-soft">
       {items.map((it, i) => {
         const isOpen = open === i;
         return (
@@ -112,7 +112,7 @@ export function Accordion({ items }: { items: readonly { q: string; a: ReactNode
                 aria-expanded={isOpen}
                 aria-controls={`${base}-${i}`}
                 onClick={() => setOpen(isOpen ? null : i)}
-                className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-base font-semibold"
+                className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-sans text-base font-extrabold tracking-normal"
               >
                 {it.q}
                 <ChevronDown className={cn("h-5 w-5 shrink-0 text-muted transition", isOpen && "rotate-180")} aria-hidden />
@@ -133,9 +133,9 @@ export function Accordion({ items }: { items: readonly { q: string; a: ReactNode
 export function SectionHeading({ eyebrow, title, body, center = true }: { eyebrow?: string; title: ReactNode; body?: string; center?: boolean }) {
   return (
     <div className={cn("mb-10 max-w-2xl", center && "mx-auto text-center")}>
-      {eyebrow && <p className="mb-2 text-sm font-bold uppercase tracking-widest text-brand">{eyebrow}</p>}
-      <h2 className="text-3xl font-bold sm:text-4xl">{title}</h2>
-      {body && <p className="mt-3 text-lg text-muted">{body}</p>}
+      {eyebrow && <p className="mb-2 text-sm font-extrabold uppercase tracking-[1px] text-brand-text">{eyebrow}</p>}
+      <h2 className="font-display text-[length:var(--ui-section-size)] font-normal uppercase leading-[1.1] tracking-[-1px]">{title}</h2>
+      {body && <p className="mt-3 text-[length:var(--ui-copy-size)] leading-[1.6] text-fg">{body}</p>}
     </div>
   );
 }
@@ -144,7 +144,7 @@ export function Stat({ label, value, delta }: { label: string; value: string; de
   return (
     <Card className="p-5">
       <p className="text-sm text-muted">{label}</p>
-      <p className="mt-1 font-display text-3xl font-bold">{value}</p>
+      <p className="mt-1 font-display text-3xl font-normal leading-[1.1] tracking-[-1px]">{value}</p>
       {delta && <p className={cn("mt-1 text-xs font-semibold", delta.startsWith("-") ? "text-danger" : "text-success")}>{delta} vs last month</p>}
     </Card>
   );

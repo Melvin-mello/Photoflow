@@ -22,8 +22,8 @@ export function Features() {
           {FEATURES.map((f, i) => (
             <Reveal key={f.slug} delay={(i % 2) * 0.05}>
               <Link to={`/features/${f.slug}`} className="group block h-full">
-                <Card className="flex h-full gap-5 p-6 transition group-hover:shadow-lift">
-                  <span className={cn("inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br text-white", f.hue)}><f.icon className="h-7 w-7" aria-hidden /></span>
+                <Card className="flex h-full gap-5 p-6 transition group-hover:shadow-lift border-[3px] border-line">
+                  <span className={cn("inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border-[3px] border-ref-ink text-ref-ink shadow-soft", f.hue)}><f.icon className="h-7 w-7" aria-hidden /></span>
                   <div><h2 className="text-xl font-bold">{f.title}</h2><p className="mt-1 text-muted">{f.body}</p><p className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-brand">Learn more <ArrowRight className="h-4 w-4" aria-hidden /></p></div>
                 </Card>
               </Link>
@@ -61,10 +61,10 @@ export function FeatureDetail({ slug: forced }: { slug?: string }) {
       </PageHero>
       <Section>
         <div className="grid items-center gap-10 lg:grid-cols-2">
-          <img src={img(`feature-${f.slug}`, 900, 700)} alt={`${f.title} in action`} className="aspect-[9/7] w-full rounded-3xl border border-line object-cover shadow-lift" loading="lazy" />
+          <img src={img(`feature-${f.slug}`, 900, 700)} alt={`${f.title} in action`} className="aspect-[9/7] w-full rounded-3xl border-[3px] border-line object-cover shadow-lift" loading="lazy" />
           <ol className="space-y-5">
             {f.steps.map((s, i) => (
-              <li key={s} className="flex items-center gap-4"><span className={cn("inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br font-display text-xl font-extrabold text-white", f.hue)}>{i + 1}</span><span className="text-lg font-semibold">{s}</span></li>
+              <li key={s} className="flex items-center gap-4"><span className={cn("inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border-[3px] border-ref-ink font-display text-xl font-normal text-ref-ink shadow-soft", f.hue)}>{i + 1}</span><span className="text-lg font-semibold">{s}</span></li>
             ))}
           </ol>
         </div>

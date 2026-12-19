@@ -18,7 +18,7 @@ const fmt = (d: string) => new Date(d).toLocaleDateString("en", { year: "numeric
 function PostCard({ p }: { p: BlogPost }) {
   return (
     <Link to={`/blog/${p.slug}`} className="group block">
-      <Card className="h-full overflow-hidden transition group-hover:-translate-y-1 group-hover:shadow-lift">
+      <Card className="h-full overflow-hidden transition group-hover:-translate-y-1 group-hover:shadow-lift border-[3px] border-line">
         <img src={p.cover} alt="" className="aspect-[12/7] w-full object-cover" loading="lazy" />
         <div className="p-5"><Badge>{p.category}</Badge><h2 className="mt-3 text-lg font-bold leading-snug">{p.title}</h2><p className="mt-2 line-clamp-2 text-sm text-muted">{p.excerpt}</p><p className="mt-4 flex items-center gap-3 text-xs text-muted"><span>{p.author}</span><span aria-hidden>·</span><span>{fmt(p.date)}</span><span className="ml-auto inline-flex items-center gap-1"><Clock className="h-3 w-3" aria-hidden />{p.readMinutes} min</span></p></div>
       </Card>
@@ -41,7 +41,7 @@ export function Blog() {
       <Section className="pt-10">
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <div role="group" aria-label="Filter by category" className="flex flex-wrap gap-2">
-            {["All", ...(cats ?? [])].map((c) => <button key={c} type="button" aria-pressed={cat === c} onClick={() => { setCat(c); setPage(1); }} className={cn("rounded-full border px-4 py-2 text-sm font-semibold", cat === c ? "border-brand bg-brand text-brand-fg" : "border-line bg-surface hover:bg-surface-2")}>{c}</button>)}
+            {["All", ...(cats ?? [])].map((c) => <button key={c} type="button" aria-pressed={cat === c} onClick={() => { setCat(c); setPage(1); }} className={cn("rounded-full border-2 px-4 py-2 text-sm font-extrabold transition-colors", cat === c ? "border-ref-ink bg-ref-pink text-ref-ink contrast:border-line contrast:bg-brand contrast:text-brand-fg" : "border-line bg-surface hover:bg-surface-2")}>{c}</button>)}
           </div>
           <div className="relative w-full sm:w-72"><Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" aria-hidden /><input type="search" aria-label="Search articles" placeholder="Search articles" value={search} onChange={(e) => { setSearch(e.target.value); setPage(1); }} className="h-11 w-full rounded-full border border-line bg-surface pl-9 pr-4 text-sm" /></div>
         </div>
@@ -74,7 +74,7 @@ export function BlogArticle() {
   return (
     <>
       <article>
-        <header className="border-b border-line bg-surface-2/50"><Container className="max-w-4xl py-14"><Badge>{post.category}</Badge><h1 className="mt-4 text-4xl font-extrabold sm:text-5xl">{post.title}</h1><p className="mt-4 text-lg text-muted">{post.excerpt}</p><p className="mt-6 text-sm text-muted"><strong className="text-fg">{post.author}</strong>, {post.authorRole} · {fmt(post.date)} · {post.readMinutes} min read</p></Container></header>
+        <header className="border-b border-line bg-surface-2/50"><Container className="max-w-4xl py-14"><Badge>{post.category}</Badge><h1 className="mt-4 font-display text-4xl font-normal uppercase tracking-[-1px] sm:text-5xl">{post.title}</h1><p className="mt-4 text-lg text-muted">{post.excerpt}</p><p className="mt-6 text-sm text-muted"><strong className="text-fg">{post.author}</strong>, {post.authorRole} · {fmt(post.date)} · {post.readMinutes} min read</p></Container></header>
         <Container className="grid max-w-5xl gap-10 py-12 lg:grid-cols-[1fr_220px]">
           <div className="prose-lumora min-w-0">
             <img src={post.cover} alt="" className="mb-8 aspect-[12/7] w-full rounded-3xl object-cover" />

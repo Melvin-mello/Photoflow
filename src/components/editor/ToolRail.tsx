@@ -15,7 +15,7 @@ export function ToolRail({ onImport }: { onImport: () => void }) {
     <nav aria-label="Editor tools" className="no-scrollbar flex shrink-0 gap-1 overflow-x-auto border-t border-line bg-surface p-1.5 md:w-[76px] md:flex-col md:overflow-y-auto md:border-r md:border-t-0 md:p-2">
       <button type="button" onClick={onImport} className="flex min-w-[58px] shrink-0 flex-col items-center gap-0.5 rounded-xl bg-brand px-2 py-2 text-[10px] font-bold text-brand-fg md:min-w-0"><Plus className="h-5 w-5" aria-hidden />Add</button>
       {TOOLS.map((t) => (
-        <button key={t.id} type="button" aria-pressed={tool === t.id} onClick={() => set({ tool: t.id, sheetOpen: true })} className={cn("flex min-w-[58px] shrink-0 flex-col items-center gap-0.5 rounded-xl px-2 py-2 text-[10px] font-semibold transition md:min-w-0", tool === t.id ? "bg-brand-soft text-brand" : "text-muted hover:bg-surface-2 hover:text-fg")}>
+        <button key={t.id} type="button" aria-pressed={tool === t.id} onClick={() => set({ tool: t.id, sheetOpen: true })} className={cn("flex min-w-[58px] shrink-0 flex-col items-center gap-0.5 rounded-xl px-2 py-2 text-[10px] font-semibold transition md:min-w-0", tool === t.id ? "bg-brand text-brand-fg ring-2 ring-ref-ink contrast:ring-line" : "text-fg hover:bg-ref-green hover:text-ref-ink hover:text-fg")}>
           <t.icon className="h-5 w-5" aria-hidden />{t.label}
         </button>
       ))}

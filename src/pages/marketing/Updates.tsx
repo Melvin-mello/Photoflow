@@ -51,7 +51,7 @@ export function Roadmap() {
                   const on = voted.includes(r.id);
                   return (
                     <li key={r.id}><Card className="flex gap-4 p-4">
-                      <button type="button" aria-pressed={on} aria-label={`${on ? "Remove vote for" : "Vote for"} ${r.title}`} onClick={() => toggle(r.id)} className={cn("flex h-14 w-12 shrink-0 flex-col items-center justify-center rounded-xl border text-sm font-bold", on ? "border-brand bg-brand text-brand-fg" : "border-line hover:bg-surface-2")}><ChevronUp className="h-4 w-4" aria-hidden />{r.votes + (on ? 1 : 0)}</button>
+                      <button type="button" aria-pressed={on} aria-label={`${on ? "Remove vote for" : "Vote for"} ${r.title}`} onClick={() => toggle(r.id)} className={cn("flex h-14 w-12 shrink-0 flex-col items-center justify-center rounded-xl border text-sm font-bold", on ? "border-ref-ink bg-ref-pink text-ref-ink contrast:border-line contrast:bg-brand contrast:text-brand-fg" : "border-line hover:bg-surface-2")}><ChevronUp className="h-4 w-4" aria-hidden />{r.votes + (on ? 1 : 0)}</button>
                       <div><h3 className="font-bold">{r.title}</h3><p className="mt-1 text-sm text-muted">{r.body}</p></div>
                     </Card></li>
                   );
@@ -101,7 +101,7 @@ export function Community() {
                   <div className="p-3"><p className="truncate text-sm font-bold">{w.title}</p><p className="text-xs text-muted">by {w.author}</p>
                     <div className="mt-2 flex items-center justify-between">
                       <button type="button" aria-pressed={on} onClick={() => setLiked(on ? liked.filter((x) => x !== w.id) : [...liked, w.id])} className="inline-flex items-center gap-1 text-xs font-semibold"><Heart className={cn("h-4 w-4", on && "fill-accent text-accent")} aria-hidden />{w.likes + (on ? 1 : 0)}<span className="sr-only"> likes</span></button>
-                      <Link to={`/app/editor/new?template=${tpl.slug}`} className="inline-flex items-center gap-1 text-xs font-semibold text-brand hover:underline"><Repeat2 className="h-4 w-4" aria-hidden />Remix · {w.remixes}</Link>
+                      <Link to={`/app/editor/new?template=${tpl.slug}`} className="inline-flex items-center gap-1 text-xs font-semibold text-brand-text font-bold underline decoration-ref-purple decoration-2 underline-offset-4 hover:opacity-80"><Repeat2 className="h-4 w-4" aria-hidden />Remix · {w.remixes}</Link>
                     </div>
                   </div>
                 </Card>

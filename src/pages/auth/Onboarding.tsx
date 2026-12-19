@@ -32,14 +32,14 @@ export default function Onboarding() {
   };
   return (
     <div className="mx-auto flex min-h-screen max-w-2xl flex-col px-6 py-8">
-      <div className="flex items-center justify-between"><Logo /><button className="text-sm font-semibold text-muted hover:text-fg" onClick={finish}>Skip</button></div>
+      <div className="flex items-center justify-between"><Logo /><button className="text-sm font-extrabold uppercase tracking-[1px] text-fg underline decoration-ref-purple decoration-[3px] underline-offset-[5px] hover:text-brand-text" onClick={finish}>Skip</button></div>
       <div className="my-auto py-10">
-        <p className="mb-2 text-sm font-semibold text-muted">Step {step + 1} of {STEPS.length}</p>
+        <p className="mb-2 text-xs font-extrabold uppercase tracking-[1px] text-fg">Step {step + 1} of {STEPS.length}</p>
         <Progress value={((step + 1) / STEPS.length) * 100} label="Onboarding progress" />
-        <h1 className="mt-8 text-3xl font-extrabold sm:text-4xl">{cur.title}</h1>
-        <p className="mt-2 text-muted">{cur.body}</p>
+        <h1 className="mt-8 font-display text-[clamp(28px,5vw,44px)] font-normal uppercase leading-[1.15] tracking-[-1px]">{cur.title}</h1>
+        <p className="mt-2 font-semibold leading-[1.6] text-muted">{cur.body}</p>
         <div role="group" aria-label={cur.title} className="mt-8 flex flex-wrap gap-3">
-          {cur.options.map((o) => <button key={o} type="button" aria-pressed={sel[cur.key].includes(o)} onClick={() => toggle(o)} className={cn("rounded-full border px-5 py-3 text-sm font-semibold transition", sel[cur.key].includes(o) ? "border-brand bg-brand text-brand-fg" : "border-line bg-surface hover:bg-surface-2")}>{o}</button>)}
+          {cur.options.map((o) => <button key={o} type="button" aria-pressed={sel[cur.key].includes(o)} onClick={() => toggle(o)} className={cn("rounded-full border-[3px] border-line px-5 py-3 text-sm font-extrabold uppercase tracking-[0.8px] shadow-soft transition duration-[180ms]", sel[cur.key].includes(o) ? "bg-brand text-brand-fg" : "bg-surface text-fg hover:bg-ref-green hover:text-ref-ink")}>{o}</button>)}
         </div>
         <div className="mt-10 flex justify-between">
           <Button variant="ghost" disabled={step === 0} onClick={() => setStep(step - 1)}>Back</Button>

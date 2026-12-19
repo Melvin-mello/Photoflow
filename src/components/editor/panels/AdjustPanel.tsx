@@ -76,7 +76,7 @@ function FilterThumb({ src, filter, active, onClick }: { src: string; filter: Fi
     g.drawImage(im, (S - im.naturalWidth * s) / 2, (S - im.naturalHeight * s) / 2, im.naturalWidth * s, im.naturalHeight * s);
     if (filter) { const d = g.getImageData(0, 0, S, S); processPixels(d.data, S, S, defaultAdjustments(), filter, 1); g.putImageData(d, 0, 0); }
   }, [src, filter, t]);
-  return <button type="button" aria-pressed={active} onClick={onClick} className="group text-center"><canvas ref={ref} aria-hidden className={cn("aspect-square w-full rounded-xl border-2", active ? "border-brand" : "border-transparent")} /><span className="mt-1 block truncate text-[11px] font-semibold">{filter?.name ?? "Original"}</span></button>;
+  return <button type="button" aria-pressed={active} onClick={onClick} className="group text-center"><canvas ref={ref} aria-hidden className={cn("aspect-square w-full rounded-xl border-2", active ? "border-brand" : "border-transparent")} /><span className="mt-1 block truncate text-[11px] font-bold">{filter?.name ?? "Original"}</span></button>;
 }
 
 export function FiltersPanel() {
@@ -92,7 +92,7 @@ export function FiltersPanel() {
     <div>
       <div className="mb-3 flex flex-wrap gap-2"><CompareButton /><ApplyAll from={img} />
         <button type="button" className={btn} onClick={async () => { const r = await adapters.ai.suggestFilter(img.src); setFilter(r.filterId); setReason(`${getFilter(r.filterId)?.name}: ${r.reason}`); }}><Sparkles className="h-4 w-4" aria-hidden />Suggest</button></div>
-      {reason && <p role="status" className="mb-3 rounded-xl bg-brand-soft p-3 text-xs">{reason}</p>}
+      {reason && <p role="status" className="mb-3 rounded-xl border-2 border-line bg-brand-soft p-3 text-xs font-medium text-fg">{reason}</p>}
       <div className="no-scrollbar mb-3 flex gap-1.5 overflow-x-auto">{FILTER_CATEGORIES.map((c) => <Chip key={c} active={cat === c} onClick={() => setCat(c)}>{c}</Chip>)}</div>
       <Slider label="Intensity" min={0} max={100} value={img.filter.amount} onChange={(v) => useEditor.getState().updateLayer<ImageLayer>(img.id, { filter: { ...img.filter, amount: v } }, "filter-amount")} format={(v) => `${v}%`} className="mb-4" />
       <div className="grid grid-cols-3 gap-2.5">

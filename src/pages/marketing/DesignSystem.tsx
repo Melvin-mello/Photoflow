@@ -24,7 +24,7 @@ export default function DesignSystem() {
   const { toast } = useToast();
   return (
     <Container className="py-12">
-      <div className="mb-6 flex items-center justify-between"><div><Logo /><h1 className="mt-4 text-4xl font-extrabold">Design system</h1><p className="text-muted">Tokens and components. Toggle the theme to verify contrast.</p></div><ThemeMenu /></div>
+      <div className="mb-6 flex items-center justify-between"><div><Logo /><h1 className="mt-4 font-display text-4xl font-normal uppercase tracking-[-1px]">Design system</h1><p className="text-muted">Tokens and components. Toggle the theme to verify contrast.</p></div><ThemeMenu /></div>
       <Block title="Colour tokens">
         {Object.entries(colors).map(([group, vals]) => <div key={group} className="mb-4"><p className="mb-2 text-sm font-semibold capitalize">{group}</p><ul className="flex flex-wrap gap-3">{Object.entries(vals).map(([k, c]) => <li key={k} className="w-24"><div className="h-14 rounded-xl border border-line" style={{ background: c }} /><p className="mt-1 text-xs font-semibold">{k}</p><p className="text-xs text-muted">{c}</p></li>)}</ul></div>)}
       </Block>

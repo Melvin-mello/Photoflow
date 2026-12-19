@@ -142,7 +142,7 @@ export default function EditorPage() {
   useEffect(() => { window.addEventListener("keydown", onKey); return () => window.removeEventListener("keydown", onKey); }, [onKey]);
 
   if (state === "loading") return <div className="grid h-dvh place-items-center" role="status" aria-label="Loading editor"><div className="w-72 space-y-3"><Skeleton className="h-8" /><Skeleton className="h-48" /></div></div>;
-  if (state === "missing") return <div className="grid h-dvh place-items-center p-6 text-center"><div><h1 className="text-2xl font-bold">Project not found</h1><p className="mb-4 text-muted">It may have been deleted.</p><Button onClick={() => nav("/app/projects")}>Back to projects</Button></div></div>;
+  if (state === "missing") return <div className="grid h-dvh place-items-center p-6 text-center"><div><h1 className="font-display text-2xl font-normal uppercase leading-tight tracking-[-1px]">Project not found</h1><p className="mb-4 text-muted">It may have been deleted.</p><Button onClick={() => nav("/app/projects")}>Back to projects</Button></div></div>;
 
   const panel = PANELS[tool] ?? PANELS.select;
   const Panel = panel?.Component;
@@ -158,7 +158,7 @@ export default function EditorPage() {
             {doc.layers.length === 0 && (
               <div className="pointer-events-none absolute inset-0 grid place-items-center p-6"><div className="pointer-events-auto max-w-xs rounded-3xl border border-line bg-surface/95 p-6 text-center shadow-lift"><h2 className="text-lg font-bold">Start with a photo</h2><p className="mb-4 text-sm text-muted">Drag & drop, paste, or choose a source.</p><Button onClick={ui.openImport}>Add photos</Button></div></div>
             )}
-            {selection.length === 0 && doc.layers.length > 0 && <p className="pointer-events-none absolute left-1/2 top-3 hidden -translate-x-1/2 rounded-full bg-surface/90 px-3 py-1 text-xs text-muted shadow-soft sm:block">Click a layer to edit · Space + drag to pan · Ctrl/⌘ + scroll to zoom</p>}
+            {selection.length === 0 && doc.layers.length > 0 && <p className="pointer-events-none absolute left-1/2 top-3 hidden -translate-x-1/2 rounded-full border-2 border-line bg-surface px-3 py-1 text-xs font-extrabold text-fg shadow-soft sm:block">Click a layer to edit · Space + drag to pan · Ctrl/⌘ + scroll to zoom</p>}
           </main>
           <aside aria-label={panel?.title} className={cn("order-2 flex shrink-0 flex-col border-t border-line bg-surface md:order-3 md:w-80 md:border-l md:border-t-0", sheetOpen ? "max-h-[44vh] md:max-h-none" : "max-h-12 md:max-h-none")}>
             <button type="button" aria-expanded={sheetOpen} onClick={() => useEditor.getState().set({ sheetOpen: !sheetOpen })} className="flex h-12 shrink-0 items-center justify-between px-4 text-sm font-bold md:cursor-default"><span>{panel?.title}</span><span className="md:hidden">{sheetOpen ? <ChevronDown className="h-5 w-5" /> : <ChevronUp className="h-5 w-5" />}</span></button>

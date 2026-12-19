@@ -14,7 +14,7 @@ export function Section({ title, children, action }: { title: string; children: 
 }
 
 export function Chip({ active, onClick, children, className }: { active?: boolean; onClick: () => void; children: ReactNode; className?: string }) {
-  return <button type="button" aria-pressed={active} onClick={onClick} className={cn("rounded-full border px-3 py-1.5 text-xs font-semibold transition", active ? "border-brand bg-brand text-brand-fg" : "border-line bg-surface hover:bg-surface-2", className)}>{children}</button>;
+  return <button type="button" aria-pressed={active} onClick={onClick} className={cn("rounded-full border px-3 py-1.5 text-xs font-semibold transition", active ? "border-ref-ink bg-ref-pink text-ref-ink contrast:border-line contrast:bg-brand contrast:text-brand-fg" : "border-line bg-surface hover:bg-surface-2", className)}>{children}</button>;
 }
 
 export function ColorField({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
@@ -56,4 +56,4 @@ export function pickFiles(accept: string, multiple = false): Promise<File[]> {
   });
 }
 
-export const btn = "inline-flex items-center justify-center gap-1.5 rounded-xl border border-line bg-surface px-3 py-2 text-xs font-semibold hover:bg-surface-2 disabled:opacity-50";
+export const btn = "inline-flex min-w-0 items-center justify-center gap-1.5 rounded-xl border-2 border-line bg-surface px-3 py-2 text-center text-xs font-extrabold text-fg shadow-[var(--ui-shadow-xs)] transition-colors hover:bg-ref-green hover:text-ref-ink disabled:opacity-50 [overflow-wrap:anywhere]";
