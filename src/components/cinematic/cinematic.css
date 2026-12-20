@@ -1,0 +1,311 @@
+@import "./cinematicGlass.css";
+
+/* Lumora cinematic homepage only.
+   Activated by the mounted homepage component. */
+
+.lc-world {
+  display: none;
+}
+
+[data-lumora-film] {
+  isolation: isolate;
+  --lc-scene-rgb: 28 88 96;
+  --lc-protection: .19;
+  --lc-reflection: .12;
+  --lc-glass-blur: 12px;
+  --lc-edge: rgb(255 255 255 / .23);
+  --lc-reading: rgb(239 239 239 / .80);
+  --lc-veil: 239 239 239;
+  --lc-nav: rgb(239 239 239 / .79);
+}
+
+.dark [data-lumora-film] {
+  --lc-reading: rgb(26 18 48 / .78);
+  --lc-veil: 18 12 35;
+  --lc-nav: rgb(26 18 48 / .78);
+  --lc-edge: rgb(255 255 255 / .16);
+}
+
+[data-lumora-film] .lc-world {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  touch-action: auto;
+  contain: strict;
+  background: var(--c-bg);
+}
+
+[data-lumora-film] .lc-world > * {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  pointer-events: none;
+}
+
+[data-lumora-film] .lc-opening {
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+[data-lumora-film] .lc-canvas {
+  visibility: hidden;
+}
+
+[data-lumora-film] .lc-atmosphere {
+  background:
+    radial-gradient(
+      ellipse at 50% 43%,
+      transparent 24%,
+      rgb(var(--lc-veil) / .08) 78%,
+      rgb(var(--lc-veil) / .24) 100%
+    ),
+    linear-gradient(
+      110deg,
+      rgb(var(--lc-scene-rgb) / .08),
+      transparent 58%
+    ),
+    rgb(var(--lc-veil) / var(--lc-protection));
+}
+
+[data-lumora-film] > main {
+  background: transparent;
+}
+
+[data-lumora-film] > header {
+  background-color: var(--lc-nav);
+  -webkit-backdrop-filter: blur(16px) saturate(125%);
+  backdrop-filter: blur(16px) saturate(125%);
+  box-shadow:
+    inset 0 -1px 0 var(--lc-edge),
+    0 8px 28px rgb(17 17 17 / .08);
+}
+
+[data-lumora-film] > footer {
+  background-color: rgb(9 7 16 / .83);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .18);
+}
+
+[data-lumora-film] > main > section {
+  background-color: transparent;
+}
+
+[data-lumora-film] > main > .ui-hero {
+  background-color: transparent;
+  background-image: none;
+}
+
+[data-lumora-film] .ui-hero-dots {
+  opacity: .13;
+}
+
+[data-lumora-film] .ui-hero-glow {
+  opacity: .36;
+}
+
+[data-lumora-film] .ui-hero-copy {
+  position: relative;
+  isolation: isolate;
+}
+
+[data-lumora-film] .ui-hero-copy::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -28px -24px;
+  border-radius: 32px;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse at 34% 50%,
+      rgb(var(--lc-veil) / .92) 5%,
+      rgb(var(--lc-veil) / .72) 57%,
+      transparent 87%
+    );
+}
+
+[data-lumora-film] > main > section:not(.ui-hero)
+> :first-child {
+  position: relative;
+  isolation: isolate;
+}
+
+[data-lumora-film] > main > section:not(.ui-hero)
+> :first-child::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: -16px 4px;
+  border-radius: 26px;
+  background: var(--lc-reading);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 32px,
+    #000 calc(100% - 32px),
+    transparent
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 32px,
+    #000 calc(100% - 32px),
+    transparent
+  );
+}
+
+@media (max-width: 767px) {
+  [data-lumora-film] {
+    --lc-glass-blur: 7px;
+  }
+
+  [data-lumora-film] > header {
+    -webkit-backdrop-filter: blur(10px) saturate(115%);
+    backdrop-filter: blur(10px) saturate(115%);
+  }
+
+  [data-lumora-film] > footer {
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+
+  [data-lumora-film] .ui-hero-copy::before {
+    inset: -18px -12px;
+    background:
+      radial-gradient(
+        ellipse at 46% 50%,
+        rgb(var(--lc-veil) / .91) 0%,
+        rgb(var(--lc-veil) / .75) 64%,
+        transparent 95%
+      );
+  }
+}
+
+[data-lumora-film][data-lc-solid] {
+  --lc-reading: var(--c-bg);
+  --lc-nav: var(--c-bg);
+  --lc-glass-blur: 0px;
+}
+
+[data-lumora-film][data-lc-solid] > header,
+[data-lumora-film][data-lc-solid] > footer {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+[data-lumora-film][data-lc-solid] > footer {
+  background: #000;
+}
+
+[data-lumora-film][data-lc-solid] .lc-world {
+  display: none;
+}
+
+[data-lumora-film][data-lc-solid] .ui-hero-copy::before {
+  background: var(--c-bg);
+}
+
+@media (forced-colors: active) {
+  [data-lumora-film] .lc-world {
+    display: none;
+  }
+}
+
+@media print {
+  .lc-world {
+    display: none !important;
+  }
+}
+
+
+/* Environmental lettering: footage layer, never page content. */
+
+[data-lumora-film] .lc-world > .lc-environment {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  visibility: visible;
+  contain: layout paint style;
+}
+
+[data-lumora-film] .lc-environment-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: max-content;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  visibility: hidden;
+  opacity: 0;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  font-family: "Archivo Black", sans-serif;
+  font-size: clamp(17px, 1.65vw, 32px);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: .065em;
+  text-transform: uppercase;
+  text-rendering: optimizeLegibility;
+  transform-origin: center;
+  transition: none;
+  animation: none;
+}
+
+[data-lumora-film]
+.lc-environment-label[data-tone="light"] {
+  color: rgb(255 250 239);
+  text-shadow:
+    0 1px 3px rgb(0 0 0 / .30),
+    0 3px 16px rgb(0 0 0 / .22);
+}
+
+[data-lumora-film]
+.lc-environment-label[data-tone="dark"] {
+  color: rgb(20 18 31);
+  text-shadow:
+    0 1px 6px rgb(255 255 255 / .20);
+}
+
+[data-lumora-film][data-lc-solid]
+.lc-environment,
+[data-lumora-film]
+.lc-world:not([data-live]) .lc-environment,
+.contrast [data-lumora-film] .lc-environment {
+  display: none;
+}
+
+@media
+  (max-width: 1023px),
+  (max-height: 599px),
+  (pointer: coarse),
+  (prefers-reduced-motion: reduce),
+  (prefers-reduced-transparency: reduce),
+  (prefers-contrast: more),
+  (forced-colors: active) {
+  [data-lumora-film] .lc-environment {
+    display: none;
+  }
+}
+
+@media print {
+  [data-lumora-film] .lc-environment {
+    display: none;
+  }
+}

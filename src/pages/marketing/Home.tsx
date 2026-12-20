@@ -1,3 +1,4 @@
+import CinematicExperience from "@/components/cinematic/CinematicExperience";
 import { BRAND } from "@/config/brand";
 import { adapters } from "@/lib/adapters";
 import { useAsync } from "@/hooks/useAsync";
@@ -18,6 +19,7 @@ export default function Home() {
   });
   return (
     <>
+      <CinematicExperience />
       <Hero />
       <SocialProof />
       <FeatureGrid />

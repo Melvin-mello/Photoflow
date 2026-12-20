@@ -10,6 +10,7 @@ self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
+  if (url.origin === location.origin && url.pathname.startsWith("/cinematic/") && url.pathname.endsWith(".mp4")) return;
   if (url.origin !== location.origin && !/picsum|fonts\.(googleapis|gstatic)/.test(url.host)) return;
   e.respondWith(
     caches.match(req).then((hit) => {

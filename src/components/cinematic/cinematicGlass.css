@@ -1,0 +1,432 @@
+/*
+ * Lumora cinematic materials.
+ * Active on the cinematic homepage only.
+ * Existing component geometry and typography remain authoritative.
+ */
+
+@media screen and (forced-colors: none) {
+
+  [data-lumora-film]:not([data-lc-solid]) {
+    --lc-panel-rgb: 255 255 255;
+    --lc-panel-alpha: .58;
+    --lc-panel-strong: .72;
+    --lc-panel-soft: .48;
+    --lc-nav-alpha: .64;
+    --lc-read-alpha: .68;
+    --lc-primary-alpha: .82;
+    --lc-green-alpha: .81;
+    --lc-type-alpha: .82;
+    --lc-highlight: rgb(255 255 255 / .48);
+    --lc-glass-edge: rgb(255 255 255 / .34);
+    --lc-under-edge: rgb(17 17 17 / .07);
+    --lc-glass-text: 17 17 17;
+    --lc-glass-secondary: 43 39 48;
+    --lc-heading-fill: var(--c-ink);
+    --lc-nav-blur: 18px;
+    --lc-card-blur: 12px;
+    --lc-button-blur: 8px;
+    --lc-reading: rgb(var(--lc-veil) / .52);
+  }
+
+  .dark [data-lumora-film]:not([data-lc-solid]) {
+    --lc-panel-rgb: 32 23 53;
+    --lc-panel-alpha: .57;
+    --lc-panel-strong: .73;
+    --lc-panel-soft: .47;
+    --lc-nav-alpha: .67;
+    --lc-read-alpha: .72;
+    --lc-primary-alpha: .85;
+    --lc-green-alpha: .84;
+    --lc-type-alpha: .87;
+    --lc-highlight: rgb(255 255 255 / .17);
+    --lc-glass-edge: rgb(255 255 255 / .17);
+    --lc-under-edge: rgb(0 0 0 / .16);
+    --lc-glass-text: 255 255 255;
+    --lc-glass-secondary: 229 222 255;
+    --lc-heading-fill: var(--c-ink);
+    --lc-reading: rgb(var(--lc-veil) / .57);
+  }
+
+  /*
+   * Keep the scene visible around the content.
+   * No changes to the cinematic canvas or its projection.
+   */
+
+  [data-lumora-film]:not([data-lc-solid])
+  > main > section:not(.ui-hero)
+  > :first-child::before {
+    background:
+      radial-gradient(
+        ellipse at 50% 48%,
+        var(--lc-reading) 10%,
+        rgb(var(--lc-veil) / .40) 72%,
+        rgb(var(--lc-veil) / .12) 100%
+      );
+  }
+
+  [data-lumora-film]:not([data-lc-solid])
+  > main > :is(
+    .lc-section-features,
+    .lc-section-quotes,
+    .lc-section-pricing
+  ) > :first-child::before {
+    background:
+      radial-gradient(
+        ellipse 78% 210px at 50% 80px,
+        rgb(var(--lc-veil) / .83),
+        rgb(var(--lc-veil) / .58) 51%,
+        transparent 100%
+      ),
+      linear-gradient(
+        rgb(var(--lc-veil) / .10),
+        rgb(var(--lc-veil) / .16)
+      );
+  }
+
+  /*
+   * Floating navigation.
+   * Retain sticky positioning and original stacking order.
+   */
+
+  [data-lumora-film]:not([data-lc-solid]) > header {
+    background-color:
+      rgb(var(--lc-panel-rgb) / var(--lc-nav-alpha));
+    background-image:
+      linear-gradient(
+        118deg,
+        var(--lc-glass-edge),
+        transparent 34%,
+        rgb(var(--lc-scene-rgb) / var(--lc-reflection))
+      );
+    -webkit-backdrop-filter:
+      blur(var(--lc-nav-blur)) saturate(126%);
+    backdrop-filter:
+      blur(var(--lc-nav-blur)) saturate(126%);
+    box-shadow:
+      inset 0 1px 0 var(--lc-highlight),
+      inset 0 -1px 0 var(--lc-glass-edge),
+      0 8px 24px rgb(0 0 0 / .07);
+  }
+
+  /*
+   * Hero readability remains localized around the copy.
+   * The interactive before/after image is untouched.
+   */
+
+  [data-lumora-film]:not([data-lc-solid])
+  .ui-hero-copy::before {
+    background:
+      radial-gradient(
+        ellipse at 43% 48%,
+        rgb(var(--lc-veil) / .83) 0%,
+        rgb(var(--lc-veil) / var(--lc-read-alpha)) 48%,
+        rgb(var(--lc-veil) / .32) 73%,
+        transparent 100%
+      );
+  }
+
+  [data-lumora-film]:not([data-lc-solid])
+  .ui-hero-copy > p {
+    color: rgb(var(--lc-glass-secondary));
+  }
+
+  /*
+   * Scene-revealing display letter interiors.
+   * No duplicated text, second video or canvas.
+   */
+
+  @supports (-webkit-text-stroke: 1px black)
+    and (color: color-mix(in srgb, black 80%, transparent)) {
+
+    [data-lumora-film]:not([data-lc-solid])
+    .ui-hero-title .gradient-text {
+      color:
+        color-mix(
+          in srgb,
+          var(--lc-heading-fill) 81%,
+          transparent
+        );
+      -webkit-text-stroke:
+        clamp(.7px, .095vw, 1.65px)
+        var(--lc-heading-fill);
+      paint-order: stroke fill;
+    }
+
+    .dark [data-lumora-film]:not([data-lc-solid])
+    .ui-hero-title .gradient-text {
+      color:
+        color-mix(
+          in srgb,
+          var(--lc-heading-fill) 86%,
+          transparent
+        );
+    }
+  }
+
+  /*
+   * Explicit homepage card markers prevent changes to
+   * artwork, editor previews and cards on other routes.
+   */
+
+  [data-lumora-film]:not([data-lc-solid])
+  :is(
+    .lc-glass-feature,
+    .lc-glass-quote,
+    .lc-glass-price
+  ) {
+    background-color:
+      rgb(var(--lc-panel-rgb) / var(--lc-panel-alpha));
+    background-image:
+      linear-gradient(
+        132deg,
+        var(--lc-glass-edge) 0%,
+        transparent 29%,
+        transparent 66%,
+        rgb(var(--lc-scene-rgb) / var(--lc-reflection))
+      );
+    -webkit-backdrop-filter:
+      blur(var(--lc-card-blur)) saturate(118%);
+    backdrop-filter:
+      blur(var(--lc-card-blur)) saturate(118%);
+    color: rgb(var(--lc-glass-text));
+    background-clip: padding-box;
+  }
+
+  [data-lumora-film]:not([data-lc-solid])
+  :is(
+    .lc-glass-feature,
+    .lc-glass-quote,
+    .lc-glass-price
+  ) .text-muted {
+    color: rgb(var(--lc-glass-secondary));
+  }
+
+  [data-lumora-film]:not([data-lc-solid])
+  .lc-glass-quote {
+    background-color:
+      rgb(var(--lc-panel-rgb) / .64);
+  }
+
+  [data-lumora-film]:not([data-lc-solid])
+  .lc-glass-price {
+    background-color:
+      rgb(var(--lc-panel-rgb) / var(--lc-panel-strong));
+  }
+
+  [data-lumora-film]:not([data-lc-solid])
+  .lc-glass-price.lc-glass-featured {
+    background-image:
+      linear-gradient(
+        145deg,
+        rgb(255 77 157 / .24),
+        rgb(255 77 157 / .09) 58%,
+        rgb(var(--lc-scene-rgb) / .13)
+      );
+  }
+
+  /*
+   * Preserve original button border, shine,
+   * hover translation, focus treatment and shadows.
+   */
+
+  [data-lumora-film]:not([data-lc-solid])
+  :is(header, main) .ui-button-solid:not(:disabled) {
+    background-color:
+      rgb(255 77 157 / var(--lc-primary-alpha));
+    background-image:
+      linear-gradient(
+        135deg,
+        rgb(255 255 255 / .17),
+        transparent 45%,
+        rgb(var(--lc-scene-rgb) / .07)
+      );
+    -webkit-backdrop-filter:
+      blur(var(--lc-button-blur)) saturate(122%);
+    backdrop-filter:
+      blur(var(--lc-button-blur)) saturate(122%);
+  }
+
+  /*
+   * Outline CTA links in the existing hero action row.
+   */
+
+  [data-lumora-film]:not([data-lc-solid])
+  .ui-hero-actions > a.bg-surface:not(.ui-button-solid) {
+    background-color:
+      rgb(var(--lc-panel-rgb) / .64);
+    background-image:
+      linear-gradient(
+        135deg,
+        var(--lc-glass-edge),
+        transparent 55%
+      );
+    -webkit-backdrop-filter:
+      blur(var(--lc-button-blur));
+    backdrop-filter:
+      blur(var(--lc-button-blur));
+  }
+
+  /*
+   * CTA remains visibly green, with dark ink.
+   */
+
+  [data-lumora-film]:not([data-lc-solid])
+  > main .ui-cta-surface {
+    background-color:
+      rgb(160 232 32 / var(--lc-green-alpha));
+    background-image:
+      linear-gradient(
+        123deg,
+        rgb(255 255 255 / .18),
+        transparent 43%,
+        rgb(var(--lc-scene-rgb) / .08)
+      );
+    -webkit-backdrop-filter:
+      blur(var(--lc-card-blur)) saturate(114%);
+    backdrop-filter:
+      blur(var(--lc-card-blur)) saturate(114%);
+    color: var(--ref-ink);
+  }
+
+  /*
+   * FAQ reading area.
+   * Preserve accordion structure and button semantics.
+   */
+
+  [data-lumora-film]:not([data-lc-solid])
+  > main .lc-section-faq > :first-child::before {
+    background:
+      radial-gradient(
+        ellipse at 50% 48%,
+        rgb(var(--lc-veil) / .85) 16%,
+        rgb(var(--lc-veil) / .64) 70%,
+        transparent 100%
+      );
+  }
+
+  /*
+   * Darker final glass plane.
+   */
+
+  [data-lumora-film]:not([data-lc-solid]) > footer {
+    background-color: rgb(10 8 18 / .82);
+    background-image:
+      linear-gradient(
+        158deg,
+        rgb(var(--lc-scene-rgb) / .13),
+        transparent 61%
+      );
+    -webkit-backdrop-filter: blur(14px) saturate(108%);
+    backdrop-filter: blur(14px) saturate(108%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / .15);
+  }
+
+  /*
+   * Readability-first fallback where backdrop filtering
+   * is unavailable.
+   */
+
+  @supports not (
+    (backdrop-filter: blur(1px)) or
+    (-webkit-backdrop-filter: blur(1px))
+  ) {
+    [data-lumora-film]:not([data-lc-solid]) {
+      --lc-panel-alpha: .92;
+      --lc-panel-strong: .95;
+      --lc-nav-alpha: .94;
+      --lc-primary-alpha: .97;
+      --lc-green-alpha: .97;
+    }
+
+    [data-lumora-film]:not([data-lc-solid])
+    .lc-glass-quote {
+      background-color: rgb(var(--lc-panel-rgb) / .93);
+    }
+  }
+
+  /*
+   * Touch and narrow screens.
+   * Avoid expensive large-area blur and preserve contrast.
+   */
+
+  @media (max-width: 767px), (pointer: coarse) {
+    [data-lumora-film]:not([data-lc-solid]) {
+      --lc-nav-blur: 11px;
+      --lc-card-blur: 7px;
+      --lc-button-blur: 4px;
+      --lc-panel-alpha: .72;
+      --lc-panel-strong: .80;
+      --lc-nav-alpha: .77;
+      --lc-primary-alpha: .90;
+      --lc-green-alpha: .90;
+      --lc-read-alpha: .78;
+    }
+
+    .dark [data-lumora-film]:not([data-lc-solid]) {
+      --lc-panel-alpha: .73;
+      --lc-panel-strong: .82;
+      --lc-nav-alpha: .79;
+      --lc-primary-alpha: .91;
+      --lc-green-alpha: .91;
+      --lc-read-alpha: .80;
+    }
+
+    [data-lumora-film]:not([data-lc-solid])
+    .lc-glass-quote {
+      background-color:
+        rgb(var(--lc-panel-rgb) / .76);
+    }
+
+    [data-lumora-film]:not([data-lc-solid])
+    .ui-hero-copy::before {
+      background:
+        radial-gradient(
+          ellipse at 49% 45%,
+          rgb(var(--lc-veil) / .88) 5%,
+          rgb(var(--lc-veil) / .75) 59%,
+          rgb(var(--lc-veil) / .37) 82%,
+          transparent 100%
+        );
+    }
+
+    [data-lumora-film]:not([data-lc-solid])
+    .ui-hero-title .gradient-text {
+      color: var(--lc-heading-fill);
+      -webkit-text-stroke-width: 0;
+    }
+
+    [data-lumora-film]:not([data-lc-solid])
+    > footer {
+      -webkit-backdrop-filter: blur(7px);
+      backdrop-filter: blur(7px);
+    }
+  }
+
+  @media (prefers-contrast: more) {
+    [data-lumora-film]:not([data-lc-solid])
+    :is(
+      .lc-glass-feature,
+      .lc-glass-quote,
+      .lc-glass-price
+    ) {
+      background: var(--c-surface);
+      color: var(--c-fg);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+
+    [data-lumora-film]:not([data-lc-solid])
+    .ui-hero-title .gradient-text {
+      color: var(--c-ink);
+      -webkit-text-stroke-width: 0;
+    }
+
+    [data-lumora-film]:not([data-lc-solid])
+    > header {
+      background: var(--c-bg);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+}

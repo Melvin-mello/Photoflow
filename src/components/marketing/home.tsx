@@ -65,13 +65,13 @@ export function SocialProof() {
 
 export function FeatureGrid() {
   return (
-    <Section>
+    <Section className="lc-section-features">
       <SectionHeading eyebrow="Everything in one tab" title="A full studio, minus the learning curve" body="Powerful where it counts, simple everywhere else." />
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {FEATURES.map((f, i) => (
           <Reveal key={f.slug} delay={i * 0.04}>
             <Link to={`/features/${f.slug}`} className="group block h-full">
-              <Card className="h-full p-6 transition group-hover:-translate-y-1 group-hover:shadow-lift">
+              <Card className="lc-glass-feature h-full p-6 transition group-hover:-translate-y-1 group-hover:shadow-lift">
                 <span className={cn("mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl border-[3px] border-ref-ink text-ref-ink shadow-soft", f.hue)}><f.icon className="h-6 w-6" aria-hidden /></span>
                 <h3 className="font-display text-lg font-normal uppercase leading-[1.15] tracking-[-0.5px]">{f.title}</h3>
                 <p className="mt-1 text-sm font-medium leading-[1.6] text-muted">{f.short}</p>
@@ -128,11 +128,11 @@ export function EditorTeaser() {
 
 export function Testimonials() {
   return (
-    <Section className="bg-surface-2/60">
+    <Section className="lc-section-quotes bg-surface-2/60">
       <SectionHeading eyebrow="Creators say" title="Made for people who post" />
       <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {TESTIMONIALS.map((t) => (
-          <Card key={t.name} className="p-6">
+          <Card key={t.name} className="lc-glass-quote p-6">
             <Quote className="mb-3 h-6 w-6 text-brand-text" aria-hidden />
             <blockquote className="text-base font-medium leading-[1.6] text-fg">{t.quote}</blockquote>
             <figcaption className="mt-5 flex items-center gap-3"><img src={t.avatar} alt="" width={40} height={40} className="h-10 w-10 rounded-full border-2 border-line" loading="lazy" /><span><span className="block text-sm font-extrabold">{t.name}</span><span className="block text-xs font-medium text-muted">{t.role}</span></span></figcaption>
@@ -146,11 +146,11 @@ export function Testimonials() {
 
 export function PricingTeaser({ plans }: { plans: Plan[] }) {
   return (
-    <Section>
+    <Section className="lc-section-pricing">
       <SectionHeading eyebrow="Pricing" title="Free forever. Pro when you're ready." />
       <div className="mx-auto grid max-w-5xl gap-5 md:grid-cols-3">
         {plans.map((p) => (
-          <Card key={p.id} className={cn("p-6", p.highlight && "border-line bg-brand-soft shadow-lift")}>
+          <Card key={p.id} className={cn("lc-glass-price p-6", p.highlight && "lc-glass-featured", p.highlight && "border-line bg-brand-soft shadow-lift")}>
             <h3 className="font-display text-lg font-normal uppercase leading-[1.15] tracking-[-0.5px]">{p.name}</h3>
             <p className="mt-2 font-display text-4xl font-normal leading-[1.1] tracking-[-1px]">${p.monthly}<span className="font-sans text-base font-medium tracking-normal text-muted">/mo</span></p>
             <p className="mt-2 text-sm font-medium leading-[1.6] text-muted">{p.tagline}</p>
@@ -164,7 +164,7 @@ export function PricingTeaser({ plans }: { plans: Plan[] }) {
 
 export function FaqSection() {
   return (
-    <Section className="pt-0">
+    <Section className="lc-section-faq pt-0">
       <SectionHeading eyebrow="FAQ" title="Questions, answered" />
       <div className="mx-auto max-w-3xl"><Accordion items={FAQ.slice(0, 6).map((f) => ({ q: f.q, a: f.a }))} /></div>
       <p className="mt-6 text-center text-sm"><Link className="font-extrabold text-fg underline decoration-ref-purple decoration-[3px] underline-offset-[5px] hover:decoration-ref-pink" to="/faq">See all questions</Link></p>
