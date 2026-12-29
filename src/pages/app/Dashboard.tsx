@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { CheckCircle2, Circle, Copy, Film, Gift, LayoutGrid, Plus, Upload } from "lucide-react";
+import { Link,useNavigate } from "react-router-dom";
+import { CheckCircle2, Circle, Film, LayoutGrid, Plus, Upload } from "lucide-react";
 import { adapters } from "@/lib/adapters";
 import { useAuth } from "@/context/AuthContext";
 import { useAsync } from "@/hooks/useAsync";
@@ -8,9 +8,8 @@ import { useSeo } from "@/hooks/useSeo";
 import { DocThumb } from "@/components/editor/DocThumb";
 import { NewDesignModal } from "@/components/app/NewDesignModal";
 import { TemplateCard } from "@/components/marketing/TemplateCard";
-import { ButtonLink, Button } from "@/components/ui/button";
-import { useToast } from "@/components/ui/overlay";
-import { Card, EmptyState, Progress, Skeleton, Stat } from "@/components/ui/misc";
+import { ButtonLink,Button } from "@/components/ui/button";
+import { Card,EmptyState,Progress,Skeleton } from "@/components/ui/misc";
 import { storageKey } from "@/config/brand";
 
 const TOUR_KEY = storageKey("tour");
@@ -19,13 +18,12 @@ export default function Dashboard() {
   useSeo({ title: "Home", path: "app", noindex: true });
   const { user } = useAuth();
   const nav = useNavigate();
-  const { toast } = useToast();
   const [modal, setModal] = useState<"image" | "collage" | "video" | null>(null);
   const { data: projects, loading } = useAsync(() => adapters.projects.list({ sort: "recent" }), []);
   const { data: tpl } = useAsync(() => adapters.templates.list({ search: (user?.onboarding.platforms[0] ?? "") + " " + (user?.onboarding.styles[0] ?? ""), limit: 6 }), [user?.id]);
-  const { data: stats } = useAsync(() => adapters.analytics.getSummary(30), []);
+  
   const [done, setDone] = useState<string[]>(() => JSON.parse(localStorage.getItem(TOUR_KEY) ?? '["account"]') as string[]);
-  const steps = [["account", "Create your account"], ["design", "Open a design in the editor"], ["export", "Export your first image"], ["brand", "Set up your brand kit"], ["invite", "Invite a teammate"]] as const;
+  const steps = [["account", "Create your account"], ["design", "Open a design in the editor"], ["export", "Export your first image"], ["brand", "Set up your brand kit"]] as const;
   const mark = (k: string) => setDone((d) => { const n = Array.from(new Set([...d, k])); localStorage.setItem(TOUR_KEY, JSON.stringify(n)); return n; });
   if (!user) return null;
   const actions = [
@@ -43,8 +41,7 @@ export default function Dashboard() {
           : <EmptyState icon={Plus} title="No projects yet" body="Create your first design to see it here." action={<Button onClick={() => setModal("image")}>New design</Button>} />}
       </section>
 
-      <div className="grid gap-6 lg:grid-cols-3">
-        <Card className="p-6 lg:col-span-2"><h2 className="mb-4 font-display text-[clamp(20px,3vw,28px)] font-normal uppercase leading-[1.15] tracking-[-0.5px] [overflow-wrap:anywhere]">Last 30 days</h2><div className="grid grid-cols-2 gap-4 sm:grid-cols-4">{stats ? <><Stat label="Exports" value={String(stats.totals.exports)} delta="+12%" /><Stat label="Projects" value={String(stats.totals.projects)} delta="+4%" /><Stat label="Shares" value={String(stats.totals.shares)} delta="-2%" /><Stat label="Storage" value={`${stats.totals.storageMb} MB`} /></> : Array.from({ length: 4 }, (_, i) => <Skeleton key={i} className="h-24" />)}</div></Card>
+      <div className="grid gap-6">
         <Card className="p-6"><h2 className="font-sans text-lg font-extrabold leading-tight tracking-normal">Getting started</h2><p className="mb-3 text-sm text-muted">{done.length} of {steps.length} complete</p><Progress value={(done.length / steps.length) * 100} label="Checklist progress" />
           <ul className="mt-4 space-y-2">{steps.map(([k, l]) => <li key={k}><button type="button" onClick={() => mark(k)} className="flex w-full items-center gap-2 text-left text-sm">{done.includes(k) ? <CheckCircle2 className="h-5 w-5 text-success" aria-hidden /> : <Circle className="h-5 w-5 text-muted" aria-hidden />}<span className={done.includes(k) ? "text-muted line-through" : ""}>{l}</span></button></li>)}</ul></Card>
       </div>
@@ -52,8 +49,6 @@ export default function Dashboard() {
       <section aria-labelledby="foryou"><div className="mb-4 flex items-center justify-between"><h2 id="foryou" className="font-display text-[clamp(20px,3vw,28px)] font-normal uppercase leading-[1.15] tracking-[-0.5px] [overflow-wrap:anywhere]">Templates for you</h2><Link className="text-sm font-extrabold text-brand-text underline decoration-ref-purple decoration-[3px] underline-offset-[5px] dark:decoration-ref-green contrast:decoration-current" to="/templates">Browse all</Link></div>
         <ul className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">{tpl?.items.map((t) => <li key={t.slug}><TemplateCard t={t} width={180} /></li>)}</ul></section>
 
-      <Card className="flex flex-col items-start gap-4 bg-ref-green p-6 text-ref-ink contrast:bg-surface contrast:text-fg sm:flex-row sm:items-center"><Gift className="h-10 w-10 shrink-0 text-ref-ink contrast:text-fg" aria-hidden /><div className="flex-1"><h2 className="font-sans text-lg font-extrabold leading-tight tracking-normal">Invite friends, earn credits</h2><p className="text-sm text-ref-ink contrast:text-fg">Give a friend 1 month of Pro; get 1 month for each friend who joins. You have <strong>{user.credits} credits</strong>.</p></div>
-        <Button variant="outline" icon={<Copy className="h-4 w-4" />} onClick={() => { void navigator.clipboard.writeText(`https://lumora.example/r/${user.referralCode}`); toast("Referral link copied"); }}>{user.referralCode}</Button></Card>
       <p className="text-center text-xs text-muted"><ButtonLink to="/templates" variant="ghost" size="sm">Need inspiration? Explore templates</ButtonLink></p>
       {modal && <NewDesignModal open onClose={() => setModal(null)} mode={modal} />}
     </div>

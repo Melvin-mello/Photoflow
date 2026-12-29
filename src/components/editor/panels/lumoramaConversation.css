@@ -1,0 +1,193 @@
+.lmcv {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  margin: 10px 0 14px;
+  padding: 12px;
+  border: 1px solid #51416b;
+  border-radius: 18px;
+  color: #f8f6ff;
+  background:
+    radial-gradient(ellipse at 100% 0%, #352353 0%, transparent 65%),
+    linear-gradient(145deg, #211936, #141120);
+  box-shadow: 0 3px 0 #0c0913;
+  text-align: left;
+  font-family: inherit;
+  color-scheme: dark;
+}
+
+.lmcv *,
+.lmcv *::before,
+.lmcv *::after {
+  box-sizing: border-box;
+}
+
+.lmcv .lmcv-engine,
+.lmcv .lmcv-caption,
+.lmcv .lmcv-engine-title,
+.lmcv .lmcv-caption > span,
+.lmcv .lmcv-clear {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lmcv .lmcv-engine,
+.lmcv .lmcv-caption {
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.lmcv .lmcv-engine-title,
+.lmcv .lmcv-caption > span {
+  color: #bdff50;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .08em;
+}
+
+.lmcv .lmcv-select {
+  width: 105px;
+  max-width: 100%;
+  min-height: 36px;
+  padding: 5px 8px;
+  border: 1px solid #8063b3;
+  border-radius: 10px;
+  color: #ffffff;
+  background: #2c2046;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.lmcv .lmcv-select option {
+  color: #ffffff;
+  background: #211936;
+}
+
+.lmcv .lmcv-select option:disabled {
+  color: #b9afcb;
+}
+
+.lmcv .lmcv-privacy,
+.lmcv .lmcv-hint {
+  margin: 8px 0 0;
+  color: #d4cbe7;
+  font-size: 11px;
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+.lmcv .lmcv-caption {
+  border-top: 1px solid #4b3b63;
+  margin: 11px 0 6px;
+  padding-top: 8px;
+}
+
+.lmcv .lmcv-clear {
+  justify-content: center;
+  min-height: 34px;
+  padding: 5px 8px;
+  border: 1px solid #765584;
+  border-radius: 9px;
+  color: #ffd6ee;
+  background: #38213e;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.lmcv .lmcv-clear:hover {
+  background: #512c57;
+}
+
+.lmcv .lmcv-log {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  max-height: min(280px, 34dvh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 3px 4px 4px 1px;
+  scrollbar-width: thin;
+  scrollbar-color: #946ce0 transparent;
+  border-radius: 10px;
+}
+
+.lmcv .lmcv-bubble {
+  width: fit-content;
+  max-width: 95%;
+  min-width: 0;
+  padding: 10px 11px;
+  border-radius: 14px;
+  overflow-wrap: anywhere;
+}
+
+.lmcv .lmcv-bubble p {
+  margin: 4px 0 0;
+  color: inherit;
+  white-space: pre-wrap;
+  font-size: 12px;
+  font-weight: 550;
+  line-height: 1.55;
+}
+
+.lmcv .lmcv-author {
+  display: block;
+  color: inherit;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .08em;
+}
+
+.lmcv .lmcv-user {
+  align-self: flex-end;
+  color: #171c0e;
+  background: #b6f746;
+  border: 1px solid #d5ff91;
+  border-bottom-right-radius: 4px;
+}
+
+.lmcv .lmcv-assistant {
+  align-self: flex-start;
+  color: #faf7ff;
+  background: #302547;
+  border: 1px solid #604e80;
+  border-bottom-left-radius: 4px;
+}
+
+.lmcv .lmcv-assistant .lmcv-author {
+  color: #d5baff;
+}
+
+.lmcv :is(button, select, [tabindex]):focus-visible {
+  outline: 3px solid #d0ff83;
+  outline-offset: 3px;
+}
+
+@media (max-width: 767px) {
+  .lmcv .lmcv-select {
+    min-height: 42px;
+    font-size: 16px;
+  }
+
+  .lmcv .lmcv-clear {
+    min-height: 42px;
+  }
+
+  .lmcv .lmcv-log {
+    max-height: 190px;
+  }
+}
+
+@media (forced-colors: active) {
+  .lmcv,
+  .lmcv .lmcv-bubble,
+  .lmcv .lmcv-select,
+  .lmcv .lmcv-clear {
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+}

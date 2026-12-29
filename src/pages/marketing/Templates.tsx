@@ -100,7 +100,7 @@ export function TemplateDetail() {
   const { data: t, loading } = useAsync(() => adapters.templates.getBySlug(slug), [slug]);
   const { data: related } = useAsync(async () => (t ? (await adapters.templates.list({ category: t.category, limit: 7 })).items.filter((x) => x.slug !== t.slug).slice(0, 6) : []), [t?.slug]);
   const [saved, setSaved] = useState(false);
-  useEffect(() => { void adapters.templates.isSaved(slug).then(setSaved); }, [slug]);
+  useEffect(() => { void adapters.templates.isSaved(slug).then(setSaved, () => setSaved(false)); }, [slug]);
   useSeo({ title: t?.name ?? "Template", path: `templates/${slug}`, description: t ? `${t.name}: an editable ${t.platform} template (${t.width}×${t.height}). Customise it in ${"the"} editor.` : undefined });
 
   if (loading) return <Section><Skeleton className="mx-auto h-[500px] max-w-3xl" /></Section>;

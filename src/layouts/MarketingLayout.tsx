@@ -1,16 +1,15 @@
-import { useEffect, useState } from "react";
-import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
-import { Contrast, Globe, Menu as MenuIcon, Moon, Sun, X } from "lucide-react";
+import { useEffect,useState } from "react";
+import { Link,NavLink,Outlet,useLocation } from "react-router-dom";
+import { Contrast,Globe,Menu as MenuIcon,Moon,Sun,X } from "lucide-react";
 import { BRAND } from "@/config/brand";
-import { useI18n, LOCALES } from "@/i18n";
+import { useI18n,LOCALES } from "@/i18n";
 import { useAuth } from "@/context/AuthContext";
-import { useTheme, type Theme } from "@/components/ThemeProvider";
+import { useTheme,type Theme } from "@/components/ThemeProvider";
 import { Logo } from "@/components/Logo";
 import { ButtonLink } from "@/components/ui/button";
 import { Menu } from "@/components/ui/overlay";
 import { SkipLink } from "@/components/shell/SkipLink";
 import { CookieBanner } from "@/components/shell/CookieBanner";
-import { FeedbackWidget } from "@/components/shell/FeedbackWidget";
 import { FEATURES } from "@/content/features";
 import { cn } from "@/utils/cn";
 
@@ -103,9 +102,9 @@ function Header() {
 
 const COLS: { title: string; links: [string, string][] }[] = [
   { title: "Product", links: [["Photo editor", "/features/photo-editor"], ["Collage maker", "/features/collage-maker"], ["Video editor", "/features/video-editor"], ["Resize", "/features/resize"], ["Filters", "/features/filters"], ["AI tools", "/features/ai-tools"], ["Templates", "/templates"], ["Download", "/download"]] },
-  { title: "Company", links: [["About", "/about"], ["Careers", "/careers"], ["Press", "/press"], ["Contact", "/contact"], ["Status", "/status"], ["Enterprise", "/enterprise"]] },
-  { title: "Resources", links: [["Blog", "/blog"], ["Help center", "/help"], ["FAQ", "/faq"], ["Changelog", "/changelog"], ["Roadmap", "/roadmap"], ["Community", "/community"]] },
-  { title: "Programs", links: [["Creators", "/creators"], ["Affiliates", "/affiliates"], ["Pricing", "/pricing"]] },
+  { title: "Company", links: [["About", "/about"], ["Press", "/press"], ["Contact", "/contact"], ] },
+  { title: "Resources", links: [["Blog", "/blog"], ["Help center", "/help"], ["FAQ", "/faq"], ] },
+  { title: "Plans", links: [["Pricing", "/pricing"]] },
   { title: "Legal", links: [["Privacy", "/legal/privacy"], ["Terms", "/legal/terms"], ["Cookies", "/legal/cookies"], ["DMCA", "/legal/dmca"], ["Accessibility", "/legal/accessibility"]] },
 ];
 
@@ -141,7 +140,7 @@ export function MarketingLayout() {
       <main id="main" tabIndex={-1}><Outlet /></main>
       <Footer />
       <CookieBanner />
-      <FeedbackWidget className="bottom-20" />
+      
     </>
   );
 }

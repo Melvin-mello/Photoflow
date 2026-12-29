@@ -28,8 +28,7 @@ export function AuthShell({ title, subtitle, children, footer }: { title: string
       </div>
       <div className="ui-auth-surface relative hidden items-center justify-center overflow-hidden p-12 lg:flex" aria-hidden>
         <div className="absolute -left-20 top-10 h-72 w-72 rounded-full border-[3px] border-ref-ink bg-ref-pink shadow-lift" />
-        <div className="relative max-w-md"><p className="font-display text-[clamp(28px,5vw,44px)] font-normal uppercase leading-[1.15] tracking-[-1px]">“Edit, resize and schedule a week of posts before lunch.”</p><p className="mt-4 font-extrabold leading-[1.4]">— Imani B., travel creator (sample quote)</p>
-          <div className="mt-10 grid grid-cols-3 gap-3">{[11, 22, 33, 44, 55, 66].map((s) => <img key={s} src={`https://picsum.photos/seed/auth${s}/200/260`} alt="" className="aspect-[3/4] rounded-2xl border-[3px] border-ref-ink object-cover shadow-lift" loading="lazy" />)}</div></div>
+        <div className="relative max-w-md"><p className="font-display text-[clamp(28px,5vw,44px)] font-normal uppercase leading-[1.15] tracking-[-1px]">Make every photo feel finished.</p><div className="mt-10 grid grid-cols-3 gap-3">{[11, 22, 33, 44, 55, 66].map((s) => <img key={s} src={`https://picsum.photos/seed/auth${s}/200/260`} alt="" className="aspect-[3/4] rounded-2xl border-[3px] border-ref-ink object-cover shadow-lift" loading="lazy" />)}</div></div>
       </div>
     </div>
   );

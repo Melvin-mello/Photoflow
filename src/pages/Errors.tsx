@@ -25,5 +25,5 @@ export function ServerError() {
 }
 export function Maintenance() {
   useSeo({ title: "Scheduled maintenance", noindex: true, path: "maintenance" });
-  return <Screen icon={Hammer} code="Back soon" title="We're polishing the studio" body="Lumora is down for scheduled maintenance and will be back shortly. Your saved work is safe."><ButtonLink to="/status">View status</ButtonLink></Screen>;
+  return <Screen icon={Hammer} code="Back soon" title="We're polishing the studio" body="Lumorama is down for scheduled maintenance and will be back shortly. Your saved work is safe."><ButtonLink to="/">Back to home</ButtonLink></Screen>;
 }

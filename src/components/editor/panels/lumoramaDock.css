@@ -1,0 +1,360 @@
+.lmd-portal {
+  position: relative;
+  z-index: 38;
+  pointer-events: none;
+}
+
+.lmd-shell.lma-chat {
+  --lmd-lime: #a0e820;
+  --lmd-pink: #ff4d9d;
+  --lmd-purple: #7c5cff;
+  box-sizing: border-box;
+  display: block;
+  min-width: 0;
+  max-width: calc(100vw - 16px);
+  margin: 0;
+  padding: 12px 14px 13px;
+  border: 2px solid #0c0b12;
+  border-radius: 23px;
+  color: #fff;
+  background:
+    radial-gradient(
+      ellipse at 0% 0%,
+      rgba(124,92,255,.21),
+      transparent 65%
+    ),
+    linear-gradient(135deg,#211936,#111019 73%);
+  box-shadow:
+    0 0 0 1px rgba(190,167,255,.75) inset,
+    4px 5px 0 #111,
+    0 12px 32px rgba(33,18,73,.22);
+  pointer-events: auto;
+  isolation: isolate;
+  font-family: Inter,system-ui,sans-serif;
+  text-align: left;
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.lmd-shell *,
+.lmd-shell *::before,
+.lmd-shell *::after {
+  box-sizing: border-box;
+}
+
+.lmd-shell::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  top: 0;
+  left: 13%;
+  width: 74%;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #a0e820 25%,
+    #c1a5ff 55%,
+    #ff4d9d 82%,
+    transparent
+  );
+}
+
+.lmd-shell .lmd-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  margin: 0 0 7px;
+}
+
+.lmd-shell .lmd-brand,
+.lmd-shell .lmd-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lmd-shell .lmd-brand {
+  color: #fff;
+  font-size: 11px;
+  font-weight: 950;
+  letter-spacing: .055em;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.lmd-shell .lmd-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 29px;
+  height: 29px;
+  border-radius: 9px;
+  background: #a0e820;
+  color: #111;
+  border: 1.5px solid #0c0b12;
+  transform: rotate(-5deg);
+  box-shadow: 2px 2px 0 #08070e;
+}
+
+.lmd-shell .lmd-mode {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #b8f545;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: .08em;
+}
+
+.lmd-shell .lmd-mode i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #a0e820;
+  box-shadow: 0 0 8px rgba(160,232,32,.6);
+}
+
+.lmd-shell button.lmd-minimize {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  padding: 0;
+  cursor: pointer;
+  color: #f2ebff;
+  border: 1px solid #77658e;
+  background: #302642;
+  border-radius: 11px;
+  box-shadow: none;
+  touch-action: manipulation;
+}
+
+.lmd-shell .lmd-body {
+  width: 100%;
+  min-width: 0;
+}
+
+.lmd-shell .lmd-body .lma-input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  color: #fff;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.lmd-shell .lmd-body .lma-input textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 53px;
+  min-height: 45px;
+  max-height: 84px;
+  resize: none;
+  padding: 7px 3px;
+  margin: 0;
+  border: 0;
+  outline: none;
+  border-radius: 7px;
+  background: transparent;
+  box-shadow: none;
+  color: #fff;
+  caret-color: #a0e820;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.35;
+  overflow-y: auto;
+}
+
+.lmd-shell .lmd-body .lma-input textarea::placeholder {
+  color: #cfc5e4;
+  opacity: 1;
+}
+
+.lmd-shell .lmd-body .lma-input textarea:focus {
+  background: rgba(255,255,255,.035);
+  outline: none;
+  box-shadow: none;
+}
+
+.lmd-shell .lmd-body .lma-input .lma-send {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 7px 0 0;
+  padding: 0;
+  color: #d4cae7;
+  background: transparent;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.lmd-shell .lmd-body .lma-input .lma-send > span,
+.lmd-shell .lmd-body .lma-input .lma-send > small {
+  color: #d4cae7;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.lmd-shell .lmd-body .lma-input .lma-send button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 42px;
+  max-width: 100%;
+  margin: 0;
+  padding: 9px 15px;
+  background: #a0e820;
+  color: #111;
+  border: 2px solid #0b0910;
+  border-radius: 13px;
+  box-shadow: 2px 2px 0 #08070e;
+  font-size: 12px;
+  font-weight: 850;
+  line-height: 1.2;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.lmd-shell .lmd-body .lma-input .lma-send button:disabled {
+  background: #87976b;
+  color: #161a11;
+  opacity: .78;
+  cursor: not-allowed;
+}
+
+.lmd-shell:focus-within {
+  box-shadow:
+    0 0 0 2px #a88bff inset,
+    4px 5px 0 #111,
+    0 12px 36px rgba(124,92,255,.28);
+}
+
+.lmd-shell button:focus-visible {
+  outline: 3px solid #ff83bb;
+  outline-offset: 3px;
+}
+
+.lmd-shell.lmd-minimized {
+  padding: 0;
+  border-radius: 19px;
+}
+
+.lmd-shell .lmd-open {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px;
+  background: transparent;
+  color: #fff;
+  border: 0;
+  border-radius: 17px;
+  box-shadow: none;
+  font-size: 13px;
+  font-weight: 850;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.lmd-shell .lmd-open svg {
+  color: #a0e820;
+}
+
+.lmd-shell.lmd-compact {
+  padding: 9px 11px 10px;
+  border-radius: 18px;
+}
+
+.lmd-shell.lmd-compact.lmd-minimized {
+  padding: 0;
+}
+
+.lmd-shell.lmd-compact .lmd-header {
+  margin-bottom: 3px;
+}
+
+.lmd-shell.lmd-compact .lmd-brand {
+  font-size: 10px;
+  gap: 6px;
+}
+
+.lmd-shell.lmd-compact .lmd-icon {
+  width: 25px;
+  height: 25px;
+}
+
+.lmd-shell.lmd-compact .lmd-mode {
+  font-size: 8px;
+}
+
+.lmd-shell.lmd-compact .lmd-body .lma-input textarea {
+  height: 45px;
+  min-height: 42px;
+  padding: 4px 2px;
+}
+
+.lmd-shell.lmd-compact .lmd-body .lma-input .lma-send {
+  margin-top: 3px;
+}
+
+.lmd-shell.lmd-compact .lmd-body .lma-input .lma-send button {
+  min-height: 39px;
+  padding: 7px 11px;
+  font-size: 11px;
+}
+
+@media (hover:hover) {
+  .lmd-shell .lmd-minimize:hover {
+    background: #48375e;
+  }
+
+  .lmd-shell .lmd-open:hover {
+    background: #33254e;
+  }
+
+  .lmd-shell .lmd-body .lma-input .lma-send button:not(:disabled):hover {
+    background: #b8f545;
+  }
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  .lmd-shell button {
+    transition:
+      background-color .15s ease,
+      box-shadow .15s ease;
+  }
+}
+
+@media (forced-colors:active) {
+  .lmd-shell.lma-chat {
+    background: Canvas;
+    color: CanvasText;
+    border: 2px solid CanvasText;
+    box-shadow: none;
+  }
+
+  .lmd-shell button {
+    border: 2px solid ButtonText;
+  }
+
+  .lmd-shell .lmd-body .lma-input textarea {
+    color: CanvasText;
+    border: 1px solid CanvasText;
+  }
+}

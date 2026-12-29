@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { Clipboard, Download, Share2 } from "lucide-react";
-import { adapters } from "@/lib/adapters";
 import { SIZE_PRESETS } from "@/lib/editor/presets";
 import { resizeDoc } from "@/lib/editor/resize";
 import { exportDoc, type ExportFormat } from "@/lib/editor/render";
@@ -30,7 +29,7 @@ export function ExportDialog({ open, onClose }: { open: boolean; onClose: () => 
 
   const run = async (k: string, fn: () => Promise<void>) => {
     setBusy(k);
-    try { await fn(); adapters.analytics.track("export", { format, scale }); } catch (e) { toast(e instanceof Error ? e.message : "Export failed", "error"); }
+    try { await fn(); } catch (e) { toast(e instanceof Error ? e.message : "Export failed", "error"); }
     setBusy(null);
   };
 

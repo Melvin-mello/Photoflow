@@ -1,3 +1,4 @@
+import { LumoramaPro } from "./LumoramaPro";
 import { useEffect, useRef, useState } from "react";
 import { Eye, RotateCcw, Sparkles, Wand2 } from "lucide-react";
 import { adapters } from "@/lib/adapters";
@@ -47,9 +48,10 @@ export function AdjustPanel() {
       <div className="mb-3 flex flex-wrap gap-2">
         <CompareButton />
         <button type="button" className={btn} onClick={() => useEditor.getState().updateLayer<ImageLayer>(img.id, { adjustments: defaultAdjustments() })}><RotateCcw className="h-4 w-4" aria-hidden />Reset</button>
-        <button type="button" className={btn} disabled={busy} onClick={async () => { setBusy(true); const r = await adapters.ai.autoEnhance(img.src); set(r, "auto"); setBusy(false); toast("Auto-enhance applied"); }}><Wand2 className="h-4 w-4" aria-hidden />{busy ? "Analysing…" : "Auto"}</button>
+        <button type="button" className={btn} disabled={busy} onClick={async () => { setBusy(true); try { const r = await adapters.ai.autoEnhance(img.src); set(r, "auto"); toast("Auto-enhance applied"); } catch { toast("Could not analyse this photo", "error"); } setBusy(false); }}><Wand2 className="h-4 w-4" aria-hidden />{busy ? "Analysing…" : "Auto"}</button>
         <ApplyAll from={img} />
       </div>
+      <LumoramaPro image={img} />
       {GROUPS.map((g) => (
         <Section key={g.title} title={g.title}>{g.items.map(([k, label, min, max]) => <Slider key={k} label={label} min={min} max={max} value={adj[k]} onChange={(v) => set({ [k]: v }, k)} />)}</Section>
       ))}

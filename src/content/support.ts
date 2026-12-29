@@ -10,7 +10,7 @@ export const HELP: HelpCategory[] = [
       a("create-your-first-design", "Create your first design", "Start from a photo, a template or a blank canvas.", ["Click New design in the app.", "Choose a size preset or enter a custom size.", "Drag a photo onto the canvas or pick a sample.", "Use the tool rail on the left to edit."], "Press ⌘/Ctrl + K to open the command palette and search every action."),
       a("import-photos", "Import photos from anywhere", "Drag-and-drop, file picker, clipboard, URL or camera.", ["Open the Import dialog from the top bar.", "Choose a source: device, URL, camera or sample.", "Photos over 25 MB are rejected; very large images are downscaled to 4096 px."], "You can paste an image straight from your clipboard with ⌘/Ctrl + V."),
       a("keyboard-shortcuts", "Keyboard shortcuts", "Work faster with a keyboard-first workflow.", ["Press ? inside the editor to open the cheatsheet.", "Undo with ⌘/Ctrl + Z, redo with Shift + ⌘/Ctrl + Z.", "Nudge selected layers with the arrow keys; hold Shift for bigger steps."], "Power users can toggle Power mode in Settings."),
-      a("install-as-app", "Install Lumora as an app", "Use the PWA for offline editing.", ["Open the Download page.", "Click Install app (Chrome, Edge) or Share → Add to Home Screen (Safari).", "Local projects keep working offline."], "Offline projects sync the next time you connect."),
+      a("install-as-app", "Install Lumorama as an app", "Use the PWA for offline editing.", ["Open the Download page.", "Click Install app (Chrome, Edge) or Share → Add to Home Screen (Safari).", "Local projects keep working offline."], "Offline projects sync the next time you connect."),
     ],
   },
   {
@@ -43,10 +43,9 @@ export const HELP: HelpCategory[] = [
     ],
   },
   {
-    slug: "account-and-billing", title: "Account & billing", blurb: "Plans, invoices and security.",
+    slug: "account-and-billing", title: "Account & plan", blurb: "Your free plan and account security.",
     articles: [
-      a("change-your-plan", "Change or cancel your plan", "Upgrade, downgrade or cancel any time.", ["Open Settings → Billing.", "Choose a plan, or select Cancel subscription.", "Access continues until the end of the billing period."], "Switching to yearly saves 33%."),
-      a("download-invoices", "Download invoices", "Find receipts for every payment.", ["Open Settings → Billing.", "Scroll to Invoices.", "Click Download beside an invoice."], "Add your VAT ID in the billing details to include it on invoices."),
+      a("change-your-plan", "Understand your free plan", "Learn what is included in your free Lumorama plan.", ["Open Settings and select Your plan.","Review the creative tools included with Lumorama Free.","Edit photos and videos without a subscription.","Cloud AI will have daily usage limits when connected."], "Everything in the free plan works without a payment method."),
       a("reset-password", "Reset your password", "Regain access to your account.", ["Click Forgot password on the log-in page.", "Enter your email and check your inbox.", "Open the link and choose a new password."], "Links expire after 60 minutes."),
       a("invite-teammates", "Invite teammates", "Roles for owners, admins, editors and viewers.", ["Open Team.", "Click Invite and enter an email.", "Pick a role; you can change it later."], "Viewers can comment but not edit."),
     ],
@@ -63,19 +62,17 @@ export const HELP: HelpCategory[] = [
 export const ALL_ARTICLES = HELP.flatMap((c) => c.articles.map((art) => ({ ...art, category: c })));
 
 export const FAQ = [
-  { q: "Is Lumora really free?", a: "Yes. The free plan includes the full photo editor, collage maker and 48 filters. Pro unlocks premium templates, retouching, background removal and 4× export." },
-  { q: "Do I need to install anything?", a: "No. Lumora runs in your browser, and you can install it as a PWA for offline editing." },
+  { q: "Is Lumorama really free?", a: "Yes. Lumorama offers one free plan with photo editing, video editing and local editing commands. No subscription or credit card is required." },
+  { q: "Do I need to install anything?", a: "No. Lumorama runs in your browser, and you can install it as a PWA for offline editing." },
   { q: "Are my photos uploaded to a server?", a: "Editing happens on your device. Photos are only stored in the cloud if you save a project to your account." },
   { q: "What file formats can I export?", a: "PNG, JPG and WebP at 1×, 2× or 4×, with optional transparency. Video exports as MP4/WebM." },
   { q: "Can I use designs commercially?", a: "Yes. Everything you create is yours, including on the free plan. Premium assets can be used in your own designs but not resold as-is." },
   { q: "Is there a mobile app?", a: "The web app is fully responsive and installable. Native iOS and Android apps are on our roadmap." },
   { q: "How does the Team plan work?", a: "Teams share a brand kit, templates and projects, with roles and commenting. Five seats are included; extra seats are billed per month." },
-  { q: "Can I cancel anytime?", a: "Absolutely. Cancel in two clicks from Billing and keep Pro until the end of your period." },
 ];
 
 export const PRICING_FAQ = [
-  { q: "Can I switch plans later?", a: "Yes, upgrade or downgrade at any time. Changes are prorated." },
+  { q: "Do I need to choose a subscription?", a: "No. Lumorama currently offers one free plan without subscriptions or payments." },
   { q: "Do you offer student or non-profit discounts?", a: "Yes — 50% off for verified students, teachers and registered non-profits. Contact us." },
-  { q: "What payment methods do you accept?", a: "All major credit and debit cards, plus Apple Pay and Google Pay." },
   { q: "Is there a refund policy?", a: "Annual plans can be refunded within 14 days of purchase." },
 ];

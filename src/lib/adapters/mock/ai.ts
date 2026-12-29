@@ -2,7 +2,6 @@ import type { Adjustments } from "@/lib/editor/types";
 import { loadImage } from "@/lib/editor/images";
 import { SIZE_PRESETS } from "@/lib/editor/presets";
 import type { AIAdapter } from "../types";
-import { delay } from "./store";
 
 /**
  * Mock AI adapter: everything runs locally with simple heuristics so the UI is fully
@@ -40,7 +39,6 @@ const clamp = (v: number, lo = -100, hi = 100) => Math.max(lo, Math.min(hi, Math
 
 export const mockAI: AIAdapter = {
   async autoEnhance(url) {
-    await delay(500);
     const s = stats(await sample(url));
     const out: Partial<Adjustments> = {
       exposure: clamp((0.5 - s.mean) * 60),
@@ -55,7 +53,6 @@ export const mockAI: AIAdapter = {
     return out;
   },
   async suggestFilter(url) {
-    await delay(450);
     const s = stats(await sample(url));
     if (s.sat < 0.12) return { filterId: "noir", reason: "Low colour — a monochrome look will emphasise tone and texture." };
     if (s.mean < 0.35) return { filterId: "cinema-teal", reason: "A moody, dark scene suits a teal & orange cinematic grade." };
@@ -64,7 +61,6 @@ export const mockAI: AIAdapter = {
     return { filterId: "fresh-mint", reason: "Cool, balanced colours pair well with a fresh, clean grade." };
   },
   async generateCaption({ topic, tone, platform }) {
-    await delay(600);
     const t = topic.trim() || "this moment";
     const openers: Record<string, string> = {
       playful: `Plot twist: ${t} just got better ✨`,
@@ -77,7 +73,6 @@ export const mockAI: AIAdapter = {
     return { caption: `${openers[tone] ?? openers.minimal}\n\nSave this for later and tell us what you think 👇`, hashtags: Array.from(new Set(tags)) };
   },
   async suggestCrops(url) {
-    await delay(500);
     const d = await sample(url, 48);
     let sx = 0, sy = 0, sw = 0;
     for (let y = 1; y < d.height - 1; y++) {
@@ -97,7 +92,6 @@ export const mockAI: AIAdapter = {
     });
   },
   async removeBackground(url) {
-    await delay(700);
     const im = await loadImage(url);
     const s = Math.min(1, 1600 / Math.max(im.naturalWidth, im.naturalHeight));
     const w = Math.round(im.naturalWidth * s), h = Math.round(im.naturalHeight * s);
@@ -140,7 +134,6 @@ export const mockAI: AIAdapter = {
     return f.toDataURL("image/png");
   },
   async upscale(url, factor) {
-    await delay(900);
     const im = await loadImage(url);
     const c = document.createElement("canvas");
     c.width = im.naturalWidth * factor; c.height = im.naturalHeight * factor;
@@ -152,7 +145,6 @@ export const mockAI: AIAdapter = {
     return c.toDataURL("image/jpeg", 0.92);
   },
   async denoise(url, strength) {
-    await delay(700);
     const im = await loadImage(url);
     const c = document.createElement("canvas");
     c.width = im.naturalWidth; c.height = im.naturalHeight;
@@ -163,9 +155,5 @@ export const mockAI: AIAdapter = {
     g.filter = `blur(${0.6 + strength / 60}px)`;
     g.drawImage(im, 0, 0);
     return c.toDataURL("image/jpeg", 0.92);
-  },
-  async slimFace(url, amount) {
-    await delay(600);
-    return { url, supported: false, note: `Demo mode: face slimming (${amount}%) needs a face-landmark model. Connect one in AIAdapter.slimFace.` };
   },
 };

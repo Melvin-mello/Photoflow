@@ -1,0 +1,227 @@
+.lmvp-workspace {
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.lmvp-main {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.lmvp-stage {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 150px;
+  flex: 1 1 0%;
+  padding: 14px;
+  overflow: hidden;
+  container-type: size;
+  container-name: lumorama-video;
+}
+
+.lmvp-frame {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  margin: auto;
+  overflow: hidden;
+  background: #08080b;
+  outline: 1px solid rgba(144, 128, 194, .32);
+  box-shadow:
+    0 10px 34px rgba(0, 0, 0, .18),
+    0 2px 0 rgba(0, 0, 0, .28);
+}
+
+.lmvp-frame > .lmvp-video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  visibility: visible;
+  opacity: 1;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  object-fit: cover;
+  object-position: center;
+  background: #08080b;
+}
+
+.lmvp-controls {
+  box-sizing: border-box;
+  position: relative;
+  min-height: 108px;
+  max-height: 44%;
+  flex: 0 1 auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+
+.lmvp-controls:focus-visible {
+  outline: 3px solid #8260da;
+  outline-offset: -3px;
+}
+
+.lmvp-feedback {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  display: grid;
+  place-items: center;
+  padding: 8px;
+  overflow: auto;
+  pointer-events: none;
+}
+
+.lmvp-loading,
+.lmvp-feedback-card {
+  box-sizing: border-box;
+  max-width: 100%;
+  border: 1px solid #77619a;
+  border-radius: 15px;
+  color: #ffffff;
+  background: rgba(25, 18, 42, .94);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, .3);
+  text-align: center;
+  font-family: inherit;
+}
+
+.lmvp-loading {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 14px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.lmvp-loading > span {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  border: 2px solid #685586;
+  border-top-color: #baff49;
+  border-radius: 50%;
+  animation: lmvp-spin .8s linear infinite;
+}
+
+@keyframes lmvp-spin {
+  to { transform: rotate(360deg); }
+}
+
+.lmvp-feedback-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  max-width: 310px;
+  padding: 12px;
+  pointer-events: auto;
+  overflow-wrap: anywhere;
+  margin: auto;
+}
+
+.lmvp-feedback-card strong {
+  color: #f9e9ff;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.lmvp-feedback-card > span {
+  color: #e2d9f1;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.lmvp-feedback-card button {
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 2px solid #111111;
+  border-radius: 10px;
+  color: #111111;
+  background: #b5f448;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.lmvp-feedback-card button:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 767px) {
+  .lmvp-workspace {
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .lmvp-main {
+    flex: 0 0 auto;
+    width: 100%;
+    height: clamp(340px, 67dvh, 730px);
+    min-height: 340px;
+  }
+
+  .lmvp-stage {
+    min-height: 185px;
+    padding: 9px;
+  }
+
+  .lmvp-controls {
+    max-height: 40%;
+    min-height: 118px;
+    padding: 10px;
+    overscroll-behavior-y: auto;
+  }
+
+  .lmvp-frame {
+    border-radius: 13px;
+  }
+
+  .lmvp-workspace > :not(.lmvp-main):not([role="dialog"]) {
+    flex-shrink: 0;
+  }
+}
+
+@media (min-width: 768px) and (max-height: 520px) {
+  .lmvp-main {
+    min-height: 300px;
+  }
+
+  .lmvp-stage {
+    min-height: 146px;
+    padding: 8px;
+  }
+
+  .lmvp-controls {
+    min-height: 104px;
+    max-height: 43%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lmvp-loading > span {
+    animation: none;
+  }
+}

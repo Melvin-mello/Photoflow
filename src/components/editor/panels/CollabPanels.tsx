@@ -1,9 +1,11 @@
+import { fitBox } from "@/lib/editor/defaults";
+import { loadImage } from "@/lib/editor/images";
+import { img as picsum } from "@/config/media";
 import { useState } from "react";
 import { Check, Download, History as HistoryIcon, Link2, MessageSquare, Plug, RotateCcw } from "lucide-react";
 import { adapters } from "@/lib/adapters";
-import { img as picsum } from "@/config/media";
-import { createDoc, createImageLayer, createTextLayer, fitBox } from "@/lib/editor/defaults";
-import { importImageFile, loadImage, validateImageFile } from "@/lib/editor/images";
+import { createDoc, createImageLayer, createTextLayer } from "@/lib/editor/defaults";
+import { importImageFile, validateImageFile } from "@/lib/editor/images";
 import { exportDoc } from "@/lib/editor/render";
 import { measureTextHeight } from "@/lib/editor/text";
 import { createZip, downloadBlob } from "@/lib/editor/zip";

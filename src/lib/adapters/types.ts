@@ -26,6 +26,7 @@ export interface AuthAdapter {
   resetPassword(token: string, newPassword: string): Promise<void>;
   verifyEmail(token: string): Promise<void>;
   resendVerification(): Promise<void>;
+  changePassword(current: string, next: string): Promise<void>;
 }
 
 export interface UserAdapter {
@@ -162,7 +163,6 @@ export interface AIAdapter {
   removeBackground(imageUrl: string): Promise<string>;
   upscale(imageUrl: string, factor: 2 | 4): Promise<string>;
   denoise(imageUrl: string, strength: number): Promise<string>;
-  slimFace(imageUrl: string, amount: number): Promise<{ url: string; supported: boolean; note: string }>;
 }
 
 export interface ScheduledPost { id: string; title: string; platform: string; date: string; time: string; status: "scheduled" | "published" | "draft"; projectId?: string; caption?: string; thumb?: string }

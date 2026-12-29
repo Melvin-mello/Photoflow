@@ -42,6 +42,17 @@ async function loadUser(u: SbUser): Promise<User> {
 const origin = (): string => window.location.origin + "/";
 
 export const supabaseAuth: AuthAdapter = {
+  async changePassword(current, next) {
+    needConfig();
+    if (next.length < 8) throw new Error("Password must be at least 8 characters.");
+    const { data: u } = await supabase.auth.getUser();
+    const email = u.user?.email;
+    if (!email) throw new Error("Please sign in again to change your password.");
+    const { error: e1 } = await supabase.auth.signInWithPassword({ email, password: current });
+    if (e1) throw new Error("Your current password is incorrect.");
+    const { error } = await supabase.auth.updateUser({ password: next });
+    if (error) throw readable(error);
+  },
   async signUp({ name, email, password }) {
     needConfig();
     const { data, error } = await supabase.auth.signUp({

@@ -150,7 +150,7 @@ export function BackgroundPanel() {
             <button type="button" disabled={busy} className={cn(btn, "w-full !bg-brand !text-brand-fg")} onClick={async () => { setBusy(true); try { const out = await adapters.ai.removeBackground(img.src); useEditor.getState().updateLayer<ImageLayer>(img.id, { src: out, originalSrc: img.originalSrc ?? img.src }); toast("Background removed"); } catch { toast("Could not remove the background", "error"); } setBusy(false); }}>{busy ? "Cutting out…" : "Remove background"}</button>
             <Slider label="Feather edges" min={0} max={12} step={0.5} value={feather} onChange={setFeather} format={(v) => `${v}px`} />
             <div className="flex gap-1.5"><button type="button" className={btn} disabled={!img.originalSrc} onClick={async () => useEditor.getState().updateLayer<ImageLayer>(img.id, { src: await featherImage(img.src, feather) })}>Apply feather</button><button type="button" className={btn} disabled={!img.originalSrc} onClick={() => useEditor.getState().updateLayer<ImageLayer>(img.id, { src: img.originalSrc ?? img.src, originalSrc: undefined })}>Restore original</button></div>
-            <p className="text-[11px] text-muted">Built-in model works best on plain backdrops. Plug in an ONNX model in <code>AIAdapter.removeBackground</code>.</p>
+            <p className="text-[11px] text-muted">Runs on your device and works best on plain backdrops.</p>
           </>
         )}</Section>
       <Section title="Canvas background">

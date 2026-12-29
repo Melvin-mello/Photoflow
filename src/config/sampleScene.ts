@@ -1,0 +1,3 @@
+// Illustrated sample scene for the landing-page filter demos (stored locally, no third-party host).
+const SVG = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 1000'><defs><linearGradient id='s' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#6f8fb8'/><stop offset='.6' stop-color='#e3c9a0'/></linearGradient></defs><rect width='800' height='1000' fill='url(#s)'/><circle cx='560' cy='520' r='90' fill='#f3e3b8'/><path d='M0 640 C160 560 300 600 440 650 S700 600 800 640 V1000 H0Z' fill='#5d6f5a'/><path d='M0 760 C200 690 360 760 520 740 S720 720 800 760 V1000 H0Z' fill='#3f4f42'/></svg>";
+export const SAMPLE_SCENE = "data:image/svg+xml;utf8," + encodeURIComponent(SVG);

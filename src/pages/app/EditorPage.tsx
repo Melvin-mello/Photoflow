@@ -160,7 +160,7 @@ export default function EditorPage() {
             )}
             {selection.length === 0 && doc.layers.length > 0 && <p className="pointer-events-none absolute left-1/2 top-3 hidden -translate-x-1/2 rounded-full border-2 border-line bg-surface px-3 py-1 text-xs font-extrabold text-fg shadow-soft sm:block">Click a layer to edit · Space + drag to pan · Ctrl/⌘ + scroll to zoom</p>}
           </main>
-          <aside aria-label={panel?.title} className={cn("order-2 flex shrink-0 flex-col border-t border-line bg-surface md:order-3 md:w-80 md:border-l md:border-t-0", sheetOpen ? "max-h-[44vh] md:max-h-none" : "max-h-12 md:max-h-none")}>
+          <aside data-lumorama-ai-sidebar="" aria-label={panel?.title} className={cn("order-2 flex shrink-0 flex-col border-t border-line bg-surface md:order-3 md:w-80 md:border-l md:border-t-0", sheetOpen ? "max-h-[44vh] md:max-h-none" : "max-h-12 md:max-h-none")}>
             <button type="button" aria-expanded={sheetOpen} onClick={() => useEditor.getState().set({ sheetOpen: !sheetOpen })} className="flex h-12 shrink-0 items-center justify-between px-4 text-sm font-bold md:cursor-default"><span>{panel?.title}</span><span className="md:hidden">{sheetOpen ? <ChevronDown className="h-5 w-5" /> : <ChevronUp className="h-5 w-5" />}</span></button>
             <div className={cn("scroll-thin min-h-0 flex-1 overflow-y-auto px-4 pb-6", !sheetOpen && "hidden md:block")}>{Panel && <Panel />}</div>
           </aside>

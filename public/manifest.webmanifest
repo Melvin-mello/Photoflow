@@ -1,6 +1,6 @@
 {
-  "name": "Lumora — Photo editor & social design studio",
-  "short_name": "Lumora",
+  "name": "Lumorama — Photo editor & social design studio",
+  "short_name": "Lumorama",
   "description": "Edit, retouch, collage and resize photos for every platform.",
   "start_url": "./#/app",
   "scope": "./",
@@ -8,6 +8,11 @@
   "background_color": "#efefef",
   "theme_color": "#efefef",
   "icons": [
-    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
   ]
 }

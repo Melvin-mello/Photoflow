@@ -31,8 +31,10 @@ function paint(doc: Doc, scale = 0.25): Uint8ClampedArray {
 }
 const opaquePixels = (d: Uint8ClampedArray): number => { let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 0) n++; return n; };
 
-describe("render engine (real canvas)", () => {
-  for (let i = 0; i < 6; i++) fakePhoto(`sample:${i}`);
+/** Real rendering needs the native node-canvas binary; skip (not pass) where it is missing. */
+const HAS_CANVAS = (() => { try { return !!document.createElement("canvas").getContext("2d"); } catch { return false; } })();
+describe.skipIf(!HAS_CANVAS)("render engine (real canvas)", () => {
+  if (HAS_CANVAS) for (let i = 0; i < 6; i++) fakePhoto(`sample:${i}`);
 
   it("renders a sample of the 160 templates without throwing", () => {
     for (const t of TEMPLATE_SEED.filter((_, i) => i % 7 === 0)) {

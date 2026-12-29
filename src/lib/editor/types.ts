@@ -103,6 +103,6 @@ export interface Doc {
   collage: CollageState | null; platform?: string;
 }
 
-export interface VideoClip { id: string; name: string; url: string; duration: number; trimStart: number; trimEnd: number; speed: number }
+export interface VideoClip { id: string; name: string; url: string; duration: number; sourceWidth?: number; sourceHeight?: number; trimStart: number; trimEnd: number; speed: number }
 export interface VideoText { id: string; text: string; start: number; end: number; color: string; size: number; y: number }
 export interface VideoState { clips: VideoClip[]; texts: VideoText[]; filterId: string | null; music: { name: string; url: string; volume: number } | null; crop: "original" | "1:1" | "9:16" | "16:9" }

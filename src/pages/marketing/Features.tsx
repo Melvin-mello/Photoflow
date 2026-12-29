@@ -1,7 +1,7 @@
+import { img } from "@/config/media";
 import { Link, useParams } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { BRAND } from "@/config/brand";
-import { img } from "@/config/media";
 import { useSeo } from "@/hooks/useSeo";
 import { CtaBand, PageHero, Reveal, Section } from "@/components/marketing/blocks";
 import { ButtonLink } from "@/components/ui/button";
@@ -60,9 +60,7 @@ export function FeatureDetail({ slug: forced }: { slug?: string }) {
         <ButtonLink to="/templates" size="lg" variant="outline">See templates</ButtonLink>
       </PageHero>
       <Section>
-        <div className="grid items-center gap-10 lg:grid-cols-2">
-          <img src={img(`feature-${f.slug}`, 900, 700)} alt={`${f.title} in action`} className="aspect-[9/7] w-full rounded-3xl border-[3px] border-line object-cover shadow-lift" loading="lazy" />
-          <ol className="space-y-5">
+        <div className="mx-auto grid w-full max-w-5xl items-center gap-10 lg:grid-cols-2"><img src={img(`feature-${f.slug}`, 900, 700)} alt="" className="aspect-[9/7] w-full rounded-3xl border-[3px] border-line object-cover shadow-lift" loading="lazy" /><ol className="space-y-5">
             {f.steps.map((s, i) => (
               <li key={s} className="flex items-center gap-4"><span className={cn("inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border-[3px] border-ref-ink font-display text-xl font-normal text-ref-ink shadow-soft", f.hue)}>{i + 1}</span><span className="text-lg font-semibold">{s}</span></li>
             ))}

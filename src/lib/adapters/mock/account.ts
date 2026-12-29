@@ -23,6 +23,7 @@ function makeSession(user: User): Session {
 }
 
 export const mockAuth: AuthAdapter = {
+  async changePassword() { throw new Error("Changing your password needs a connected account service."); },
   async signUp({ name, email, password }) {
     await delay(350);
     const all = users();

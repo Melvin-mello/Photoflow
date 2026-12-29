@@ -19,7 +19,7 @@ function PostCard({ p }: { p: BlogPost }) {
   return (
     <Link to={`/blog/${p.slug}`} className="group block">
       <Card className="h-full overflow-hidden transition group-hover:-translate-y-1 group-hover:shadow-lift border-[3px] border-line">
-        <img src={p.cover} alt="" className="aspect-[12/7] w-full object-cover" loading="lazy" />
+        {p.cover && <img src={p.cover} alt="" className="aspect-[12/7] w-full object-cover" loading="lazy" />}
         <div className="p-5"><Badge>{p.category}</Badge><h2 className="mt-3 text-lg font-bold leading-snug">{p.title}</h2><p className="mt-2 line-clamp-2 text-sm text-muted">{p.excerpt}</p><p className="mt-4 flex items-center gap-3 text-xs text-muted"><span>{p.author}</span><span aria-hidden>·</span><span>{fmt(p.date)}</span><span className="ml-auto inline-flex items-center gap-1"><Clock className="h-3 w-3" aria-hidden />{p.readMinutes} min</span></p></div>
       </Card>
     </Link>
@@ -64,12 +64,12 @@ export function BlogArticle() {
   const { data: related } = useAsync(async () => (post ? (await adapters.blog.list({ category: post.category, pageSize: 4 })).items.filter((p) => p.slug !== post.slug).slice(0, 3) : []), [post?.slug]);
   useSeo({
     title: post?.title ?? "Article", path: `blog/${slug}`, description: post?.excerpt, image: post?.cover,
-    jsonLd: post ? { "@context": "https://schema.org", "@type": "Article", headline: post.title, datePublished: post.date, author: { "@type": "Person", name: post.author }, image: post.cover, publisher: { "@type": "Organization", name: BRAND.name } } : undefined,
+    jsonLd: post ? { "@context": "https://schema.org", "@type": "Article", headline: post.title, datePublished: post.date, author: { "@type": "Person", name: post.author }, image: post.cover || undefined, publisher: { "@type": "Organization", name: BRAND.name } } : undefined,
   });
   if (loading) return <Container className="py-16"><Skeleton className="mx-auto h-96 max-w-3xl" /></Container>;
   if (!post) return <NotFound />;
   const toc = post.body.flatMap((b) => ("text" in b && b.type === "h2" ? [b] : []));
-  const url = `${BRAND.url}/#/blog/${post.slug}`;
+  const url = window.location.href;
   const go = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
   return (
     <>
@@ -77,7 +77,7 @@ export function BlogArticle() {
         <header className="border-b border-line bg-surface-2/50"><Container className="max-w-4xl py-14"><Badge>{post.category}</Badge><h1 className="mt-4 font-display text-4xl font-normal uppercase tracking-[-1px] sm:text-5xl">{post.title}</h1><p className="mt-4 text-lg text-muted">{post.excerpt}</p><p className="mt-6 text-sm text-muted"><strong className="text-fg">{post.author}</strong>, {post.authorRole} · {fmt(post.date)} · {post.readMinutes} min read</p></Container></header>
         <Container className="grid max-w-5xl gap-10 py-12 lg:grid-cols-[1fr_220px]">
           <div className="prose-lumora min-w-0">
-            <img src={post.cover} alt="" className="mb-8 aspect-[12/7] w-full rounded-3xl object-cover" />
+            {post.cover && <img src={post.cover} alt="" className="mb-8 aspect-[12/7] w-full rounded-3xl object-cover" />}
             {post.body.map((b, i) => "items" in b ? <ul key={i}>{b.items.map((it) => <li key={it}>{it}</li>)}</ul> : b.type === "h2" ? <h2 key={i} id={slugify(b.text)}>{b.text}</h2> : b.type === "h3" ? <h3 key={i}>{b.text}</h3> : b.type === "quote" ? <blockquote key={i}>{b.text}</blockquote> : <p key={i}>{b.text}</p>)}
           </div>
           <aside className="space-y-8 lg:sticky lg:top-24 lg:self-start">

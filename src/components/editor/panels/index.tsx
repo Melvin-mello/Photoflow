@@ -19,7 +19,7 @@ export const PANELS: Partial<Record<ToolId, { title: string; Component: Componen
   collage: { title: "Collage", Component: CollagePanel },
   background: { title: "Background", Component: BackgroundPanel },
   layers: { title: "Layers", Component: LayersPanel },
-  ai: { title: "AI assistant", Component: AIPanel },
+  ai: { title: "Lumorama AI", Component: AIPanel },
   apps: { title: "Apps & batch", Component: AppsPanel },
   history: { title: "History, versions & comments", Component: ActivityPanel },
 };

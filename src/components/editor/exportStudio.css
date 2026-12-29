@@ -1,0 +1,166 @@
+.lme-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  box-sizing: border-box;
+  width: min(420px,calc(100vw - 32px));
+  max-width: calc(100vw - 32px);
+  max-height: calc(100dvh - 34px);
+  overflow: auto;
+  border: 3px solid #111;
+  border-radius: 24px;
+  color: #fff;
+  background: #1a1230;
+  box-shadow: 6px 6px 0 #111;
+  font-family: inherit;
+}
+
+.lme-dialog::backdrop {
+  background: rgba(12,7,24,.76);
+}
+
+.lme-dialog .lme-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  background: #a0e820;
+  color: #111;
+  padding: 15px 20px;
+  border-bottom: 3px solid #111;
+  font-size: 12px;
+  letter-spacing: .065em;
+  font-weight: 950;
+}
+
+.lme-dialog .lme-header strong {
+  background: #111;
+  color: #fff;
+  padding: 5px 9px;
+  border-radius: 8px;
+  font-size: 10px;
+}
+
+.lme-dialog .lme-content {
+  padding: clamp(18px,5vw,28px);
+}
+
+.lme-dialog .lme-status h2 {
+  margin: 0 0 6px;
+  font-size: clamp(20px,5vw,26px);
+  font-weight: 900;
+  line-height: 1.16;
+  color: #fff;
+}
+
+.lme-dialog .lme-status > span {
+  display: block;
+  color: #d6caff;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.lme-dialog .lme-number {
+  font-size: clamp(58px,15vw,88px);
+  font-weight: 950;
+  color: #a0e820;
+  line-height: 1;
+  margin: 26px 0 20px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.055em;
+}
+
+.lme-dialog .lme-number span {
+  font-size: .5em;
+  color: #ff83bb;
+  margin-left: 5px;
+}
+
+.lme-dialog .lme-track {
+  width: 100%;
+  height: 20px;
+  border-radius: 20px;
+  border: 2px solid #d9ccff;
+  background: #30234c;
+  overflow: hidden;
+  padding: 3px;
+  box-sizing: border-box;
+}
+
+.lme-dialog .lme-track > div {
+  height: 100%;
+  background: #a0e820;
+  border-radius: 20px;
+}
+
+.lme-dialog .lme-time {
+  display: flex;
+  justify-content: space-between;
+  margin: 8px 0 17px;
+  gap: 8px;
+  color: #e2d9ff;
+  font-size: 12px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+.lme-dialog .lme-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.lme-dialog .lme-specs span {
+  color: #fff;
+  background: #352659;
+  border: 1px solid #a893de;
+  border-radius: 8px;
+  padding: 7px 9px;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.lme-dialog p {
+  color: #e3dcfa;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 18px 0;
+}
+
+.lme-dialog .lme-cancel {
+  border: 2px solid #111;
+  background: #ff83bb;
+  color: #111;
+  padding: 13px;
+  width: 100%;
+  min-height: 48px;
+  font-size: 14px;
+  font-weight: 900;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 #111;
+  touch-action: manipulation;
+}
+
+.lme-dialog .lme-cancel:focus-visible {
+  outline: 3px solid #a0e820;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lme-dialog .lme-track > div {
+    transition: width .12s linear;
+  }
+}
+
+@media (forced-colors: active) {
+  .lme-dialog .lme-track > div {
+    background: Highlight;
+  }
+
+  .lme-dialog .lme-cancel {
+    border-color: ButtonText;
+  }
+}

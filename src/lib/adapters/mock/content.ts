@@ -1,5 +1,4 @@
 import type { BlogAdapter, BlogPost, Comment, CommentAdapter, Template, TemplateAdapter } from "../types";
-import { BLOG_SEED } from "./seed/blog";
 import { TEMPLATE_SEED } from "./seed/templates";
 import { daysAgo, delay, load, makeId, nowIso, save } from "./store";
 
@@ -68,7 +67,7 @@ const posts = (): BlogPost[] => {
   const custom = load<BlogPost[]>("blog.custom", () => []);
   const removed = load<string[]>("blog.removed", () => []);
   const bySlug = new Map<string, BlogPost>();
-  [...BLOG_SEED, ...custom].forEach((p) => bySlug.set(p.slug, p));
+  [...custom].forEach((p) => bySlug.set(p.slug, p));
   return Array.from(bySlug.values()).filter((p) => !removed.includes(p.slug)).sort((a, b) => b.date.localeCompare(a.date));
 };
 
