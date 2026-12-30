@@ -26,6 +26,8 @@ import {
 } from "@/lib/editor/lumoramaCloudClient";
 import { supabase, supabaseConfigured } from "@/lib/supabase";
 import "./lumoramaChat.css";
+import { applyActions, describeAction, snapshot } from "@/lib/editor/aiActions";
+import type { AiAction } from "@/lib/editor/aiTools";
 
 const cloudReady = supabaseConfigured &&
   import.meta.env.VITE_LUMORAMA_CLOUD_AI === "true";
@@ -34,6 +36,7 @@ type Proposal = {
   prompt: string;
   image: ImageLayer;
   plan: ReturnType<typeof planEdit>;
+  actions?: AiAction[];
 };
 
 const display = (n: number) => n > 0 ? `+${n}` : String(n);
@@ -51,7 +54,7 @@ export function LumoramaChat() {
   const [proposal, setProposal] = useState<Proposal | null>(null);
   const [notice, setNotice] = useState("");
   const [last, setLast] = useState<typeof doc | null>(null);
-  const [engine, setEngine] = useState<EngineId>("local");
+  const [engine, setEngine] = useState<EngineId>(cloudReady ? "auto" : "local");
   const [busy, setBusy] = useState(false);
   const run = useRef(0);
 
@@ -203,13 +206,14 @@ export function LumoramaChat() {
     const ticket = ++run.current;
     setBusy(true);
     setPrompt("");
-    setNotice("Asking cloud AI...");
-
+    setNotice("Lumorama is looking at your design...");
     let result: CloudResult;
     try {
+      const picture = await snapshot({ ...doc, layers: doc.layers.map(l =>
+        l.id === image.id && l.type === "image" ? { ...l, adjustments: base } : l) });
       const request = buildCloudRequest({
         requestId: crypto.randomUUID(), engine: chosen, prompt: asked, turns,
-        width: doc.width, height: doc.height, layerId: image.id, adjustments: base,
+        width: doc.width, height: doc.height, layerId: image.id, adjustments: base, image: picture,
       });
       const { data } = await supabase.auth.getSession();
       result = await requestCloud(request, {
@@ -220,68 +224,67 @@ export function LumoramaChat() {
     } catch {
       result = { ok: false, message: CLOUD_FAILED };
     }
-
     if (ticket !== run.current) return;
     setBusy(false);
-
     const state = useEditor.getState();
     const live = state.history.present.layers.find(item => item.id === image.id);
-    if (live !== image || state.selection.length !== 1 ||
-        state.selection[0] !== image.id) {
+    if (live !== image || state.selection.length !== 1 || state.selection[0] !== image.id) {
       setNotice("The layer changed while waiting. Ask again.");
       return;
     }
-
     if (!result.ok) {
       setNotice(result.message);
       setPrompt(text);
       return;
     }
-
     setNotice("");
     exchange(text, result.message, "cloud");
-    if (!result.plan.operations.length) return;
-
+    if (!result.plan.operations.length && !result.actions.length) return;
     const next = result.plan.next;
     const operations = fields
       .filter(key => next[key] !== image.adjustments[key])
       .map(key => ({ key, before: image.adjustments[key], after: next[key] }));
-
     setStrength(extending ? strength : 100);
-    setProposal({ prompt: text, image, plan: { ...result.plan, operations } });
+    setProposal({ prompt: text, image, plan: { ...result.plan, operations }, actions: result.actions });
   }
 
-  function apply() {
-    if (!current || !image || locked ||
-        current.plan.errors.length ||
-        !scaled || !scaled.operations.length) return;
 
-    const state = useEditor.getState();
-    const live = state.history.present.layers.find(
-      item => item.id === image.id
-    );
-
-    if (live !== current.image ||
-        state.selection.length !== 1 ||
-        state.selection[0] !== image.id) {
+  async function apply() {
+    if (!current || !image || locked || busy || current.plan.errors.length || !scaled) return;
+    const actions = current.actions ?? [];
+    if (!scaled.operations.length && !actions.length) return;
+    const before = useEditor.getState();
+    const start = before.history.present;
+    if (start.layers.find(item => item.id === image.id) !== current.image ||
+      before.selection.length !== 1 || before.selection[0] !== image.id) {
       setProposal(null);
       setNotice("The layer changed. Preview your request again.");
       return;
     }
-
-    state.updateLayer<ImageLayer>(
-      image.id, { adjustments: scaled.next }
-    );
-
-    setLast(useEditor.getState().history.present);
-    setNotice(`${scaled.operations.length} adjustments applied at ${strength}% intensity.`);
-    exchange(
-      "Apply preview",
-      `Applied ${scaled.operations.length} adjustments at ${strength}% intensity. You can undo this edit.`,
-    );
-    setProposal(null);
-    setPrompt("");
+    const ticket = ++run.current;
+    setBusy(true);
+    try {
+      const next = await applyActions(start, image.id, scaled.next, actions);
+      if (ticket !== run.current) return;
+      const state = useEditor.getState();
+      if (state.history.present !== start) {
+        setNotice("The design changed. Preview your request again.");
+        return;
+      }
+      state.setDoc(next);
+      setLast(useEditor.getState().history.present);
+      const count = scaled.operations.length + actions.length;
+      setNotice(`${count} changes applied.`);
+      exchange("Apply preview", `Applied ${count} changes. You can undo this edit.`);
+      setProposal(null);
+      setPrompt("");
+    } catch {
+      setNotice("That edit could not be applied. Nothing was changed.");
+    } finally {
+      if (ticket === run.current) setBusy(false);
+    }
   }
+
 
   function undo() {
     const state = useEditor.getState();
@@ -402,7 +405,10 @@ export function LumoramaChat() {
             }
           }}
         />
-        <div className="lma-send">
+        {engine !== "local" && (
+            <p className="lma-notice">Sending shares a copy of your design with the AI provider.</p>
+          )}
+          <div className="lma-send">
           <span>{prompt.length}/350</span>
           <button
             type="submit"
@@ -433,7 +439,7 @@ export function LumoramaChat() {
                 </p>
                 <p>Try “increase contrast by 20” or “golden hour”.</p>
               </div>
-            ) : current.plan.operations.length ? (
+            ) : current.plan.operations.length || current.actions?.length ? (
               <>
                 <div className="lma-plan-title">
                   <Sparkles size={15} aria-hidden />
@@ -485,7 +491,7 @@ export function LumoramaChat() {
                   </div>
                 </div>
 
-                {scaled && scaled.operations.length === 0 && (
+                {scaled && scaled.operations.length === 0 && !current.actions?.length && (
                   <p>No visible adjustment at this intensity.</p>
                 )}
 
@@ -496,14 +502,17 @@ export function LumoramaChat() {
                   </div>
                 ))}
 
-                <div className="lma-actions">
+                {current.actions?.map((a, n) => (
+                <div className="lma-row" key={n}><span>{describeAction(a)}</span></div>
+              ))}
+              <div className="lma-actions">
                   <button type="button" onClick={() => setProposal(null)}>
                     <X size={15} aria-hidden /> Discard
                   </button>
                   <button
                     type="button"
                     className="lma-apply"
-                    disabled={!ready || !scaled?.operations.length}
+                    disabled={!ready || busy || (!scaled?.operations.length && !current.actions?.length)}
                     onClick={apply}
                   >
                     <Check size={15} aria-hidden /> Apply

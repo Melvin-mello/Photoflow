@@ -1,4 +1,6 @@
 import type { AIRequest } from "./contracts.ts";
+import { parseActions, TOOL_NAMES } from "./tools.ts";
+import type { AiAction } from "./tools.ts";
 
 export const adjustmentFields = [
   "brightness",
@@ -23,6 +25,7 @@ export interface EditOperation {
 }
 
 export interface EditingProposal {
+  actions?: AiAction[];
   message: string;
   operations: EditOperation[];
 }
@@ -73,7 +76,7 @@ export function parseProposal(
 ): EditingProposal {
   if (!isRecord(value)) invalid();
 
-  exact(value, ["message", "operations"]);
+  exact(value, ["message", "operations", ...("actions" in value ? ["actions"] : [])]);
 
   if (
     typeof value.message !== "string" ||
@@ -139,6 +142,7 @@ export function parseProposal(
 
   return {
     message: value.message.trim(),
+    actions: parseActions(value.actions),
     operations,
   };
 }
@@ -150,7 +154,8 @@ export function validateProposalForRequest(
   const checked = parseProposal(proposal);
   const layer = input.project.selectedLayer;
 
-  if (checked.operations.length > 0) {
+  const edits = checked.operations.length + (checked.actions?.length ?? 0);
+  if (edits > 0) {
     if (
       input.task !== "photo_edit" ||
       input.project.mode !== "photo" ||
@@ -166,7 +171,7 @@ export function validateProposalForRequest(
     ...checked,
     requestId: input.requestId,
     targetLayerId:
-      checked.operations.length > 0 && layer
+      edits > 0 && layer
         ? layer.id
         : null,
     requiresConfirmation: true,
@@ -203,6 +208,15 @@ export function proposalSchema() {
       message: {
         type: "string",
       },
+      actions: {
+        type: "array",
+        items: {
+          type: "object",
+          additionalProperties: false,
+          properties: { tool: { type: "string", enum: [...TOOL_NAMES] }, value: { type: "string" }, amount: { type: "integer" } },
+          required: ["tool", "value", "amount"],
+        },
+      },
       operations: {
         type: "array",
         items: {
@@ -221,6 +235,6 @@ export function proposalSchema() {
         },
       },
     },
-    required: ["message", "operations"],
+    required: ["message", "operations", "actions"],
   };
 }

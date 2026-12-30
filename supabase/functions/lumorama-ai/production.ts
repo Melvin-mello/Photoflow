@@ -125,11 +125,11 @@ export function cloudFromEnvironment(
     return undefined;
   }
 
-  const tokens = count("LUMORAMA_LIMIT_TOKENS");
-  const generations = count("LUMORAMA_LIMIT_GENERATIONS");
-  const imageAnalyses = count("LUMORAMA_LIMIT_IMAGE_ANALYSES");
-  const requests = count("LUMORAMA_LIMIT_REQUESTS");
-  const spendingMicros = count("LUMORAMA_LIMIT_SPENDING_MICROS");
+  const tokens = count("LUMORAMA_LIMIT_TOKENS") ?? Number.MAX_SAFE_INTEGER;
+  const generations = count("LUMORAMA_LIMIT_GENERATIONS") ?? Number.MAX_SAFE_INTEGER;
+  const imageAnalyses = count("LUMORAMA_LIMIT_IMAGE_ANALYSES") ?? Number.MAX_SAFE_INTEGER;
+  const requests = count("LUMORAMA_LIMIT_REQUESTS") ?? Number.MAX_SAFE_INTEGER;
+  const spendingMicros = count("LUMORAMA_LIMIT_SPENDING_MICROS") ?? Number.MAX_SAFE_INTEGER;
   const inputMicrosPerMillion = count("LUMORAMA_PRICE_INPUT_MICROS_PER_MILLION");
   const outputMicrosPerMillion = count("LUMORAMA_PRICE_OUTPUT_MICROS_PER_MILLION");
   const otherMicrosPerMillion = count("LUMORAMA_PRICE_OTHER_MICROS_PER_MILLION");

@@ -1,4 +1,5 @@
 import type { Adjustments } from "./types";
+import { parseActions, type AiAction } from "./aiTools";
 import { fields, type Field, type Operation } from "./lumoramaCommands";
 import type { ConversationTurn } from "./lumoramaConversation";
 
@@ -19,6 +20,7 @@ export function buildCloudRequest(o: {
   height: number;
   layerId: string;
   adjustments: Adjustments;
+  image: string;
 }) {
   return {
     version: 1 as const,
@@ -36,7 +38,8 @@ export function buildCloudRequest(o: {
         fields.map(key => [key, clamp(o.adjustments[key], -100, 100)]),
       ),
     },
-    imageConsent: false,
+    imageConsent: true,
+    image: { data: o.image },
   };
 }
 
@@ -47,6 +50,7 @@ export type CloudResult =
     ok: true;
     message: string;
     plan: { next: Adjustments; operations: Operation[]; errors: string[] };
+      actions: AiAction[];
   }
   | { ok: false; message: string };
 
@@ -65,7 +69,7 @@ export function toCloudPlan(
     proposal.requestId !== request.requestId ||
     typeof proposal.message !== "string" || !proposal.message.trim() ||
     !Array.isArray(proposal.operations) || proposal.operations.length > fields.length ||
-    (proposal.operations.length > 0 &&
+    ((proposal.operations.length > 0 || parseActions(proposal.actions).length > 0) &&
       proposal.targetLayerId !== request.project.selectedLayer.id)
   ) {
     return bad;
@@ -95,7 +99,7 @@ export function toCloudPlan(
     }
   }
 
-  return { ok: true, message: proposal.message, plan: { next, operations, errors: [] } };
+  return { ok: true, message: proposal.message, plan: { next, operations, errors: [] }, actions: parseActions(proposal.actions) };
 }
 
 export async function requestCloud(
@@ -115,7 +119,7 @@ export async function requestCloud(
         apikey: session.key,
       },
       body: JSON.stringify(request),
-      signal: AbortSignal.timeout(40000),
+      signal: AbortSignal.timeout(65000),
     });
     const data = await response.json();
 

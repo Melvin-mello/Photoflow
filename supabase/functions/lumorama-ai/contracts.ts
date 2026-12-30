@@ -45,6 +45,7 @@ export interface AIRequest {
   history: ConversationTurn[];
   project: ProjectContext;
   imageConsent: boolean;
+  image?: { data: string };
 }
 
 export type ErrorCode =

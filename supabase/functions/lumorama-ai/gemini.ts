@@ -45,6 +45,7 @@ export const geminiAdapter: ProviderAdapter = {
             role: "user",
             parts: [
               { text: editorContext(input) },
+              ...(input.image ? [{ inlineData: { mimeType: "image/jpeg", data: input.image.data } }] : []),
             ],
           },
         ],

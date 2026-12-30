@@ -62,7 +62,7 @@ export function LumoramaConversation({
       <p className="lmcv-privacy">
         {engine === "local"
           ? "Local commands only. No AI prompts or images sent to providers."
-          : "Your prompt, recent conversation and edit settings are sent to a cloud AI provider. Image pixels are not sent."}
+          : "When you send a message, a copy of your current design, your message, recent conversation and edit settings are sent to OpenAI or Google."}
       </p>
 
       {turns.length > 0 && (
@@ -103,7 +103,7 @@ export function LumoramaConversation({
                     ? (turn.source === "cloud" ? "LUMORAMA \u00b7 CLOUD" : "LUMORAMA \u00b7 LOCAL")
                     : "YOU"}
                 </span>
-                <p>{turn.text}</p>
+                <p style={{ whiteSpace: "pre-wrap" }}>{turn.text}</p>
               </div>
             ))}
           </div>

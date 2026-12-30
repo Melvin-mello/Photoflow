@@ -285,7 +285,7 @@ export function LumoramaDock({
             <div className="lmd-tools">
               <span className="lmd-mode">
                 <i aria-hidden="true" />
-                LOCAL
+                AI
               </span>
 
               <button

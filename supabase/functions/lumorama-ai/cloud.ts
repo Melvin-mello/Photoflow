@@ -17,8 +17,8 @@ import type { PricingConfiguration } from "./usageAccounting.ts";
 import { runMetered, UsageProtectionError } from "./usageLifecycle.ts";
 import type { UsageLedger } from "./usageLifecycle.ts";
 
-export const INPUT_TOKEN_RESERVE = 40000;
-export const OUTPUT_TOKEN_BUDGET = 2048;
+export const INPUT_TOKEN_RESERVE = 200000;
+export const OUTPUT_TOKEN_BUDGET = 4096;
 
 export interface CloudDependencies {
   ledger: UsageLedger;
@@ -91,7 +91,7 @@ export async function runCloud(
       },
       async () => {
         const value = await runAdapter(
-          input, settings, deps.transport, AbortSignal.timeout(25000),
+          input, settings, deps.transport, AbortSignal.timeout(50000),
         );
 
         return {

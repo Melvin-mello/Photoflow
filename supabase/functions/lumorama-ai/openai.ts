@@ -35,7 +35,10 @@ export const openaiAdapter: ProviderAdapter = {
         model: settings.model,
         store: false,
         instructions: editorInstructions(),
-        input: editorContext(input),
+        input: input.image ? [{ role: "user", content: [
+          { type: "input_text", text: editorContext(input) },
+          { type: "input_image", image_url: "data:image/jpeg;base64," + input.image.data },
+        ] }] : editorContext(input),
         max_output_tokens: settings.outputTokenBudget,
         text: {
           format: {

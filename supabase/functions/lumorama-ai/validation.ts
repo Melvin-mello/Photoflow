@@ -10,7 +10,7 @@ import type {
   Task,
 } from "./contracts.ts";
 
-export const MAX_BODY_BYTES = 32 * 1024;
+export const MAX_BODY_BYTES = 700 * 1024;
 export const MAX_PROMPT_CHARACTERS = 2000;
 export const MAX_HISTORY_TURNS = 12;
 export const MAX_HISTORY_CHARACTERS = 8000;
@@ -133,6 +133,15 @@ function parseAdjustments(value: unknown): Record<string, number> {
   return out;
 }
 
+function parseImage(value: unknown, consent: unknown): { data: string } {
+  const image = record(value);
+  exact(image, ["data"]);
+  const data = image.data;
+  if (consent !== true || typeof data !== "string" || data.length < 4 ||
+    data.length > 600000 || !/^[A-Za-z0-9+/]+={0,2}$/.test(data)) invalid();
+  return { data };
+}
+
 function parseProject(value: unknown): ProjectContext {
   const project = record(value);
 
@@ -200,6 +209,7 @@ export function parseAIRequest(value: unknown): AIRequest {
     "history",
     "project",
     "imageConsent",
+    ...("image" in input ? ["image"] : []),
   ]);
 
   if (input.version !== 1) invalid();
@@ -249,6 +259,7 @@ export function parseAIRequest(value: unknown): AIRequest {
     history: parseHistory(input.history),
     project,
     imageConsent: input.imageConsent,
+    ...("image" in input ? { image: parseImage(input.image, input.imageConsent) } : {}),
   };
 }
 

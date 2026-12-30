@@ -40,7 +40,7 @@ export function SocialButtons({ onDone }: { onDone: () => void }) {
   const [busy, setBusy] = useState<OAuthProvider | null>(null);
   return (
     <div className="space-y-2.5">
-      {(["google", "apple", "facebook"] as OAuthProvider[]).map((p) => (
+      {(["google"] as OAuthProvider[]).map((p) => (
         <Button key={p} variant="outline" className="w-full" loading={busy === p} onClick={async () => { setBusy(p); await oauth(p); onDone(); }}>
           <span aria-hidden className="w-5 font-extrabold">{GLYPH[p]}</span>Continue with {p[0].toUpperCase() + p.slice(1)}
         </Button>
