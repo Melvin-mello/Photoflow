@@ -151,6 +151,23 @@ export const supabaseUsers: UserAdapter = {
     return (data as ProfileRow[]).map((p) => toUser(p, true));
   },
   async deleteAccount() {
-    throw new Error("Deleting an account needs the server and is not available yet.");
+    needConfig();
+    const { data: auth } = await supabase.auth.getSession();
+    const uid = auth.session?.user.id;
+    if (!uid) throw new Error("Please log in again, then delete your account.");
+    // Make sure the account can be deleted before any file is removed.
+    const check = await supabase.rpc("delete_my_account", { dry_run: true });
+    if (check.error) throw new Error(`Nothing was deleted: ${check.error.message}`);
+    const files = supabase.storage.from("assets");
+    for (;;) {
+      const list = await files.list(uid, { limit: 100 });
+      if (list.error) throw new Error(`Could not read your files: ${list.error.message}`);
+      if (!list.data.length) break;
+      const removed = await files.remove(list.data.map((f) => `${uid}/${f.name}`));
+      if (removed.error || !removed.data.length) throw new Error("Could not remove your files. Your account was not deleted.");
+    }
+    const done = await supabase.rpc("delete_my_account", { dry_run: false });
+    if (done.error) throw new Error(`Your files were removed but the account was not: ${done.error.message}`);
+    await supabase.auth.signOut({ scope: "local" });
   },
 };

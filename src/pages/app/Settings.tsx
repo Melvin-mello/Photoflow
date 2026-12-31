@@ -50,6 +50,8 @@ export function AccountSettings() {
   const nav = useNavigate();
   const [del, setDel] = useState(false);
   const [power, setPower] = useState(() => localStorage.getItem(storageKey("power")) === "1");
+  const [delError, setDelError] = useState("");
+  const [deleting, setDeleting] = useState(false);
   const { register, handleSubmit, reset, formState: { errors, isSubmitting } } = useForm<z.infer<typeof pwSchema>>({ resolver: zodResolver(pwSchema) });
   if (!user) return null;
   return (
@@ -60,7 +62,7 @@ export function AccountSettings() {
         <div role="radiogroup" aria-label="Theme" className="mb-5 flex flex-wrap gap-2">{(["light", "dark", "contrast", "system"] as Theme[]).map((t) => <button key={t} role="radio" aria-checked={theme === t} type="button" onClick={() => setTheme(t)} className={cn("rounded-full border-2 px-4 py-2 text-sm font-extrabold capitalize transition-colors", theme === t ? "border-ref-ink bg-ref-pink text-ref-ink contrast:border-line contrast:bg-brand contrast:text-brand-fg" : "border-line")}>{t === "contrast" ? "High contrast" : t}</button>)}</div>
         <Switch checked={power} onChange={(v) => { setPower(v); localStorage.setItem(storageKey("power"), v ? "1" : "0"); }} label="Keyboard-first power mode" description="Hides tool labels and enables single-key tool shortcuts in the editor." /></Card>
       <Card className="border-danger/40 p-6"><h2 className="text-lg font-bold text-danger">Danger zone</h2><p className="mb-4 text-sm text-muted">Deleting your account permanently removes your projects and assets.</p><Button variant="danger" onClick={() => setDel(true)}>Delete account</Button></Card>
-      <Modal open={del} onClose={() => setDel(false)} title="Delete your account?" description="This cannot be undone." size="sm" footer={<><Button variant="ghost" onClick={() => setDel(false)}>Cancel</Button><Button variant="danger" onClick={async () => { await adapters.users.deleteAccount(user.id); await signOut(); nav("/"); }}>Yes, delete</Button></>}><p className="text-sm text-muted">All projects, assets and team memberships will be removed.</p></Modal>
+      <Modal open={del} onClose={() => setDel(false)} title="Delete your account?" description="This cannot be undone." size="sm" footer={<><Button variant="ghost" onClick={() => setDel(false)}>Cancel</Button><Button variant="danger" disabled={deleting} onClick={async () => { setDeleting(true); setDelError(""); try { await adapters.users.deleteAccount(user.id); await signOut(); nav("/"); } catch (e) { setDelError(e instanceof Error ? e.message : "Could not delete your account."); setDeleting(false); } }}>{deleting ? "Deleting…" : "Yes, delete"}</Button></>}><p className="text-sm text-muted">All your projects and uploaded files will be removed.</p>{delError && <p role="alert" className="mt-3 text-sm font-bold text-danger">{delError}</p>}</Modal>
     </div>
   );
 }
