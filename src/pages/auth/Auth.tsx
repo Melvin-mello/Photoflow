@@ -1,3 +1,4 @@
+import { supabase } from "@/lib/supabase";
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, Navigate, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { useForm } from "react-hook-form";
@@ -87,7 +88,7 @@ export function Signup() {
   return (
     <AuthShell title="Create your free account" subtitle="No credit card. Start editing in seconds." footer={<>Already have an account? <Link to="/login" className="font-extrabold text-brand-text underline decoration-ref-purple decoration-[3px] underline-offset-[5px]">Log in</Link></>}>
       <SocialButtons onDone={() => nav("/onboarding")} />
-      <form noValidate className="space-y-4" onSubmit={handleSubmit(async (v) => { try { await signUp(v.name, v.email, v.password); nav("/onboarding"); } catch (e) { setErr(e instanceof Error ? e.message : "Could not sign up"); } })}>
+      <form noValidate className="space-y-4" onSubmit={handleSubmit(async (v) => { try { await signUp(v.name, v.email, v.password); nav("/onboarding"); } catch (e) { if (e instanceof Error && e.message.startsWith("Check your email")) { nav(`/verify-email?email=${encodeURIComponent(v.email)}`); return; } setErr(e instanceof Error ? e.message : "Could not sign up"); } })}>
         <Input label="Full name" autoComplete="name" error={errors.name?.message} {...register("name")} />
         <Input label="Email" type="email" autoComplete="email" error={errors.email?.message} {...register("email")} />
         <Input label="Password" type="password" autoComplete="new-password" hint="8+ characters with a letter and a number" error={errors.password?.message} {...register("password")} />
@@ -153,6 +154,8 @@ export function VerifyEmail() {
     if (!token) return;
     adapters.auth.verifyEmail(token).then(() => { setState("ok"); return refresh(); }).catch((e: unknown) => { setMsg(e instanceof Error ? e.message : "Verification failed"); setState("error"); });
   }, [token, refresh]);
+  const email = params.get("email");
+  if (!token && email) return <CheckInbox email={email} />;
   return (
     <AuthShell title={state === "ok" ? "Email verified" : state === "error" ? "Verification failed" : "Verify your email"}>
       <Card className="p-6 text-center font-semibold leading-[1.6]">
@@ -163,6 +166,34 @@ export function VerifyEmail() {
           <><MailCheck className="mx-auto mb-2 h-10 w-10 text-brand-text" aria-hidden /><p className="text-sm font-semibold leading-[1.6] text-fg">We sent a verification link to your email. Click it to finish setting up.</p>
             <div className="mt-4 flex flex-col gap-2"><Button variant="outline" onClick={async () => { await adapters.auth.resendVerification(); setSent(true); }}>{sent ? "Sent — check your inbox" : "Resend email"}</Button><ButtonLink to="/verify-email?token=demo-token" variant="ghost">Demo: simulate clicking the link</ButtonLink></div></>
         )}
+      </Card>
+    </AuthShell>
+  );
+}
+
+function CheckInbox({ email }: { email: string }) {
+  const [note, setNote] = useState("");
+  const [busy, setBusy] = useState(false);
+  const resend = async () => {
+    setBusy(true);
+    setNote("");
+    try {
+      const { error } = await supabase.auth.resend({ type: "signup", email, options: { emailRedirectTo: window.location.origin + window.location.pathname } });
+      setNote(error ? error.message : "Request sent. Check your inbox and spam folder.");
+    } catch {
+      setNote("Could not resend. Check your connection and try again.");
+    }
+    setBusy(false);
+  };
+  return (
+    <AuthShell title="Confirm your email">
+      <Card className="p-6 text-center font-semibold leading-[1.6]">
+        <MailCheck className="mx-auto mb-2 h-10 w-10 text-brand-text" aria-hidden />
+        <p>We sent a confirmation link to <strong className="break-all">{email}</strong>.</p>
+        <p className="mt-2 text-sm">Open it in this browser to go to your dashboard. Check spam too. Already have an account? Just log in.</p>
+        <button type="button" onClick={resend} disabled={busy} className="mt-4 w-full rounded-xl border-[3px] border-current px-4 py-3 font-extrabold disabled:opacity-50">{busy ? "Sending…" : "Resend email"}</button>
+        {note && <p role="status" className="mt-3 text-sm">{note}</p>}
+        <ButtonLink to="/login" className="mt-4">Go to log in</ButtonLink>
       </Card>
     </AuthShell>
   );

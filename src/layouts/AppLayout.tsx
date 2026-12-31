@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
-import { BookmarkCheck,FolderKanban,Home,ImageIcon,LogOut,Palette,Plus,Settings,Shield } from "lucide-react";
+import { BookmarkCheck,FolderKanban,Home,ImageIcon,LogOut,Palette,Plus,Settings,Shield,Sparkles } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { Logo } from "@/components/Logo";
 import { ThemeMenu } from "@/layouts/MarketingLayout";
@@ -11,7 +11,7 @@ import { Menu } from "@/components/ui/overlay";
 import { Avatar,Badge } from "@/components/ui/misc";
 import { cn } from "@/utils/cn";
 
-const NAV = [{ to: "/app", label: "Home", icon: Home, end: true }, { to: "/app/projects", label: "Projects", icon: FolderKanban }, { to: "/app/templates/saved", label: "Saved templates", icon: BookmarkCheck }, { to: "/app/assets", label: "Assets", icon: ImageIcon }, { to: "/app/brand-kit", label: "Brand kit", icon: Palette }, { to: "/app/settings/profile", label: "Settings", icon: Settings }];
+const NAV = [{ to: "/app", label: "Home", icon: Home, end: true }, { to: "/app/projects", label: "Projects", icon: FolderKanban }, { to: "/app/templates/saved", label: "Saved templates", icon: BookmarkCheck }, { to: "/app/studio", label: "AI Studio", icon: Sparkles }, { to: "/app/assets", label: "Assets", icon: ImageIcon }, { to: "/app/brand-kit", label: "Brand kit", icon: Palette }, { to: "/app/settings/profile", label: "Settings", icon: Settings }];
 
 
 
@@ -43,7 +43,7 @@ export function AppLayout() {
         </header>
         <main id="app-main" tabIndex={-1} className="flex-1 px-4 py-6 pb-24 sm:px-8 lg:pb-10"><Outlet /></main>
         <nav aria-label="App navigation" className="fixed inset-x-0 bottom-0 z-30 flex justify-around border-t-[3px] border-line bg-surface px-2 py-1.5 lg:hidden">
-          {NAV.filter((n) => ["/app", "/app/projects", "/app/assets", "/app/brand-kit", "/app/schedule", "/app/settings/profile"].includes(n.to)).map((n) => <NavLink key={n.to} to={n.to} end={n.end} className={({ isActive }) => cn("flex min-w-0 flex-1 flex-col items-center gap-0.5 rounded-xl px-0.5 py-1.5 text-center text-[10px] font-extrabold transition-colors sm:px-3 sm:text-[11px]", isActive ? "bg-brand text-brand-fg" : "text-fg hover:bg-ref-green hover:text-ref-ink")}><n.icon className="h-5 w-5" aria-hidden />{n.label.split(" ")[0]}</NavLink>)}
+          {NAV.filter((n) => ["/app", "/app/projects", "/app/studio", "/app/assets", "/app/brand-kit", "/app/schedule", "/app/settings/profile"].includes(n.to)).map((n) => <NavLink key={n.to} to={n.to} end={n.end} className={({ isActive }) => cn("flex min-w-0 flex-1 flex-col items-center gap-0.5 rounded-xl px-0.5 py-1.5 text-center text-[10px] font-extrabold transition-colors sm:px-3 sm:text-[11px]", isActive ? "bg-brand text-brand-fg" : "text-fg hover:bg-ref-green hover:text-ref-ink")}><n.icon className="h-5 w-5" aria-hidden />{n.label.split(" ")[0]}</NavLink>)}
         </nav>
       </div>
       <NewDesignModal open={newOpen} onClose={() => setNewOpen(false)} />

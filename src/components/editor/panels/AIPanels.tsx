@@ -1,4 +1,5 @@
 import { LumoramaChat } from "./LumoramaChat";
+import { AIToolGallery } from "./AIStudio";
 import type { ImageLayer,RetouchTool } from "@/lib/editor/types";
 import { useEditor } from "@/store/editor";
 import { Slider } from "@/components/ui/form";
@@ -27,7 +28,7 @@ export function RetouchPanel() {
 }
 
 export function AIPanel() {
-  return <LumoramaChat />;
+  return <><AIToolGallery /><LumoramaChat /></>;
 }
 
 

@@ -1,5 +1,6 @@
 import CinematicExperience from "@/components/cinematic/CinematicExperience";
 import { BRAND } from "@/config/brand";
+import { AIShowcase } from "@/components/studio/Studio";
 import { useSeo } from "@/hooks/useSeo";
 import { FAQ } from "@/content/support";
 import { CtaBand } from "@/components/marketing/blocks";
@@ -19,6 +20,7 @@ export default function Home() {
     <>
       <CinematicExperience />
       <Hero />
+      <AIShowcase />
       
       <FeatureGrid />
       <TemplateCarousel />

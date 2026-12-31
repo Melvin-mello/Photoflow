@@ -42,6 +42,7 @@ const VerifyEmail = lz(() => import("@/pages/auth/Auth"), "VerifyEmail");
 const Onboarding = lazy(() => import("@/pages/auth/Onboarding"));
 
 const Dashboard = lazy(() => import("@/pages/app/Dashboard"));
+const Studio = lazy(() => import("@/pages/app/Studio"));
 const Projects = lazy(() => import("@/pages/app/Projects"));
 const Assets = lz(() => import("@/pages/app/Library"), "Assets");
 const BrandKitPage = lz(() => import("@/pages/app/Library"), "BrandKitPage");
@@ -112,6 +113,7 @@ export default function App() {
             <Route path="app" element={<RequireAuth><AppLayout /></RequireAuth>}>
               <Route index element={<Dashboard />} />
               <Route path="projects" element={<Projects />} />
+              <Route path="studio" element={<Studio />} />
               <Route path="assets" element={<Assets />} />
               <Route path="brand-kit" element={<BrandKitPage />} />
               <Route path="templates/saved" element={<SavedTemplates />} />

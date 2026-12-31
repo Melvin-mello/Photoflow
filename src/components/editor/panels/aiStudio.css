@@ -1,0 +1,78 @@
+.lai { padding-top: 4px; color: var(--c-fg); }
+.lai-title { font-family: var(--font-display); font-size: 28px; line-height: 1; text-transform: uppercase; }
+.lai-title em { font-style: normal; color: var(--ref-pink); text-shadow: 2px 2px 0 var(--ui-stroke); }
+.lai-sub { margin: 6px 0 14px; font-size: 13px; color: var(--c-muted); }
+.lai-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 0 6px 18px 0; }
+.lai-card { display: flex; flex-direction: column; overflow: hidden; border: var(--ui-border); border-radius: var(--ui-radius-card); box-shadow: var(--ui-shadow-sm); background: var(--c-surface); transition: transform .18s ease; }
+.lai-card:nth-child(odd) { transform: rotate(-1.2deg); }
+.lai-card:nth-child(even) { transform: rotate(1.2deg); }
+.lai-card:active, .lai-card:focus-within { transform: rotate(0) scale(1.03); }
+.lai-card > button { flex: 1; text-align: left; padding: 8px 9px 10px; border-top: var(--ui-border-thin); }
+.lai-card strong { display: block; font-family: var(--font-display); font-weight: 400; font-size: 12px; text-transform: uppercase; line-height: 1.15; }
+.lai-card button span { display: block; margin-top: 3px; font-size: 11px; color: var(--c-muted); }
+.lai-art { position: relative; display: grid; place-items: center; height: 92px; overflow: hidden; }
+.lai-art::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(17,17,17,.28) 1.2px, transparent 1.6px); background-size: 9px 9px; }
+.lai-orb { position: relative; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 999px; background: #fff; color: #111; border: 3px solid #111; box-shadow: 4px 5px 0 #111; animation: lai-bob 5s ease-in-out infinite; }
+@keyframes lai-bob { 50% { transform: translateY(-5px) rotate(8deg); } }
+.lai-remove-bg { background: linear-gradient(115deg, var(--ref-pink) 50%, transparent 50%), repeating-conic-gradient(#ddd 0 25%, #fff 0 50%) 0 0 / 18px 18px; }
+.lai-erase { background: repeating-linear-gradient(-45deg, var(--ref-yellow) 0 14px, #fff 14px 22px); }
+.lai-enhance { background: repeating-conic-gradient(from 0deg, var(--ref-green) 0 10deg, var(--ref-yellow) 10deg 20deg); }
+.lai-new-bg { background: radial-gradient(circle at 72% 30%, var(--ref-yellow) 0 16px, transparent 17px), linear-gradient(170deg, var(--ref-purple) 55%, var(--ref-pink) 55% 74%, var(--ref-dark) 74%); }
+.lai-restore { background: linear-gradient(90deg, #b59a72 50%, var(--ref-orange) 50%); }
+.lai-colorize { background: linear-gradient(90deg, #777 0 20%, #bbb 20% 40%, var(--ref-pink) 40% 55%, var(--ref-yellow) 55% 70%, var(--ref-green) 70% 85%, var(--ref-purple) 85%); }
+.lai-retouch { background: radial-gradient(circle at 30% 40%, #ffd1e5, var(--ref-pink) 75%); }
+.lai-relight { background: conic-gradient(from 210deg at 15% 0%, var(--ref-dark), var(--ref-yellow), var(--ref-dark) 35%); }
+.lai-expand { background: repeating-radial-gradient(circle, var(--ref-green) 0 9px, var(--ref-dark) 9px 13px); }
+.lai-art.lai-art { background-color: var(--ref-purple); }
+.lai-compare { position: relative; height: 120px; }
+.lai-compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.lai-compare input { position: absolute; left: 6px; right: 6px; bottom: 4px; width: calc(100% - 12px); }
+.lai-back { display: inline-flex; gap: 5px; align-items: center; margin-bottom: 10px; padding: 5px 12px; font-size: 12px; font-weight: 800; border: var(--ui-border-thin); border-radius: var(--ui-radius-pill); }
+.lai-hero { overflow: hidden; margin-right: 6px; border: var(--ui-border); border-radius: var(--ui-radius-panel); box-shadow: var(--ui-shadow-bubble); }
+.lai-hero .lai-art { height: 130px; }
+.lai-hero .lai-title { padding: 12px 14px 0; font-size: 24px; }
+.lai-hero .lai-sub { padding: 0 14px; }
+.lai-note { margin-top: 16px; padding: 8px 10px; font-size: 12px; background: var(--ref-yellow); color: #111; border: 2px solid #111; border-radius: 12px; }
+.lai-steps { margin-top: 20px; }
+.lai-step { position: relative; display: flex; gap: 12px; padding-bottom: 20px; }
+.lai-step:not(:last-child)::before { content: ""; position: absolute; left: 17px; top: 36px; bottom: 0; border-left: 3px dashed var(--c-line); }
+.lai-step > div { flex: 1; min-width: 0; padding-right: 6px; }
+.lai-step h3 { margin: 7px 0 10px; font-family: var(--font-display); font-size: 14px; text-transform: uppercase; }
+.lai-step p { margin: 6px 0; font-size: 12px; color: var(--c-muted); }
+.lai-step label { display: block; font-size: 12px; font-weight: 800; }
+.lai-step textarea { width: 100%; margin: 6px 0; padding: 10px; font-size: 16px; font-weight: 400; background: var(--c-surface); border: var(--ui-border-thin); border-radius: 12px; }
+.lai-num { flex: none; display: grid; place-items: center; width: 37px; height: 37px; border-radius: 999px; border: var(--ui-border); box-shadow: var(--ui-shadow-xs); background: var(--ref-yellow); color: #111; font-family: var(--font-display); }
+.lai-done .lai-num { background: var(--ref-green); }
+.lai-locked { opacity: .4; }
+.lai-btn { display: flex; justify-content: center; align-items: center; gap: 7px; width: 100%; margin: 8px 0; padding: 11px 12px; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .6px; border: var(--ui-border); border-radius: var(--ui-radius-pill); box-shadow: var(--ui-shadow-sm); background: var(--c-surface); color: var(--c-fg); }
+.lai-btn:active { transform: translate(3px, 4px); box-shadow: none; }
+.lai-btn:disabled, .lai-btn[aria-disabled="true"] { opacity: .45; box-shadow: none; }
+.lai-pink { background: var(--ref-pink); color: #111; }
+.lai-green { background: var(--ref-green); color: #111; }
+.lai-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.lai-chips button { padding: 5px 10px; font-size: 11px; font-weight: 700; border: var(--ui-border-thin); border-radius: var(--ui-radius-pill); }
+.lai-chips button[aria-pressed="true"] { background: var(--ref-purple); color: #fff; }
+.lai-skip { font-size: 12px; text-decoration: underline; }
+.lai-notice { font-size: 13px; font-weight: 700; }
+.lai-rail { display: flex; justify-content: center; padding: 8px; background: var(--c-surface); border-top: var(--ui-border-thin); }
+.lai-rail button { display: grid; justify-items: center; gap: 2px; padding: 8px 18px; font-size: 12px; font-weight: 800; background: var(--ref-pink); color: #111; border: var(--ui-border); border-radius: 16px; box-shadow: var(--ui-shadow-xs); }
+@media (min-width: 768px) { .lai-rail { flex-direction: column; justify-content: flex-start; height: 100%; border-top: 0; border-right: var(--ui-border-thin); } }
+
+.lai-edit-area { background: repeating-linear-gradient(90deg, var(--ref-dark) 0 16px, var(--ref-purple) 16px 32px); }
+.lai-mark { position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 12px; overflow: auto; background: var(--c-bg); color: var(--c-fg); }
+.lai-mark-title { font-family: var(--font-display); font-size: 22px; text-transform: uppercase; }
+.lai-mark-stage { position: relative; border: var(--ui-border); box-shadow: var(--ui-shadow-sm); }
+.lai-mark-stage canvas { display: block; max-width: 88vw; max-height: 60dvh; }
+.lai-mark-stage .lai-mark-paint { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; opacity: .6; touch-action: none; }
+.lai-mark-size { display: block; width: min(320px, 88vw); font-size: 12px; font-weight: 800; }
+.lai-mark-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.lai-mark-actions button { padding: 10px 16px; font-size: 13px; font-weight: 800; text-transform: uppercase; border: var(--ui-border); border-radius: var(--ui-radius-pill); box-shadow: var(--ui-shadow-xs); background: var(--c-surface); }
+.lai-mark-actions .lai-mark-ok { background: var(--ref-green); color: #111; }
+.lai-mark-actions button:disabled { opacity: .45; box-shadow: none; }
+
+/* lai-labels */
+.lai-compare, .lai-hero .lai-compare { height: auto; aspect-ratio: 4 / 3; }
+.lai-compare::before, .lai-compare::after { position: absolute; top: 5px; z-index: 1; padding: 1px 6px; font-size: 9px; font-weight: 800; text-transform: uppercase; color: #111; border: 2px solid #111; border-radius: 999px; pointer-events: none; }
+.lai-compare::before { content: "Before"; left: 5px; background: #fff; }
+.lai-compare::after { content: "After"; right: 5px; background: var(--ref-green); }
+.lai-compare input { z-index: 1; }

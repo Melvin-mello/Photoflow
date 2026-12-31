@@ -54,6 +54,7 @@ export const supabaseAuth: AuthAdapter = {
     if (error) throw readable(error);
   },
   async signUp({ name, email, password }) {
+    try { localStorage.setItem("lumorama-after-auth", String(Date.now())); } catch { /* storage unavailable */ }
     needConfig();
     const { data, error } = await supabase.auth.signUp({
       email, password, options: { data: { name }, emailRedirectTo: origin() },
@@ -74,6 +75,7 @@ export const supabaseAuth: AuthAdapter = {
     return { user, token: data.session.access_token };
   },
   async signInWithOAuth(provider: OAuthProvider) {
+    try { localStorage.setItem("lumorama-after-auth", String(Date.now())); } catch { /* storage unavailable */ }
     needConfig();
     const { error } = await supabase.auth.signInWithOAuth({ provider, options: { redirectTo: origin() } });
     if (error) throw new Error("Sign-in with " + provider + " is not set up yet.");
