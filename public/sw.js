@@ -1,5 +1,5 @@
 /* Minimal offline-first service worker: caches the app shell and same-origin GETs. */
-const CACHE = "lumora-v1";
+const CACHE = "lumora-v2";
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(["./", "./index.html", "./manifest.webmanifest", "./icon.svg"])).then(() => self.skipWaiting()));
 });
@@ -12,6 +12,19 @@ self.addEventListener("fetch", (e) => {
   const url = new URL(req.url);
   if (url.origin === location.origin && url.pathname.startsWith("/cinematic/") && url.pathname.endsWith(".mp4")) return;
   if (url.origin !== location.origin && !/picsum|fonts\.(googleapis|gstatic)/.test(url.host)) return;
+  // Pages: newest version first, saved copy only when offline.
+  if (req.mode === "navigate") {
+    e.respondWith(
+      fetch(req).then((res) => {
+        if (res.ok && (res.headers.get("content-type") || "").includes("text/html")) {
+          const copy = res.clone();
+          e.waitUntil(caches.open(CACHE).then((c) => c.put("./index.html", copy)));
+        }
+        return res;
+      }).catch(() => caches.match("./index.html").then((hit) => hit || Response.error()))
+    );
+    return;
+  }
   e.respondWith(
     caches.match(req).then((hit) => {
       const net = fetch(req).then((res) => {
