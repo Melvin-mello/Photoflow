@@ -76,7 +76,7 @@ export function Faq() {
   useSeo({ title: "FAQ", path: "faq", jsonLd: { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) } });
   return (
     <>
-      <PageHero eyebrow="FAQ" title="Frequently asked questions" body="Can't find what you need? Our help center and support team are one click away."><ButtonLink to="/help" variant="outline">Help center</ButtonLink><ButtonLink to="/contact">Contact us</ButtonLink></PageHero>
+      <PageHero eyebrow="FAQ" title="Frequently asked questions" body="Can't find what you need? Try the help center or email us."><ButtonLink to="/help" variant="outline">Help center</ButtonLink><ButtonLink to="/contact">Contact us</ButtonLink></PageHero>
       <Section><div className="mx-auto max-w-3xl"><Accordion items={FAQ.map((f) => ({ q: f.q, a: f.a }))} /></div></Section>
     </>
   );

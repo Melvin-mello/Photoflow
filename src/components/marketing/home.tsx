@@ -87,7 +87,7 @@ export function EditorTeaser() {
           <p className="mb-2 text-sm font-extrabold uppercase tracking-[1px] text-brand-text">The editor</p>
           <h2 className="font-display text-[length:var(--ui-section-size)] font-normal uppercase leading-[1.1] tracking-[-1px]">Fast on a phone. Fierce on a desktop.</h2>
           <p className="mt-4 text-[length:var(--ui-copy-size)] leading-[1.6] text-fg">Layers, masks, curves, a command palette and 100-step history — with a bottom-sheet toolbar that feels native on mobile.</p>
-          <div className="mt-6"><CheckList items={["Live filters with hold-to-compare", "Smart guides, snapping and rulers", "Magic Resize to 12 formats in one click", "Auto-save and offline editing (PWA)"]} /></div>
+          <div className="mt-6"><CheckList items={["Live filters with hold-to-compare", "Smart guides, snapping and rulers", "Magic Resize to 12 formats in one click", "Auto-save to your account"]} /></div>
           <ButtonLink to="/signup" className="mt-8" size="lg">Open the editor</ButtonLink>
         </div>
         <Card className="overflow-hidden border-ref-ink bg-ref-dark p-0 text-white shadow-lift contrast:border-white contrast:bg-black" aria-hidden>

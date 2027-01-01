@@ -4,6 +4,7 @@ import { SIZE_PRESETS } from "@/lib/editor/presets";
 import { useDoc, useEditor } from "@/store/editor";
 import { Menu } from "@/components/ui/overlay";
 import { Button } from "@/components/ui/button";
+import { CoffeeButton } from "@/components/support/CoffeeButton";
 import { Logo } from "@/components/Logo";
 import { cn } from "@/utils/cn";
 import type { Peer } from "./useCollab";
@@ -31,6 +32,7 @@ export function TopBar({ mode, onMode, onExport, onPalette, onShortcuts, peers }
         <button type="button" aria-label={mode === "photo" ? "Switch to video mode" : "Switch to photo mode"} title={mode === "photo" ? "Video mode" : "Photo mode"} className={ib} onClick={onMode}>{mode === "photo" ? <Film className="h-4 w-4" /> : <ImageIcon className="h-4 w-4" />}</button>
         <button type="button" aria-label="Command palette" className={cn(ib, "hidden sm:inline-flex")} onClick={onPalette}><Command className="h-4 w-4" /></button>
         <button type="button" aria-label="Keyboard shortcuts" className={cn(ib, "hidden md:inline-flex")} onClick={onShortcuts}><Keyboard className="h-4 w-4" /></button>
+        <CoffeeButton variant="icon" />
         {mode === "photo" && <Button size="sm" variant="gradient" icon={<Download className="h-4 w-4" />} onClick={onExport}>Export</Button>}
       </div>
     </header>

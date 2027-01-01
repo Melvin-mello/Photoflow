@@ -1,59 +1,43 @@
-
-
-
-
-
-
-
-
 export interface LegalDoc { slug: string; title: string; updated: string; intro: string; sections: { h: string; p: string }[] }
-const p = (s: string) => s;
+const updated = "01 January 2027";
+const MAIL = "mainamelvin18@gmail.com";
+const doc = (slug: string, title: string, intro: string, s: [string, string][]): LegalDoc => ({ slug, title, updated, intro, sections: s.map(([h, p]) => ({ h, p })) });
 export const LEGAL: LegalDoc[] = [
-  {
-    slug: "privacy", title: "Privacy Policy", updated: "September 1, 2025", intro: "We build tools for creators and we treat your photos and data with care. This policy explains what we collect, why, and the choices you have. (Sample text — have counsel review before launch.)",
-    sections: [
-      { h: "Information we collect", p: p("Account details (name, email), projects and assets you save to the cloud, usage analytics (if you consent), and billing metadata from our payment processor. Photos you edit locally never leave your device unless you save them.") },
-      { h: "How we use it", p: p("To provide and improve the service, prevent abuse, and communicate with you about your account. We do not sell personal information.") },
-      { h: "Cookies", p: p("Essential cookies keep you signed in. Analytics and marketing cookies are off until you opt in. Manage choices any time in our cookie preferences.") },
-      { h: "Your rights", p: p("You may access, export, correct or delete your data. Visit Settings → Account or contact mainamelvin18@gmail.com. Residents of the EEA, UK and California have additional rights.") },
-      { h: "Retention & security", p: p("We keep data while your account is active and delete it within 30 days of account deletion. Data is encrypted in transit and at rest.") },
-    ],
-  },
-  {
-    slug: "terms", title: "Terms of Service", updated: "September 1, 2025", intro: "By using the service you agree to these terms. (Sample text — have counsel review before launch.)",
-    sections: [
-      { h: "Your account", p: p("You are responsible for your account credentials and for all activity under it. You must be at least 13 years old.") },
-      { h: "Your content", p: p("You own what you create. You grant us a limited licence to host and process your content solely to provide the service. You confirm you have the rights to anything you upload.") },
-      { h: "Acceptable use", p: p("Do not upload unlawful, infringing or harmful content, attempt to disrupt the service, or reverse engineer our software.") },
-      { h: "Plans", p: p("Lumorama currently offers one free plan and does not take payments.") },
-      { h: "Termination & liability", p: p("We may suspend accounts that violate these terms. To the fullest extent permitted by law, our liability is limited to fees paid in the prior 12 months.") },
-    ],
-  },
-  {
-    slug: "cookies", title: "Cookie Policy", updated: "September 1, 2025", intro: "This page lists the cookies and local storage we use and how to control them.",
-    sections: [
-      { h: "Strictly necessary", p: p("Session, theme, language and cookie-consent preferences. These cannot be switched off as the service depends on them.") },
-      { h: "Analytics", p: p("If you opt in, we use anonymised usage analytics to understand which features are helpful.") },
-      { h: "Marketing", p: p("If you opt in, we measure the effectiveness of our campaigns. We never share your photos with advertisers.") },
-      { h: "Managing cookies", p: p("Use the cookie banner to change your choices, or clear site data in your browser settings.") },
-    ],
-  },
-  {
-    slug: "dmca", title: "DMCA & Copyright", updated: "September 1, 2025", intro: "We respect intellectual property. If you believe content on the service infringes your copyright, tell us.",
-    sections: [
-      { h: "Submitting a notice", p: p("Email mainamelvin18@gmail.com with: your contact details, a description of the work, the URL of the infringing content, a statement of good-faith belief, and a statement under penalty of perjury that you are authorised to act.") },
-      { h: "Counter-notices", p: p("If your content was removed by mistake, you may submit a counter-notice with the same level of detail.") },
-      { h: "Repeat infringers", p: p("We terminate accounts of repeat infringers in appropriate circumstances.") },
-    ],
-  },
-  {
-    slug: "accessibility", title: "Accessibility Statement", updated: "September 1, 2025", intro: "We aim to meet WCAG 2.2 Level AA across the marketing site and the editor.",
-    sections: [
-      { h: "What we do", p: p("Keyboard navigation, visible focus rings, ARIA labels, reduced-motion support and a high-contrast theme. The editor includes an accessibility checker for your own designs.") },
-      { h: "Known limitations", p: p("Freehand canvas editing is inherently pointer-oriented. We provide keyboard alternatives for moving, resizing and layering objects, and continue to improve them.") },
-      { h: "Feedback", p: p("Email mainamelvin18@gmail.com. We respond within 3 business days.") },
-    ],
-  },
+  doc("privacy", "Privacy Policy", `Lumorama is run by Melvin Nderitu Maina in Kenya (${MAIL}), who is responsible for your personal data. This policy follows Kenya's Data Protection Act, 2019.`, [
+    ["What we collect", "Account details: your name, email address and sign-in data. If you use Google sign-in, Google shares basic profile details with us. We also store your setup choices and what you save: designs, including the photos placed in them, versions, comments, saved templates, brand kit and uploaded files."],
+    ["What stays on your device", "Photo effects are processed in your browser, but a design and the photos in it are saved automatically to your account. Video clips and music in the video editor are processed on your device and are not uploaded by the editor. Theme, language, presets and similar settings are kept in your browser."],
+    ["Why we use it", "To create and secure your account, save your work, send account emails and answer you. We rely on our agreement with you to provide the service, on your consent where you choose an optional feature, and on our legitimate interest in keeping the service secure. We do not sell your data, and we do not use advertising or analytics trackers."],
+    ["Who processes it", "Supabase (accounts, database and file storage), Cloudflare (website hosting and network security), Google (sign-in, fonts and account email delivery) and picsum.photos (sample images). These services receive technical data such as your IP address."],
+    ["Gemini", "AI Studio and the guide can hand over to Google Gemini. Your photo or question goes to Google only when you send it there, under Google's own terms and privacy policy."],
+    ["Tips through Paystack", "Tips are optional. You pay on Paystack's page, and Paystack handles your card or mobile money details. Lumorama does not see your full payment details. The owner can see transaction records such as amount, date and payer contact details in Paystack."],
+    ["Transfers outside Kenya", "These providers may process data outside Kenya. By using the service you understand that your data may be transferred, subject to the safeguards the law requires."],
+    ["How long we keep it", "We keep account data until you delete it or your account. You can delete your account in Settings, Account. Providers may keep backups or logs for a limited time, and payment records may be kept where the law requires."],
+    ["Your rights", `You may ask to access, correct, export or delete your data, or object to its use. Email ${MAIL}. You may also complain to the Office of the Data Protection Commissioner (odpc.go.ke).`],
+    ["Children", "You must be at least 13. If you are under 18, a parent or guardian must agree before you use Lumorama. A parent or guardian can email us to have a child's data removed."],
+  ]),
+  doc("terms", "Terms of Service", "These terms are an agreement between you and Melvin Nderitu Maina, who runs Lumorama. By using it you accept them.", [
+    ["Who can use it", "You must be at least 13. If you are under 18, you need a parent's or guardian's consent."],
+    ["Your account", "Keep your sign-in details safe and tell us if you think someone else is using your account."],
+    ["Your content", "You keep your rights in what you upload and create. You allow us to store and process it only to run the service for you. Only upload content you have the right to use."],
+    ["Acceptable use", "Do not use Lumorama for anything unlawful, harmful, abusive or infringing, and do not try to break or overload it."],
+    ["Free service and tips", "Lumorama is free. A tip is a voluntary one-time gift in KES or USD through Paystack. It buys no goods, features or priority. If you paid by mistake, email us and we will review a refund."],
+    ["Other services", "Gemini, Google sign-in and Paystack have their own terms. AI results can be wrong, so check them before you use them."],
+    ["Availability and liability", "The service is provided as it is and may change or stop. Keep your own copy of important work. As far as the law allows, we are not liable for indirect loss or lost data. Nothing here limits rights you have under the Consumer Protection Act, 2012 or other law."],
+    ["Law and contact", `These terms are governed by the laws of Kenya. Contact ${MAIL}.`],
+  ]),
+  doc("cookies", "Cookies and Storage", "What Lumorama keeps in your browser.", [
+    ["Necessary storage", "Browser storage keeps you signed in and remembers your theme, language, shortcuts, presets and notices. An offline cache holds the app and photos you share to it from your phone."],
+    ["No tracking", "We do not set analytics or advertising cookies."],
+    ["Other sites", "Google, Paystack and Cloudflare may set their own cookies for sign-in, payment or security."],
+    ["Control", "You can clear site data in your browser settings. This signs you out and removes settings stored on the device."],
+  ]),
+  doc("dmca", "Copyright", "Tell us if something on Lumorama infringes your copyright, including under the Copyright Act of Kenya.", [
+    ["Send a notice", `Email ${MAIL} with your contact details, the work you own, where the copy is, and a statement that your notice is accurate and that you are the owner or authorised to act.`],
+    ["Response", "We may remove content or close accounts that infringe. If your content was removed by mistake, reply with your explanation."],
+  ]),
+  doc("accessibility", "Accessibility", "We want Lumorama to work for as many people as possible. It has not had a formal accessibility audit.", [
+    ["What is included", "Light, dark and high-contrast themes, keyboard shortcuts, labelled controls and reduced-motion support in many places."],
+    ["Known limits", "Drawing and editing on the canvas mostly needs touch or a pointer."],
+    ["Feedback", `Email ${MAIL} and tell us what was hard to use.`],
+  ]),
 ];
-
-

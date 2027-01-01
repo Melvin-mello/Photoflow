@@ -14,7 +14,7 @@ export function Features() {
   useSeo({ title: "Features", path: "features", description: "Every tool you need to edit, retouch, collage, resize and publish — in one fast studio." });
   return (
     <>
-      <PageHero eyebrow="Features" title="Every tool, one beautifully fast studio" body="From a quick crop to a month of scheduled posts, here's what's inside.">
+      <PageHero eyebrow="Features" title="Every tool, one beautifully fast studio" body="From a quick crop to a finished video, here's what's inside.">
         <ButtonLink to="/signup" size="lg" variant="gradient">Start free</ButtonLink>
       </PageHero>
       <Section>

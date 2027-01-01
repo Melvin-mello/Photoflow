@@ -105,7 +105,7 @@ const COLS: { title: string; links: [string, string][] }[] = [
   { title: "Company", links: [["About", "/about"], ["Press", "/press"], ["Contact", "/contact"], ] },
   { title: "Resources", links: [["Blog", "/blog"], ["Help center", "/help"], ["FAQ", "/faq"], ] },
   { title: "Plans", links: [["Pricing", "/pricing"]] },
-  { title: "Legal", links: [["Privacy", "/legal/privacy"], ["Terms", "/legal/terms"], ["Cookies", "/legal/cookies"], ["DMCA", "/legal/dmca"], ["Accessibility", "/legal/accessibility"]] },
+  { title: "Legal", links: [["Privacy", "/legal/privacy"], ["Terms", "/legal/terms"], ["Cookies", "/legal/cookies"], ["Copyright", "/legal/dmca"], ["Accessibility", "/legal/accessibility"]] },
 ];
 
 function Footer() {

@@ -5,6 +5,8 @@ import { useAuth } from "@/context/AuthContext";
 import { Logo } from "@/components/Logo";
 import { ThemeMenu } from "@/layouts/MarketingLayout";
 import { NewDesignModal } from "@/components/app/NewDesignModal";
+import { CoffeeButton } from "@/components/support/CoffeeButton";
+import { Guide } from "@/components/guide/Guide";
 import { SkipLink } from "@/components/shell/SkipLink";
 import { Button } from "@/components/ui/button";
 import { Menu } from "@/components/ui/overlay";
@@ -37,6 +39,8 @@ export function AppLayout() {
           <div className="hidden lg:block"><Badge tone="neutral">{user.plan.toUpperCase()}</Badge></div>
           <div className="flex items-center gap-1">
             <Button size="sm" className="lg:hidden" icon={<Plus className="h-4 w-4" />} onClick={() => setNewOpen(true)}>New</Button>
+            <Guide />
+            <CoffeeButton />
             <ThemeMenu />
             <Menu label="Account menu" trigger={<Avatar name={user.name} src={user.avatarUrl} />} items={[{ label: "Profile settings", onSelect: () => nav("/app/settings/profile") }, { label: "Your plan", onSelect: () => nav("/app/settings/billing") }, { label: "Log out", icon: <LogOut className="h-4 w-4" />, danger: true, onSelect: () => void signOut().then(() => nav("/")) }]} />
           </div>

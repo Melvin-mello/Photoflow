@@ -60,7 +60,7 @@ export function AccountSettings() {
         <form noValidate className="max-w-md space-y-4" onSubmit={handleSubmit(async (v) => { try { await adapters.auth.changePassword(v.current, v.next); reset(); toast("Password updated"); } catch (e) { toast(e instanceof Error ? e.message : "Could not update password", "error"); } })}><Input label="Current password" type="password" autoComplete="current-password" error={errors.current?.message} {...register("current")} /><Input label="New password" type="password" autoComplete="new-password" error={errors.next?.message} {...register("next")} /><Button type="submit" loading={isSubmitting}>Update password</Button></form></Card>
       <Card className="p-6"><h2 className="mb-4 text-lg font-bold">Appearance & editor</h2>
         <div role="radiogroup" aria-label="Theme" className="mb-5 flex flex-wrap gap-2">{(["light", "dark", "contrast", "system"] as Theme[]).map((t) => <button key={t} role="radio" aria-checked={theme === t} type="button" onClick={() => setTheme(t)} className={cn("rounded-full border-2 px-4 py-2 text-sm font-extrabold capitalize transition-colors", theme === t ? "border-ref-ink bg-ref-pink text-ref-ink contrast:border-line contrast:bg-brand contrast:text-brand-fg" : "border-line")}>{t === "contrast" ? "High contrast" : t}</button>)}</div>
-        <Switch checked={power} onChange={(v) => { setPower(v); localStorage.setItem(storageKey("power"), v ? "1" : "0"); }} label="Keyboard-first power mode" description="Hides tool labels and enables single-key tool shortcuts in the editor." /></Card>
+        <Switch checked={power} onChange={(v) => { setPower(v); localStorage.setItem(storageKey("power"), v ? "1" : "0"); }} label="Keyboard-first power mode" description="Enables single-key tool shortcuts in the editor." /></Card>
       <Card className="border-danger/40 p-6"><h2 className="text-lg font-bold text-danger">Danger zone</h2><p className="mb-4 text-sm text-muted">Deleting your account permanently removes your projects and assets.</p><Button variant="danger" onClick={() => setDel(true)}>Delete account</Button></Card>
       <Modal open={del} onClose={() => setDel(false)} title="Delete your account?" description="This cannot be undone." size="sm" footer={<><Button variant="ghost" onClick={() => setDel(false)}>Cancel</Button><Button variant="danger" disabled={deleting} onClick={async () => { setDeleting(true); setDelError(""); try { await adapters.users.deleteAccount(user.id); await signOut(); nav("/"); } catch (e) { setDelError(e instanceof Error ? e.message : "Could not delete your account."); setDeleting(false); } }}>{deleting ? "Deleting…" : "Yes, delete"}</Button></>}><p className="text-sm text-muted">All your projects and uploaded files will be removed.</p>{delError && <p role="alert" className="mt-3 text-sm font-bold text-danger">{delError}</p>}</Modal>
     </div>
@@ -93,14 +93,13 @@ export function BillingSettings() {
 
         <p className="mt-3 text-sm leading-relaxed text-muted">
           Enjoy photo editing, video editing, design tools
-          and local editing commands without a subscription.
+          and AI Studio without a subscription.
         </p>
 
         <div className="mt-5 rounded-2xl border-2 border-[#111] bg-[#e7e0ff] p-4 text-[#111]">
           <h4 className="text-sm font-black">AI usage</h4>
           <p className="mt-2 text-xs leading-relaxed">
-            Local editing commands are free to use.
-            Cloud-powered editing is not connected yet.
+            AI Studio sends your photo to Google Gemini only when you choose to.
           </p>
         </div>
 

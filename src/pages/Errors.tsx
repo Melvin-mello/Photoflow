@@ -21,7 +21,7 @@ export function NotFound() {
 }
 export function ServerError() {
   useSeo({ title: "Something went wrong", noindex: true, path: "500" });
-  return <Screen icon={ServerCrash} code="500" title="Something went wrong on our side" body="We've been notified and are looking into it. Please try again in a few minutes." />;
+  return <Screen icon={ServerCrash} code="500" title="Something went wrong on our side" body="Please try again in a few minutes. If it keeps happening, email us." />;
 }
 export function Maintenance() {
   useSeo({ title: "Scheduled maintenance", noindex: true, path: "maintenance" });

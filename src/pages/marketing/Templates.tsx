@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { Bookmark, Crown, Search, Sparkles } from "lucide-react";
+import { Bookmark, Search, Sparkles } from "lucide-react";
 import { adapters } from "@/lib/adapters";
 import type { Template } from "@/lib/adapters/types";
 import { useAsync, useDebounced } from "@/hooks/useAsync";
@@ -71,7 +71,7 @@ export function Templates() {
           </div>
           <label className="flex items-center gap-2 text-sm font-medium">Sort
             <MiniSelect aria-label="Sort templates" value={sort} onChange={(e) => setSort(e.target.value as typeof sort)}>
-              <option value="popular">Most popular</option><option value="new">Newest</option><option value="name">A–Z</option>
+              <option value="popular">Featured</option><option value="new">Newest</option><option value="name">A–Z</option>
             </MiniSelect>
           </label>
         </div>
@@ -112,7 +112,7 @@ export function TemplateDetail() {
         <div className="grid gap-10 lg:grid-cols-[minmax(0,420px)_1fr]">
           <div className="mx-auto w-full max-w-md overflow-hidden rounded-3xl border-[3px] border-line bg-surface-2 shadow-lift"><DocThumb doc={t.doc} width={520} alt={`${t.name} preview`} /></div>
           <div>
-            <div className="flex flex-wrap gap-2">{t.premium ? <Badge><Crown className="h-3 w-3" aria-hidden /> Pro template</Badge> : <Badge tone="success">Free</Badge>}<Badge tone="neutral">{t.platform}</Badge></div>
+            <div className="flex flex-wrap gap-2"><Badge tone="success">Free</Badge><Badge tone="neutral">{t.platform}</Badge></div>
             <h1 className="mt-3 font-display text-4xl font-normal uppercase tracking-[-1px]">{t.name}</h1>
             <p className="mt-3 text-lg text-muted">{t.width}×{t.height}px · fully editable text, colours and photos. Resize to any platform with Magic Resize.</p>
             <div className="mt-6 flex flex-wrap gap-3">
@@ -121,7 +121,7 @@ export function TemplateDetail() {
             </div>
             <dl className="mt-8 grid max-w-md grid-cols-2 gap-4 text-sm">
               <div><dt className="text-muted">Category</dt><dd className="font-semibold">{t.category}</dd></div>
-              <div><dt className="text-muted">Used by</dt><dd className="font-semibold">{t.popularity.toLocaleString()} creators</dd></div>
+              
             </dl>
             <p className="mt-6 flex flex-wrap gap-2" aria-label="Tags">{t.tags.slice(0, 8).map((x) => <span key={x} className="rounded-full bg-surface-2 px-3 py-1 text-xs font-medium">#{x.replace(/\s/g, "")}</span>)}</p>
             <p className="mt-6 flex gap-2">{t.palette.map((c) => <span key={c} title={c} className="h-8 w-8 rounded-full border border-line" style={{ background: c }} />)}</p>

@@ -96,6 +96,7 @@ export const supabaseAuth: AuthAdapter = {
   },
   async requestPasswordReset(email) {
     if (!supabaseConfigured) return;
+    try { localStorage.setItem("lumorama-reset", String(Date.now())); } catch { /* storage unavailable */ }
     await supabase.auth.resetPasswordForEmail(email, { redirectTo: origin() });
   },
   async resetPassword(_token, newPassword) {

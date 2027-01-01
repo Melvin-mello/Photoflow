@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { Apple, Globe, MonitorSmartphone, Play, Repeat2, WifiOff } from "lucide-react";
+import { Globe, MonitorSmartphone, Repeat2, WifiOff } from "lucide-react";
 import { BRAND } from "@/config/brand";
 import { adapters } from "@/lib/adapters";
 import { useAsync } from "@/hooks/useAsync";
@@ -40,17 +40,17 @@ export function DownloadPage() {
     window.addEventListener("appinstalled", () => setInstalled(true));
     return () => window.removeEventListener("beforeinstallprompt", on);
   }, []);
-  const badge = (icon: React.ReactNode, small: string, big: string) => <span aria-disabled className="inline-flex h-14 items-center gap-3 rounded-2xl bg-[#14121f] px-5 text-white opacity-90">{icon}<span className="text-left leading-tight"><span className="block text-[10px] uppercase tracking-wider opacity-70">{small}</span><span className="block text-base font-bold">{big}</span></span></span>;
+  
   return (
     <>
-      <PageHero eyebrow="Download" title={`Take ${BRAND.name} everywhere`} body="Install the web app for a full-screen, offline-ready experience on desktop and mobile — no app store needed.">
+      <PageHero eyebrow="Download" title={`Take ${BRAND.name} everywhere`} body="Install the web app for a full-screen, experience on desktop and mobile — no app store needed.">
         {evt && !installed ? <Button size="lg" variant="gradient" onClick={() => void evt.prompt()}>Install app</Button> : <ButtonLink to="/signup" size="lg" variant="gradient">{installed ? "Installed — open the app" : "Open the web app"}</ButtonLink>}
       </PageHero>
       <Section>
         <div className="grid gap-5 md:grid-cols-3">
-          {[{ icon: Globe, t: "Web app", b: "Works in any modern browser. Nothing to download." }, { icon: MonitorSmartphone, t: "Install (PWA)", b: "Chrome/Edge: click Install. Safari: Share → Add to Home Screen." }, { icon: WifiOff, t: "Offline editing", b: "Local projects keep working without a connection and sync later." }].map((c) => <Card key={c.t} className="p-6"><c.icon className="mb-3 h-8 w-8 text-brand" aria-hidden /><h2 className="text-lg font-bold">{c.t}</h2><p className="mt-1 text-sm text-muted">{c.b}</p></Card>)}
+          {[{ icon: Globe, t: "Web app", b: "Works in any modern browser. Nothing to download." }, { icon: MonitorSmartphone, t: "Install (PWA)", b: "Chrome/Edge: click Install. Safari: Share → Add to Home Screen." }, { icon: WifiOff, t: "Share to Lumorama", b: "After installing on Android, share a photo and pick Lumorama. Saving needs a connection." }].map((c) => <Card key={c.t} className="p-6"><c.icon className="mb-3 h-8 w-8 text-brand" aria-hidden /><h2 className="text-lg font-bold">{c.t}</h2><p className="mt-1 text-sm text-muted">{c.b}</p></Card>)}
         </div>
-        <div className="mt-12 text-center"><Badge tone="warning">Native apps coming soon</Badge><div className="mt-5 flex flex-wrap justify-center gap-4">{badge(<Apple className="h-7 w-7" />, "Coming soon to the", "App Store")}{badge(<Play className="h-7 w-7" />, "Coming soon to", "Google Play")}</div><p className="mt-4 text-xs text-muted">Generic placeholder badges. Replace with the official artwork once your apps are published.</p></div>
+        
       </Section>
       <CtaBand />
     </>

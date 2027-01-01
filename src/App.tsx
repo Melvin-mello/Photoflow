@@ -7,6 +7,7 @@ import { ErrorBoundary } from "@/components/shell/ErrorBoundary";
 import { MarketingLayout } from "@/layouts/MarketingLayout";
 import { AppLayout } from "@/layouts/AppLayout";
 import { Skeleton } from "@/components/ui/misc";
+import { TipNudge } from "@/components/support/TipNudge";
 
 /** Lazy-load a named export so every route is code-split. */
 const lz = <K extends string>(load: () => Promise<Record<K, ComponentType>>, name: K) => lazy(() => load().then((m) => ({ default: m[name] })));
@@ -74,6 +75,7 @@ const Fallback = () => (
 export default function App() {
   return (
     <HashRouter>
+      <TipNudge />
       <ErrorBoundary>
         <Suspense fallback={<Fallback />}>
           <Routes>

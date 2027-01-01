@@ -1,13 +1,26 @@
 /* Minimal offline-first service worker: caches the app shell and same-origin GETs. */
-const CACHE = "lumora-v2";
+const CACHE = "lumora-v3";
+const SHARE = "lumorama-share";
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(["./", "./index.html", "./manifest.webmanifest", "./icon.svg"])).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", (e) => {
-  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE && k !== SHARE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener("fetch", (e) => {
   const req = e.request;
+  if (req.method === "POST" && new URL(req.url).pathname.endsWith("/share-target")) {
+    e.respondWith((async () => {
+      try {
+        const form = await req.formData();
+        const c = await caches.open(SHARE);
+        let i = 0;
+        for (const f of form.getAll("photos")) await c.put("./shared/" + Date.now() + "-" + i++, new Response(f, { headers: { "content-type": f.type, "x-time": String(Date.now()) } }));
+      } catch (err) { console.error(err); }
+      return Response.redirect("./#/app/editor/new", 303);
+    })());
+    return;
+  }
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin === location.origin && url.pathname.startsWith("/cinematic/") && url.pathname.endsWith(".mp4")) return;

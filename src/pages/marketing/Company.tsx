@@ -1,4 +1,3 @@
-import { img } from "@/config/media";
 import { Download, Heart, Rocket, Shield, Users } from "lucide-react";
 import { BRAND } from "@/config/brand";
 import { useSeo } from "@/hooks/useSeo";
@@ -12,16 +11,16 @@ export function About() {
   useSeo({ title: "About", path: "about", description: `The story, values and people behind ${BRAND.name}.` });
   const values = [
     { icon: Heart, t: "Craft over clutter", b: "We obsess over the small details so your work can shine." },
-    { icon: Shield, t: "Privacy by design", b: "Edits happen on your device. Your photos are yours." },
+    { icon: Shield, t: "Privacy by design", b: "Your photos are yours. Saved designs go to your account." },
     { icon: Users, t: "Everyone creates", b: "Accessible, affordable and delightful for first-timers and pros alike." },
-    { icon: Rocket, t: "Ship, learn, repeat", b: "Small teams, fast loops, and a public roadmap." },
+    { icon: Rocket, t: "Ship, learn, repeat", b: "Listen to feedback and keep improving." },
   ];
   return (
     <>
-      <PageHero eyebrow="About us" title="We're building the friendliest creative studio on the web" body={`${BRAND.name} started in 2021 when two designers got tired of juggling five apps to post one photo.`} />
+      <PageHero eyebrow="About us" title="We're building the friendliest creative studio on the web" body="Made in Kenya by Melvin Nderitu Maina." />
       <Section>
         <div className="mx-auto max-w-3xl">
-          <img src={img("about-team", 1000, 720)} alt="" className="mb-8 aspect-[25/18] w-full rounded-3xl border-[3px] border-line object-cover shadow-lift" loading="lazy" /><div className="space-y-4 text-lg text-muted"><p>Lumorama is a free photo, collage and video editor that runs in your browser.</p><p>We believe great design tools should be as easy as sending a text, and as deep as you want them to be.</p></div>
+          <div className="space-y-4 text-lg text-muted"><p>Lumorama is a free photo, collage and video editor that runs in your browser.</p><p>We believe great design tools should be as easy as sending a text, and as deep as you want them to be.</p></div>
         </div>
       </Section>
       <Section className="bg-surface-2/60">
@@ -46,7 +45,7 @@ export function Press() {
   return (
     <>
       <PageHero eyebrow="Press" title="Press kit" body="Everything you need to write about us.">
-        <ButtonLink to="/contact" variant="outline" size="lg">Contact press team</ButtonLink>
+        <ButtonLink to="/contact" variant="outline" size="lg">Contact us</ButtonLink>
       </PageHero>
       <Section>
         <div className="grid gap-6 lg:grid-cols-2">
@@ -59,7 +58,7 @@ export function Press() {
           </Card>
           <Card className="p-8"><h2 className="mb-4 text-xl font-bold">Brand colours</h2><ul className="grid grid-cols-5 gap-3">{colors.map(([n, c]) => <li key={c}><div className="h-16 rounded-xl border border-line" style={{ background: c }} /><p className="mt-1 text-xs font-semibold">{n}</p><p className="text-xs text-muted">{c}</p></li>)}</ul></Card>
           </div>
-        <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-4">{[1, 2, 3, 4].map((i) => <img key={i} src={img(`press-shot-${i}`, 600, 450)} alt="" className="aspect-[4/3] w-full rounded-2xl border border-line object-cover" loading="lazy" />)}</div>
+        
         </Section>
     </>
   );

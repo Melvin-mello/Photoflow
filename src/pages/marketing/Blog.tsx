@@ -37,7 +37,7 @@ export function Blog() {
   const pages = Math.max(1, Math.ceil((data?.total ?? 0) / 6));
   return (
     <>
-      <PageHero eyebrow="Blog" title="Ideas for better-looking posts" body="Practical tutorials, design guides and news from the team." />
+      <PageHero eyebrow="Blog" title="Ideas for better-looking posts" body="Practical tutorials, design guides and news from Lumorama." />
       <Section className="pt-10">
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <div role="group" aria-label="Filter by category" className="flex flex-wrap gap-2">

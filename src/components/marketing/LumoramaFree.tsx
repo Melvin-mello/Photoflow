@@ -10,7 +10,7 @@ const benefits = [
   "Layers, typography and design tools",
   "20 adjustable creative looks",
   "Interactive before-and-after previews",
-  "Local editing assistant",
+  "AI Studio with Gemini hand-off",
   "HD and Full HD WebM export on supported devices",
   "No subscription or credit card required",
 ];
@@ -88,8 +88,7 @@ export function LumoramaFree({
           </div>
 
           <p className="mt-1 text-xs font-medium leading-relaxed">
-            Local editing commands are available now.
-            Cloud AI tools are coming with daily usage limits.
+            AI Studio prepares your edit and you finish it in Google Gemini.
           </p>
         </div>
 

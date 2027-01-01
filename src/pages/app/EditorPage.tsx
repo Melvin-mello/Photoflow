@@ -7,6 +7,7 @@ import { createDoc, uid } from "@/lib/editor/defaults";
 import { findPreset } from "@/lib/editor/presets";
 import { ensureEditorFonts } from "@/lib/editor/fonts";
 import type { Doc } from "@/lib/editor/types";
+import { takeShared } from "@/lib/share";
 import { useAuth } from "@/context/AuthContext";
 import { useSeo } from "@/hooks/useSeo";
 import { useDoc, useEditor } from "@/store/editor";
@@ -82,6 +83,7 @@ export default function EditorPage() {
       if (!p) return setState("missing");
       useEditor.getState().load(p.doc, p.id);
       setState("ready");
+      if (p.doc.layers.length === 0) void takeShared().then((f) => { if (f.length) void importFiles(f, toast); });
       const s = loc.state as { openImport?: boolean; video?: boolean } | null;
       if (s?.video || p.kind === "video") setMode("video");
       if (s?.openImport) setDlg("import");

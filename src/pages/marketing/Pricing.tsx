@@ -16,12 +16,12 @@ const questions = [
     a: "Yes. Both are available in the free plan. Export capabilities depend on browser and device support.",
   },
   {
-    q: "How does Lumorama AI work?",
-    a: "Local editing commands are available now. Cloud AI features are planned with daily usage limits and no paid credit system.",
+    q: "How does the AI work?",
+    a: "AI Studio prepares instructions and you finish the edit in Google Gemini. Google's limits and terms apply.",
   },
   {
-    q: "What happens when I reach a future AI limit?",
-    a: "You can continue using standard editing tools and local commands while cloud AI allowances refresh.",
+    q: "What does a coffee tip unlock?",
+    a: "Nothing extra. It is an optional thank-you.",
   },
 ];
 

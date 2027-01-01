@@ -52,7 +52,7 @@ export default function Projects() {
       )}
       {error && <div role="alert" className="mb-4 rounded-2xl bg-danger/10 p-4 text-sm text-danger">{error}</div>}
       {loading ? <div className="grid grid-cols-2 gap-4 md:grid-cols-4">{Array.from({ length: 8 }, (_, i) => <Skeleton key={i} className="aspect-square" />)}</div>
-        : !projects || projects.length === 0 ? <EmptyState icon={tab === "trash" ? Trash2 : Plus} title={tab === "trash" ? "Trash is empty" : "No projects found"} body={tab === "trash" ? "Deleted projects land here for 30 days." : "Try a different search or create something new."} action={tab === "all" ? <Button onClick={() => setNewOpen(true)}>New design</Button> : undefined} />
+        : !projects || projects.length === 0 ? <EmptyState icon={tab === "trash" ? Trash2 : Plus} title={tab === "trash" ? "Trash is empty" : "No projects found"} body={tab === "trash" ? "Deleted projects stay here until you delete them forever." : "Try a different search or create something new."} action={tab === "all" ? <Button onClick={() => setNewOpen(true)}>New design</Button> : undefined} />
         : view === "grid" ? (
           <ul className="grid grid-cols-2 gap-5 md:grid-cols-3 lg:grid-cols-4">{projects.map((p) => (
             <li key={p.id} className="group relative">

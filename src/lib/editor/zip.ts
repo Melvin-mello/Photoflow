@@ -64,6 +64,7 @@ export function downloadBlob(blob: Blob, filename: string): void {
   a.download = filename;
   document.body.appendChild(a);
   a.click();
+  if (!filename.startsWith("lumorama-photo")) window.dispatchEvent(new Event("lr-pause"));
   a.remove();
   window.setTimeout(() => URL.revokeObjectURL(url), 4000);
 }

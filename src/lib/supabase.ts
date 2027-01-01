@@ -9,6 +9,12 @@ export const supabaseConfigured = Boolean(url && key);
 // Back from Google or an email confirmation link: open the dashboard.
 if (typeof window !== "undefined") {
   try {
+    const reset = Number(localStorage.getItem("lumorama-reset"));
+    if (reset && Date.now() - reset < 86_400_000 && new URLSearchParams(window.location.search).has("code")) {
+      localStorage.removeItem("lumorama-reset");
+      localStorage.removeItem("lumorama-after-auth");
+      window.location.hash = "#/reset-password";
+    }
     const started = Number(localStorage.getItem("lumorama-after-auth"));
     if (started && Date.now() - started < 86_400_000 && new URLSearchParams(window.location.search).has("code")) {
       localStorage.removeItem("lumorama-after-auth");
