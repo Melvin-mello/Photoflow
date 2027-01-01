@@ -1,5 +1,5 @@
 /* Minimal offline-first service worker: caches the app shell and same-origin GETs. */
-const CACHE = "lumora-v3";
+const CACHE = "lumora-v4";
 const SHARE = "lumorama-share";
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(["./", "./index.html", "./manifest.webmanifest", "./icon.svg"])).then(() => self.skipWaiting()));
@@ -17,7 +17,7 @@ self.addEventListener("fetch", (e) => {
         let i = 0;
         for (const f of form.getAll("photos")) await c.put("./shared/" + Date.now() + "-" + i++, new Response(f, { headers: { "content-type": f.type, "x-time": String(Date.now()) } }));
       } catch (err) { console.error(err); }
-      return Response.redirect("./#/app/editor/new", 303);
+      return Response.redirect("./app/editor/new", 303);
     })());
     return;
   }

@@ -13,12 +13,12 @@ if (typeof window !== "undefined") {
     if (reset && Date.now() - reset < 86_400_000 && new URLSearchParams(window.location.search).has("code")) {
       localStorage.removeItem("lumorama-reset");
       localStorage.removeItem("lumorama-after-auth");
-      window.location.hash = "#/reset-password";
+      window.history.replaceState(null, "", "/reset-password" + window.location.search);
     }
     const started = Number(localStorage.getItem("lumorama-after-auth"));
     if (started && Date.now() - started < 86_400_000 && new URLSearchParams(window.location.search).has("code")) {
       localStorage.removeItem("lumorama-after-auth");
-      window.location.hash = "#/app";
+      window.history.replaceState(null, "", "/app" + window.location.search);
     }
   } catch { /* storage unavailable */ }
 }

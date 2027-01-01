@@ -3,3 +3,5 @@ Allow: /
 Disallow: /app/
 Disallow: /admin/
 Disallow: /design-system
+
+Sitemap: https://lumorama.nderitumelvin21.workers.dev/sitemap.xml

@@ -179,7 +179,7 @@ function CheckInbox({ email }: { email: string }) {
     setBusy(true);
     setNote("");
     try {
-      const { error } = await supabase.auth.resend({ type: "signup", email, options: { emailRedirectTo: window.location.origin + window.location.pathname } });
+      const { error } = await supabase.auth.resend({ type: "signup", email, options: { emailRedirectTo: window.location.origin + "/" } });
       setNote(error ? error.message : "Request sent. Check your inbox and spam folder.");
     } catch {
       setNote("Could not resend. Check your connection and try again.");

@@ -20,8 +20,8 @@ function Art({ tool }: { tool: AiTool }) {
   if (EXAMPLES.has(tool.id)) {
     return (
       <div className="lai-compare">
-        <img src={`./ai/${tool.id}-after.jpg`} alt={`${tool.name}: after`} />
-        <img src={`./ai/${tool.id}-before.jpg`} alt={`${tool.name}: before`} style={{ clipPath: `inset(0 ${100 - cut}% 0 0)` }} />
+        <img src={`/ai/${tool.id}-after.jpg`} alt={`${tool.name}: after`} />
+        <img src={`/ai/${tool.id}-before.jpg`} alt={`${tool.name}: before`} style={{ clipPath: `inset(0 ${100 - cut}% 0 0)` }} />
         <input type="range" aria-label="Compare before and after" value={cut} onChange={e => setCut(Number(e.target.value))} />
       </div>
     );

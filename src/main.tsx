@@ -27,6 +27,6 @@ createRoot(root).render(
 // PWA: register the service worker (offline shell) on real http(s) origins only.
 if ("serviceWorker" in navigator && location.protocol.startsWith("http") && import.meta.env.PROD) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch(() => undefined);
+    navigator.serviceWorker.register("/sw.js").catch(() => undefined);
   });
 }

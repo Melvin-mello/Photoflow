@@ -1,7 +1,7 @@
 import { Navigate as AdminHomeRedirect } from "react-router-dom";
 import { Navigate as LumoramaUnavailableRedirect } from "react-router-dom";
 import { Suspense,lazy,type ComponentType } from "react";
-import { HashRouter,Route,Routes } from "react-router-dom";
+import { BrowserRouter,Route,Routes } from "react-router-dom";
 import { RequireAuth } from "@/context/AuthContext";
 import { ErrorBoundary } from "@/components/shell/ErrorBoundary";
 import { MarketingLayout } from "@/layouts/MarketingLayout";
@@ -74,7 +74,7 @@ const Fallback = () => (
 
 export default function App() {
   return (
-    <HashRouter>
+    <BrowserRouter>
       <TipNudge />
       <ErrorBoundary>
         <Suspense fallback={<Fallback />}>
@@ -142,6 +142,6 @@ export default function App() {
           </Routes>
         </Suspense>
       </ErrorBoundary>
-    </HashRouter>
+    </BrowserRouter>
   );
 }

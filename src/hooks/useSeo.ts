@@ -1,48 +1,36 @@
 import { useEffect } from "react";
 import { BRAND } from "@/config/brand";
 
-interface SeoOptions {
-  title: string;
-  description?: string;
-  path?: string;
-  image?: string;
-  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
-  noindex?: boolean;
+const SITE = "https://lumorama.nderitumelvin21.workers.dev";
+
+interface Seo { title: string; description?: string; path?: string; image?: string; jsonLd?: object | object[]; noindex?: boolean; }
+
+function tag(selector: string, make: () => HTMLElement): HTMLElement {
+  let el = document.head.querySelector<HTMLElement>(selector);
+  if (!el) { el = make(); document.head.appendChild(el); }
+  return el;
+}
+function meta(attr: "name" | "property", key: string, content: string) {
+  tag(`meta[${attr}="${key}"]`, () => { const m = document.createElement("meta"); m.setAttribute(attr, key); return m; }).setAttribute("content", content);
 }
 
-function setMeta(attr: "name" | "property", key: string, content: string): void {
-  let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
-  if (!el) {
-    el = document.createElement("meta");
-    el.setAttribute(attr, key);
-    document.head.appendChild(el);
-  }
-  el.content = content;
-}
-
-/** Sets title, description, OG/Twitter tags and JSON-LD for the current page. */
-export function useSeo({ title, description = BRAND.description, path = "", image, jsonLd, noindex }: SeoOptions): void {
+export function useSeo({ title, description = BRAND.description, image, jsonLd, noindex }: Seo) {
   const ld = jsonLd ? JSON.stringify(jsonLd) : "";
   useEffect(() => {
-    const full = title.includes(BRAND.name) ? title : `${title} · ${BRAND.name}`;
+    const full = title.includes("Lumorama") ? title : `${title} — Lumorama`;
+    const url = SITE + (window.location.pathname.replace(/\/+$/, "") || "/");
+    const img = new URL(image || "/og.png", SITE).href;
     document.title = full;
-    const ogImage = image;
-    setMeta("name", "description", description);
-    setMeta("name", "robots", noindex ? "noindex,nofollow" : "index,follow");
-    setMeta("property", "og:title", full);
-    setMeta("property", "og:description", description);
-    setMeta("property", "og:type", "website");
-    if (ogImage) setMeta("property", "og:image", ogImage);
-    else document.head.querySelector('meta[property="og:image"]')?.remove();
-    setMeta("name", "twitter:card", ogImage ? "summary_large_image" : "summary");
-    document.head.querySelectorAll('script[data-seo="ld"]').forEach((n) => n.remove());
-    if (ld) {
-      const s = document.createElement("script");
-      s.type = "application/ld+json";
-      s.dataset.seo = "ld";
-      s.text = ld;
-      document.head.appendChild(s);
-    }
-    window.scrollTo({ top: 0 });
-  }, [title, description, path, image, ld, noindex]);
+    meta("name", "description", description);
+    meta("name", "robots", noindex ? "noindex" : "index, follow");
+    meta("property", "og:title", full);
+    meta("property", "og:description", description);
+    meta("property", "og:url", url);
+    meta("property", "og:image", img);
+    const link = tag('link[rel="canonical"]', () => { const l = document.createElement("link"); l.setAttribute("rel", "canonical"); return l; });
+    link.setAttribute("href", url);
+    let script: HTMLScriptElement | undefined;
+    if (ld) { script = document.createElement("script"); script.type = "application/ld+json"; script.textContent = ld; document.head.appendChild(script); }
+    return () => { link.remove(); script?.remove(); meta("name", "robots", "index, follow"); };
+  }, [title, description, image, ld, noindex]);
 }

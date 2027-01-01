@@ -23,7 +23,7 @@ export const mockBilling: BillingAdapter = {
   async createCheckoutSession(planId, interval) {
     await delay(500);
     save("subscription", { planId, interval, renewsAt: new Date(Date.now() + 86_400_000 * (interval === "year" ? 365 : 30)).toISOString(), cancelAtPeriodEnd: false });
-    return { url: "#/app/settings/billing", sessionId: makeId("cs"), completed: true };
+    return { url: "/app/settings/billing", sessionId: makeId("cs"), completed: true };
   },
   async listInvoices() {
     return load<Invoice[]>("invoices", () => [

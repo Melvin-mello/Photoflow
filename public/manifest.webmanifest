@@ -2,7 +2,7 @@
   "name": "Lumorama — Photo editor & social design studio",
   "short_name": "Lumorama",
   "description": "Edit, retouch, collage and resize photos for every platform.",
-  "start_url": "./#/app",
+  "start_url": "./app",
   "scope": "./",
   "display": "standalone",
   "background_color": "#efefef",

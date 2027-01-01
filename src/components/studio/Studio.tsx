@@ -8,7 +8,7 @@ import "./studio.css";
 
 const TONES = ["#ff4d9d", "#f5a800", "#a0e820", "#ff8a00", "#b7a4ff"];
 const tone = (i: number) => ({ "--tone": TONES[i % TONES.length] }) as CSSProperties;
-const pic = (id: string, side: "before" | "after") => `./ai/${id}-${side}.jpg`;
+const pic = (id: string, side: "before" | "after") => `/ai/${id}-${side}.jpg`;
 
 function Sweep({ id, name }: { id: string; name: string }) {
   const [pos, setPos] = useState(50);
