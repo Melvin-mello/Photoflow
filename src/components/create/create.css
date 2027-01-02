@@ -44,3 +44,10 @@ html.contrast .cwa h2{background:none;color:inherit}
 @keyframes cwa-stars{to{background-position:180px 160px}}
 @keyframes cwa-in{from{opacity:0;transform:translateY(24px)}}
 @media(prefers-reduced-motion:reduce){.cwa,.cwa *,.cwa::before{animation:none!important;transition:none!important}}
+
+/* master */
+.cwa-sec{margin-top:12px;border:2px solid var(--color-line,currentColor);border-radius:20px;padding:12px 14px;transition:box-shadow .3s}
+.cwa-sec[open]{box-shadow:0 14px 34px #5b3df533}
+.cwa-sec summary{cursor:pointer;font-size:17px;display:flex;justify-content:space-between;gap:8px}
+.cwa-sec summary span:not(:empty){min-width:24px;border-radius:99px;background:linear-gradient(135deg,#5b3df5,#ff4f8b);color:#fff;font-size:12px;line-height:24px;text-align:center}
+.cwa-dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
