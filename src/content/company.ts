@@ -1,5 +1,5 @@
 export interface LegalDoc { slug: string; title: string; updated: string; intro: string; sections: { h: string; p: string }[] }
-const updated = "01 January 2027";
+const updated = "02 January 2027";
 const MAIL = "mainamelvin18@gmail.com";
 const doc = (slug: string, title: string, intro: string, s: [string, string][]): LegalDoc => ({ slug, title, updated, intro, sections: s.map(([h, p]) => ({ h, p })) });
 export const LEGAL: LegalDoc[] = [
@@ -9,6 +9,8 @@ export const LEGAL: LegalDoc[] = [
     ["Why we use it", "To create and secure your account, save your work, send account emails and answer you. We rely on our agreement with you to provide the service, on your consent where you choose an optional feature, and on our legitimate interest in keeping the service secure. We do not sell your data, and we do not use advertising or analytics trackers."],
     ["Who processes it", "Supabase (accounts, database and file storage), Cloudflare (website hosting and network security), Google (sign-in, fonts and account email delivery) and picsum.photos (sample images). These services receive technical data such as your IP address."],
     ["Gemini", "AI Studio and the guide can hand over to Google Gemini. Your photo or question goes to Google only when you send it there, under Google's own terms and privacy policy."],
+    ["Arena", "The AI video page copies your prompt and links to Arena (arena.ai). It goes to Arena only when you paste and send it there, under Arena's own terms and privacy policy. Do not include private information."],
+    ["Prompt drafts", "Drafts and saved prompts from the AI image and video pages are kept in your browser on your device."],
     ["Tips through Paystack", "Tips are optional. You pay on Paystack's page, and Paystack handles your card or mobile money details. Lumorama does not see your full payment details. The owner can see transaction records such as amount, date and payer contact details in Paystack."],
     ["Transfers outside Kenya", "These providers may process data outside Kenya. By using the service you understand that your data may be transferred, subject to the safeguards the law requires."],
     ["How long we keep it", "We keep account data until you delete it or your account. You can delete your account in Settings, Account. Providers may keep backups or logs for a limited time, and payment records may be kept where the law requires."],
@@ -21,7 +23,7 @@ export const LEGAL: LegalDoc[] = [
     ["Your content", "You keep your rights in what you upload and create. You allow us to store and process it only to run the service for you. Only upload content you have the right to use."],
     ["Acceptable use", "Do not use Lumorama for anything unlawful, harmful, abusive or infringing, and do not try to break or overload it."],
     ["Free service and tips", "Lumorama is free. A tip is a voluntary one-time gift in KES or USD through Paystack. It buys no goods, features or priority. If you paid by mistake, email us and we will review a refund."],
-    ["Other services", "Gemini, Google sign-in and Paystack have their own terms. AI results can be wrong, so check them before you use them."],
+    ["Other services", "Gemini, Arena, Google sign-in and Paystack have their own terms. AI results can be wrong, so check them before you use them."],
     ["Availability and liability", "The service is provided as it is and may change or stop. Keep your own copy of important work. As far as the law allows, we are not liable for indirect loss or lost data. Nothing here limits rights you have under the Consumer Protection Act, 2012 or other law."],
     ["Law and contact", `These terms are governed by the laws of Kenya. Contact ${MAIL}.`],
   ]),
