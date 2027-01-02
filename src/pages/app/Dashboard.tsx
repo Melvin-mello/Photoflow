@@ -1,3 +1,4 @@
+import { VideoAiIcon, VideoStudio, openVideoStudio } from "@/components/create/VideoStudio";
 import { CreateIcon, CreateWithAI, openCreateWithAi } from "@/components/create/CreateWithAI";
 import { useEffect, useState } from "react";
 import { Guide } from "@/components/guide/Guide";
@@ -32,7 +33,7 @@ export default function Dashboard() {
   useEffect(() => { void hasShared().then((y) => { if (y) nav("/app/editor/new"); }); }, [nav]);
   if (!user) return null;
   const actions = [
-    { label: "Create with AI", icon: CreateIcon, run: openCreateWithAi }, { label: "Collage", icon: LayoutGrid, run: () => setModal("collage") },
+    { label: "Create with AI", icon: CreateIcon, run: openCreateWithAi }, { label: "AI video", icon: VideoAiIcon, run: openVideoStudio }, { label: "Collage", icon: LayoutGrid, run: () => setModal("collage") },
     { label: "Video", icon: Film, run: () => setModal("video") }, { label: "Edit a photo", icon: Upload, run: () => nav("/app/editor/new?import=1") },
   ];
   return (
@@ -41,6 +42,7 @@ export default function Dashboard() {
       <div className="grid grid-cols-2 gap-4 md:grid-cols-4">{actions.map((a) => <button key={a.label} type="button" onClick={a.run} className="group flex min-w-0 flex-col items-start gap-3 rounded-2xl border-[3px] border-line bg-surface p-4 text-left text-fg shadow-soft transition duration-[180ms] hover:bg-ref-green hover:text-ref-ink motion-safe:hover:translate-x-[2px] motion-safe:hover:translate-y-[2px] hover:shadow-[var(--ui-shadow-xs)] motion-safe:active:translate-x-[3px] motion-safe:active:translate-y-[4px] active:shadow-none sm:p-5"><span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border-2 border-ref-ink bg-ref-yellow text-ref-ink shadow-[var(--ui-shadow-xs)]"><a.icon className="h-5 w-5" aria-hidden /></span><span className="font-bold">{a.label}</span></button>)}</div>
 
       <Guide card />
+        <VideoStudio onEdit={() => setModal("video")} />
         <CreateWithAI onBlank={() => setModal("image")} />
       <section aria-labelledby="recent"><div className="mb-4 flex items-center justify-between"><h2 id="recent" className="font-display text-[clamp(20px,3vw,28px)] font-normal uppercase leading-[1.15] tracking-[-0.5px] [overflow-wrap:anywhere]">Recent projects</h2><Link className="text-sm font-extrabold text-brand-text underline decoration-ref-purple decoration-[3px] underline-offset-[5px] dark:decoration-ref-green contrast:decoration-current" to="/app/projects">View all</Link></div>
         {loading ? <div className="grid grid-cols-2 gap-4 md:grid-cols-4">{Array.from({ length: 4 }, (_, i) => <Skeleton key={i} className="aspect-square" />)}</div>
