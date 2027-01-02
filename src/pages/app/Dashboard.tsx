@@ -15,9 +15,7 @@ import { NewDesignModal } from "@/components/app/NewDesignModal";
 import { TemplateCard } from "@/components/marketing/TemplateCard";
 import { ButtonLink,Button } from "@/components/ui/button";
 import { Card,EmptyState,Progress,Skeleton } from "@/components/ui/misc";
-import { storageKey } from "@/config/brand";
 
-const TOUR_KEY = storageKey("tour");
 
 export default function Dashboard() {
   useSeo({ title: "Home", path: "app", noindex: true });
@@ -27,11 +25,17 @@ export default function Dashboard() {
   const { data: projects, loading } = useAsync(() => adapters.projects.list({ sort: "recent" }), []);
   const { data: tpl } = useAsync(() => adapters.templates.list({ search: (user?.onboarding.platforms[0] ?? "") + " " + (user?.onboarding.styles[0] ?? ""), limit: 6 }), [user?.id]);
   
-  const [done, setDone] = useState<string[]>(() => JSON.parse(localStorage.getItem(TOUR_KEY) ?? '["account"]') as string[]);
-  const steps = [["account", "Create your account"], ["design", "Open a design in the editor"], ["export", "Export your first image"], ["brand", "Set up your brand kit"]] as const;
-  const mark = (k: string) => setDone((d) => { const n = Array.from(new Set([...d, k])); localStorage.setItem(TOUR_KEY, JSON.stringify(n)); return n; });
+  const [brandSeen] = useState(() => localStorage.getItem("lumora.brand-visited") === "1");
+  const [exported] = useState(() => localStorage.getItem("lumora.exported") === "1");
   useEffect(() => { void hasShared().then((y) => { if (y) nav("/app/editor/new"); }); }, [nav]);
   if (!user) return null;
+  const startSteps = [
+    { label: "Create your account", done: true, go: () => nav("/app/profile") },
+    { label: "Open a design in the editor", done: !!projects?.length, go: () => nav("/app/editor/new?import=1") },
+    { label: "Export your first image or video", done: exported, go: () => nav(projects?.[0] ? `/app/editor/${projects[0].id}` : "/app/editor/new?import=1") },
+    { label: "Set up your brand kit", done: brandSeen, go: () => { localStorage.setItem("lumora.brand-visited", "1"); nav("/app/brand-kit"); } },
+  ];
+  const completed = startSteps.filter((s) => s.done).length;
   const actions = [
     { label: "Create with AI", icon: CreateIcon, run: openCreateWithAi }, { label: "AI video", icon: VideoAiIcon, run: openVideoStudio }, { label: "Collage", icon: LayoutGrid, run: () => setModal("collage") },
     { label: "Video", icon: Film, run: () => setModal("video") }, { label: "Edit a photo", icon: Upload, run: () => nav("/app/editor/new?import=1") },
@@ -51,8 +55,8 @@ export default function Dashboard() {
       </section>
 
       <div className="grid gap-6">
-        <Card className="p-6"><h2 className="font-sans text-lg font-extrabold leading-tight tracking-normal">Getting started</h2><p className="mb-3 text-sm text-muted">{done.length} of {steps.length} complete</p><Progress value={(done.length / steps.length) * 100} label="Checklist progress" />
-          <ul className="mt-4 space-y-2">{steps.map(([k, l]) => <li key={k}><button type="button" onClick={() => mark(k)} className="flex w-full items-center gap-2 text-left text-sm">{done.includes(k) ? <CheckCircle2 className="h-5 w-5 text-success" aria-hidden /> : <Circle className="h-5 w-5 text-muted" aria-hidden />}<span className={done.includes(k) ? "text-muted line-through" : ""}>{l}</span></button></li>)}</ul></Card>
+        <Card className="p-6"><h2 className="font-sans text-lg font-extrabold leading-tight tracking-normal">Getting started</h2><p className="mb-3 text-sm text-muted">{completed === startSteps.length ? "All done. Nice work!" : `${completed} of ${startSteps.length} complete. Tap a step to do it.`}</p><Progress value={(completed / startSteps.length) * 100} label="Checklist progress" />
+          <ul className="mt-4 space-y-2">{startSteps.map((s) => <li key={s.label}><button type="button" onClick={s.go} className="flex w-full items-center gap-2 rounded-xl border-2 border-line p-3 text-left text-sm">{s.done ? <CheckCircle2 className="h-5 w-5 text-success" aria-hidden /> : <Circle className="h-5 w-5 text-muted" aria-hidden />}<span className={s.done ? "text-muted line-through" : "font-bold"}>{s.label}</span><span className="ml-auto" aria-hidden>→</span></button></li>)}</ul></Card>
       </div>
 
       <section aria-labelledby="foryou"><div className="mb-4 flex items-center justify-between"><h2 id="foryou" className="font-display text-[clamp(20px,3vw,28px)] font-normal uppercase leading-[1.15] tracking-[-0.5px] [overflow-wrap:anywhere]">Templates for you</h2><Link className="text-sm font-extrabold text-brand-text underline decoration-ref-purple decoration-[3px] underline-offset-[5px] dark:decoration-ref-green contrast:decoration-current" to="/templates">Browse all</Link></div>

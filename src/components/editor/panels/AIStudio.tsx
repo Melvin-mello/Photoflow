@@ -10,6 +10,7 @@ import { AI_TOOLS, aiPrompt, type AiTool } from "@/lib/editor/aiStudioTools";
 import { importFiles } from "@/components/editor/ImportDialog";
 import { useToast } from "@/components/ui/overlay";
 import "./aiStudio.css";
+import { PromptMaster } from "./PromptMaster";
 
 /* Tool ids that have public/ai/<id>-before.jpg and <id>-after.jpg */
 const EXAMPLES = new Set<string>(["remove-bg", "erase", "edit-area", "enhance", "new-bg", "restore", "colorize", "retouch", "relight", "expand", "art"]);
@@ -97,7 +98,9 @@ export function AIStudio({ tool }: { tool: AiTool }) {
   const ready = !!image && !image.locked;
   const src = image?.src;
   const file = prepared && prepared.src === src ? prepared.file : null;
-  const message = aiPrompt(tool, detail);
+  const [master, setMaster] = useState("");
+  const base = aiPrompt(tool, detail);
+  const message = base ? master || base : "";
   const canSend = ready && !!file && !!message;
 
   useEffect(() => { useEditor.getState().set({ sheetOpen: true }); }, []);
@@ -206,7 +209,7 @@ export function AIStudio({ tool }: { tool: AiTool }) {
           {tool.ask && (
             <label>
               {tool.ask}
-              <textarea rows={2} maxLength={300} value={detail} placeholder={tool.hint}
+              <textarea rows={3} maxLength={600} value={detail} placeholder={tool.hint}
                 onChange={e => setDetail(e.target.value)} onKeyDown={e => e.stopPropagation()} />
             </label>
           )}
@@ -215,6 +218,7 @@ export function AIStudio({ tool }: { tool: AiTool }) {
               {tool.chips.map(c => <button type="button" key={c} aria-pressed={detail === c} onClick={() => setDetail(c)}>{c}</button>)}
             </div>
           )}
+          <PromptMaster key={tool.id} toolId={tool.id} base={base} onChange={setMaster} />
           {typeof navigator.share === "function" && (
             <button type="button" className="lai-btn lai-pink" disabled={!canSend} onClick={share}>
               Send to Gemini <ArrowUpRight size={16} aria-hidden />

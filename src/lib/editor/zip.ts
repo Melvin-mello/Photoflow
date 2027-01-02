@@ -58,6 +58,7 @@ export async function createZip(files: { name: string; blob: Blob }[]): Promise<
 }
 
 export function downloadBlob(blob: Blob, filename: string): void {
+  if (!filename.startsWith("lumorama-photo") && /\.(png|jpe?g|webp|pdf|svg|zip|mp4|webm|gif)$/i.test(filename)) { try { localStorage.setItem("lumora.exported", "1"); } catch { /* storage unavailable */ } }
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;

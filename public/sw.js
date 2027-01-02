@@ -1,5 +1,5 @@
 /* Minimal offline-first service worker: caches the app shell and same-origin GETs. */
-const CACHE = "lumora-v9";
+const CACHE = "lumora-v10";
 const SHARE = "lumorama-share";
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(["./", "./index.html", "./manifest.webmanifest", "./icon.svg"])).then(() => self.skipWaiting()));

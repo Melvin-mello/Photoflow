@@ -27,6 +27,7 @@ import { Download, Music, Pause, Play, Plus, Scissors, Trash2, Type } from "luci
 import { FILTERS, getFilter } from "@/lib/editor/filterDefs";
 import type { FilterDef, VideoClip, VideoState, VideoText } from "@/lib/editor/types";
 import { downloadBlob } from "@/lib/editor/zip";
+import { finalizeVideo } from "@/lib/editor/finalizeVideo";
 import { Button } from "@/components/ui/button";
 import { Input, MiniSelect, Slider } from "@/components/ui/form";
 import { useToast } from "@/components/ui/overlay";
@@ -556,13 +557,16 @@ export function VideoMode() {
       }
 
       const supportedType = [
-        "video/webm;codecs=vp9,opus",
-        "video/webm;codecs=vp8,opus",
-        "video/webm",
-      ].find(type => MediaRecorder.isTypeSupported(type));
+          "video/mp4;codecs=avc1.64002A,mp4a.40.2",
+          "video/mp4;codecs=avc1.42E01F,mp4a.40.2",
+          "video/mp4;codecs=avc1,mp4a.40.2",
+          "video/webm;codecs=vp8,opus",
+          "video/webm;codecs=vp9,opus",
+          "video/webm",
+        ].find(type => MediaRecorder.isTypeSupported(type));
 
       if (!supportedType) {
-        throw new Error("WebM recording is unavailable in this browser.");
+        throw new Error("Video recording is unavailable in this browser.");
       }
 
       const ratio = v.crop === "original"
@@ -574,8 +578,8 @@ export function VideoMode() {
 
       const c = document.createElement("canvas");
 
-      c.width = W;
-      c.height = H;
+      c.width = W - (W % 2);
+      c.height = H - (H % 2);
 
       const g = c.getContext("2d");
 
@@ -1005,9 +1009,11 @@ export function VideoMode() {
         throw new Error("The recording produced an empty video.");
       }
 
-      downloadBlob(blob, "lumorama-video.webm");
+      const finished = await guardedExport(finalizeVideo(blob), signal, 120000, "Video packaging");
+        checkExport(signal);
+        downloadBlob(finished.blob, `lumorama-video.${finished.ext}`);
 
-      toast("Your Lumorama video is ready (WebM).");
+      toast(finished.indexed ? `Your video is ready (${finished.ext.toUpperCase()}).` : "Video saved, but skipping may not work in some players.");
     } catch (error) {
       if (exportController.current === controller) {
         const reason = signal.aborted ? signal.reason : error;
@@ -1370,7 +1376,7 @@ export function VideoMode() {
                 {outputDimensions.width} × {outputDimensions.height}
               </div>
               <div className="mt-2 text-[11px] font-bold">
-                WebM · {outputFps} FPS target
+                MP4 where supported · {outputFps} FPS
               </div>
             </div>
 
@@ -1442,7 +1448,7 @@ export function VideoMode() {
           </div>
         </Section>
         <Button className="mt-2 w-full" loading={exporting} disabled={exporting || v.clips.length === 0} icon={<Download className="h-4 w-4" />} onClick={() => void exportVideo()}>{exporting ? "Rendering in real time…" : "Export video"}</Button>
-        <p className="mt-2 text-[11px] text-muted">WebM export · Keep this tab open while your video renders.</p>
+        <p className="mt-2 text-[11px] text-muted">MP4 where your browser supports it · Keep this tab open while your video renders.</p>
       </aside>
     </div>
   );
