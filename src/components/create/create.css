@@ -69,3 +69,15 @@ html.contrast .cwa h2{background:none;color:inherit}
 @keyframes cwa-tilt{from{transform:translateY(-9%)}to{transform:translateY(9%)}}
 @keyframes cwa-orbit{from{transform:rotate(-9deg) scale(1.1)}to{transform:rotate(9deg) scale(1.1)}}
 @keyframes cwa-shake{25%{transform:translate(1%,-1%)}75%{transform:translate(-1%,1%)}}
+
+/* guided director */
+.cwa-track{margin:8px 0 0;background:#8883}
+.cwa-ask{animation:cwa-in .45s ease both}
+.cwa-q{font-size:clamp(24px,5vw,34px);line-height:1.12;margin:18px 0 6px}
+.cwa-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:14px}
+.cwa-card{border:2px solid var(--color-line,currentColor);border-radius:18px;padding:10px;font-weight:700;font-size:13px;transition:transform .2s,box-shadow .2s}
+.cwa-card i{display:block;height:56px;border-radius:12px;margin-bottom:8px}
+.cwa-card[aria-pressed="true"]{border-color:#ff4f8b;box-shadow:0 0 0 3px #5b3df5,0 12px 28px #ff4f8b66;transform:translateY(-3px)}
+.cwa-review{display:flex;width:100%;gap:12px;text-align:left;padding:9px 0;border-bottom:1px solid #8884;font-size:13px}
+.cwa-review b{flex:0 0 84px;text-transform:capitalize}
+.cwa-review span{min-width:0;overflow-wrap:anywhere;opacity:.8}

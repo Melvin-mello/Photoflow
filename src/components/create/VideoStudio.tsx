@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { ArrowUpRight, Clapperboard, Copy, Plus, Save, Shuffle, Sparkles, Trash2, X } from "lucide-react";
 import "./create.css";
+import { VideoGuide } from "./VideoGuide";
 
 export const VideoAiIcon = Clapperboard;
 const OPEN_EVENT = "lr-video-ai";
@@ -10,14 +11,14 @@ export function openVideoStudio() {
 
 type Shot = { action: string; size: string; move: string };
 type Form = {
-  subject: string; look: string; setting: string; style: string; light: string; colour: string; lens: string;
+  vision: string; purpose: string; extras: string; feeling: string; onscreen: string; must: string; subject: string; look: string; setting: string; style: string; light: string; colour: string; lens: string;
   pace: string; length: string; ratio: string; sound: string; dialogue: string; avoid: string; shots: Shot[];
 };
 type Key = Exclude<keyof Form, "shots">;
 
 const SHOT: Shot = { action: "", size: "Medium shot", move: "Slow push in" };
 const AVOID = "flicker, warped faces, distorted hands, morphing objects, watermark, sudden jumps";
-const EMPTY: Form = { subject: "", look: "", setting: "", style: "", light: "", colour: "", lens: "", pace: "", length: "8 seconds", ratio: "Landscape 16:9", sound: "", dialogue: "", avoid: AVOID, shots: [SHOT] };
+const EMPTY: Form = { vision: "", purpose: "", extras: "", feeling: "", onscreen: "", must: "", subject: "", look: "", setting: "", style: "", light: "", colour: "", lens: "", pace: "", length: "8 seconds", ratio: "Landscape 16:9", sound: "", dialogue: "", avoid: AVOID, shots: [SHOT] };
 
 const SIZES = ["Extreme wide shot", "Wide shot", "Medium shot", "Close-up", "Extreme close-up", "Over the shoulder", "Top-down"];
 const MOVES = ["Locked-off still camera", "Slow push in", "Pull back reveal", "Pan left to right", "Tilt up", "Orbit around the subject", "Tracking follow", "Drone rise", "Handheld"];
@@ -31,7 +32,8 @@ const OPTIONS: Partial<Record<Key, string[]>> = {
   ratio: ["Landscape 16:9", "Vertical 9:16", "Square 1:1"],
 };
 const LABELS: Record<Key, string> = {
-  subject: "Who or what is the star? (required)", look: "Exact appearance (kept the same in every shot)", setting: "Place, time and weather",
+  vision: "Your vision in your own words", purpose: "Purpose", extras: "Other people and objects", feeling: "Feeling", onscreen: "Words on screen", must: "Must be exactly right",
+  subject: "Who or what is the star?", look: "Exact appearance (kept the same in every shot)", setting: "Place, time and weather",
   style: "Visual style", light: "Lighting", colour: "Colour grade", lens: "Lens", pace: "Pacing", length: "Length", ratio: "Frame",
   sound: "Music and sound effects", dialogue: "Spoken words (exact)", avoid: "Avoid",
 };
@@ -39,7 +41,7 @@ const HINTS: Partial<Record<Key, string>> = {
   subject: "A young Maasai athlete", look: "red shuka, beaded bracelet, short hair", setting: "Open savannah at sunrise, light mist",
   sound: "deep drums, wind, footsteps", dialogue: "Every morning starts with one step.",
 };
-const ORDER: Key[] = ["subject", "look", "setting", "style", "light", "colour", "lens", "pace", "length", "ratio", "sound", "dialogue", "avoid"];
+const ORDER: Key[] = ["vision", "purpose", "extras", "feeling", "onscreen", "must", "subject", "look", "setting", "style", "light", "colour", "lens", "pace", "length", "ratio", "sound", "dialogue", "avoid"];
 
 const PRESETS: Record<string, Partial<Form>> = {
   "Movie trailer": { style: "Cinematic film", light: "Moody low-key", colour: "Teal and orange", lens: "35mm", pace: "Slow motion", ratio: "Landscape 16:9" },
@@ -78,21 +80,30 @@ const stamp = (n: number) => `${Math.round(n * 10) / 10}s`;
 
 export function buildVideoPrompt(f: Form): string {
   const secs = parseInt(f.length, 10) || 8;
-  const each = secs / f.shots.length;
-  const out = [`Generate a ${secs}-second video, ${f.ratio}.`, "", `SUBJECT: ${strip(f.subject)}.`];
+  const used = f.shots.filter((s) => s.action.trim());
+  const shots = used.length ? used : f.shots.slice(0, 1);
+  const each = secs / shots.length;
+  const out = [`Generate a ${secs}-second video, ${f.ratio}.`, ""];
   const add = (label: string, v: string) => { if (strip(v)) out.push(`${label}: ${strip(v)}.`); };
+  add("THE VISION", f.vision);
+  add("PURPOSE", f.purpose);
+  add("SUBJECT", f.subject);
   add("APPEARANCE", f.look);
+  add("OTHER PEOPLE AND OBJECTS", f.extras);
   add("SETTING", f.setting);
+  add("FEELING", f.feeling);
   const look = [f.style, f.light && `${f.light} lighting`, f.colour && `${f.colour} colour grade`, f.lens && `${f.lens} lens`, f.pace].filter(Boolean).join(", ");
   add("LOOK", look);
-  out.push("", f.shots.length > 1 ? "SHOT LIST:" : "SHOT:");
-  f.shots.forEach((s, i) => {
+  out.push("", shots.length > 1 ? "SHOT LIST:" : "SHOT:");
+  shots.forEach((s, i) => {
     const what = strip(s.action) || "the subject moves naturally";
     out.push(`${stamp(i * each)} to ${stamp((i + 1) * each)}: ${s.size}. ${what}. Camera: ${s.move}.`);
   });
   out.push("");
   add("AUDIO", f.sound);
   if (f.dialogue.trim()) out.push(`SPOKEN WORDS, exactly: "${f.dialogue.trim()}"`);
+  if (f.onscreen.trim()) out.push(`ON-SCREEN TEXT, exactly: "${f.onscreen.trim()}"`);
+  add("MUST BE EXACTLY RIGHT", f.must);
   out.push("QUALITY: smooth natural motion, realistic physics, stable details, and the same subject identity, clothing and setting from first frame to last.");
   add("AVOID", f.avoid);
   return out.join("\n");
@@ -106,6 +117,8 @@ export function VideoStudio({ onEdit }: { onEdit: () => void }) {
   const [note, setNote] = useState("");
   const [step, setStep] = useState(0);
   const [active, setActive] = useState(0);
+  const [guided, setGuided] = useState(true);
+  const [at, setAt] = useState(0);
 
   useEffect(() => {
     const show = () => {
@@ -123,9 +136,9 @@ export function VideoStudio({ onEdit }: { onEdit: () => void }) {
   }, []);
 
   const prompt = custom ?? buildVideoPrompt(form);
-  const ready = (custom ?? form.subject).trim().length >= 5;
+  const ready = (custom ?? (form.subject || form.vision)).trim().length >= 5;
   const filled = ORDER.filter((k) => k !== "avoid" && form[k].trim()).length + form.shots.filter((s) => s.action.trim()).length;
-  const score = Math.min(100, Math.round((filled / 14) * 100));
+  const score = Math.min(100, Math.round((filled / 20) * 100));
   const missing = ORDER.filter((k) => !form[k].trim()).slice(0, 3).map((k) => LABELS[k].split(" (")[0].toLowerCase());
   const now = active % form.shots.length;
   const shot = form.shots[now];
@@ -193,8 +206,11 @@ export function VideoStudio({ onEdit }: { onEdit: () => void }) {
           </div>
 
           <div className="cwa-panel" key={step}>
-            {step === 0 ? (
+            {step === 0 && guided ? (
+              <VideoGuide form={form} apply={(v) => apply(v as Partial<Form>)} options={OPTIONS} sizes={SIZES} moves={MOVES} at={at} setAt={setAt} prompt={prompt} onDone={() => { setNote(""); setStep(1); }} onPro={() => setGuided(false)} />
+            ) : step === 0 ? (
               <div>
+                <button type="button" className="cwa-btn mb-3" onClick={() => setGuided(true)}>Guide me step by step</button>
                 <div className="flex flex-wrap gap-2">
                   <button type="button" className="cwa-btn cwa-go" onClick={() => apply({ ...EMPTY, ...pick(IDEAS) })}><Sparkles size={16} /> Surprise me</button>
                   <button type="button" className="cwa-btn" onClick={shuffle}><Shuffle size={16} /> Shuffle the look</button>
@@ -205,7 +221,7 @@ export function VideoStudio({ onEdit }: { onEdit: () => void }) {
                   {Object.entries(PRESETS).map(([n, v]) => <button key={n} type="button" className="cwa-chip" onClick={() => apply(v)}>{n}</button>)}
                 </div>
 
-                {section("1 · Star and scene", ["subject", "look", "setting"], true)}
+                {section("1 · Star and scene", ["vision", "purpose", "subject", "look", "extras", "setting", "feeling"], true)}
                 <details className="cwa-sec" open>
                   <summary className="font-display">2 · Storyboard<span>{form.shots.length}</span></summary>
                   {form.shots.map((s, i) => (
@@ -222,8 +238,8 @@ export function VideoStudio({ onEdit }: { onEdit: () => void }) {
                   {form.shots.length < 4 && <button type="button" className="cwa-btn mt-4" onClick={() => apply({ shots: [...form.shots, SHOT] })}><Plus size={16} /> Add shot</button>}
                 </details>
                 {section("3 · Cinematography", ["style", "light", "colour", "lens", "pace"])}
-                {section("4 · Sound and words", ["sound", "dialogue"])}
-                {section("5 · Output", ["length", "ratio", "avoid"])}
+                {section("4 · Sound and words", ["sound", "dialogue", "onscreen"])}
+                {section("5 · Output", ["length", "ratio", "must", "avoid"])}
 
                 <div className="mt-5">
                   {missing.length > 0 && <p className="text-xs font-semibold">Make it stronger, add: {missing.join(", ")}.</p>}
@@ -232,7 +248,7 @@ export function VideoStudio({ onEdit }: { onEdit: () => void }) {
                   </label>
                   <div className="mt-3 flex flex-wrap gap-2">
                     <button type="button" className="cwa-btn" onClick={() => void copy()}><Copy size={16} /> Copy</button>
-                    <button type="button" className="cwa-btn" disabled={!form.subject.trim()} onClick={save}><Save size={16} /> Save</button>
+                    <button type="button" className="cwa-btn" disabled={!(form.subject || form.vision).trim()} onClick={save}><Save size={16} /> Save</button>
                   </div>
                   {note && <p role="status" className="mt-2 text-xs">{note}</p>}
                 </div>
@@ -240,7 +256,7 @@ export function VideoStudio({ onEdit }: { onEdit: () => void }) {
                   <details className="cwa-sec"><summary className="font-display">Saved prompts<span>{saved.length}</span></summary>
                     <ul>{saved.map((x, i) => (
                       <li key={i} className="mt-2 flex items-center gap-2">
-                        <button type="button" className="cwa-chip min-w-0 flex-1 truncate text-left" onClick={() => apply(x)}>{x.subject}</button>
+                        <button type="button" className="cwa-chip min-w-0 flex-1 truncate text-left" onClick={() => apply(x)}>{x.subject || x.vision}</button>
                         <button type="button" aria-label="Delete saved prompt" className="p-2" onClick={() => remove(i)}><Trash2 size={16} /></button>
                       </li>
                     ))}</ul>
