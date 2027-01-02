@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { ArrowUpRight, Copy, Sparkles, Upload, X } from "lucide-react";
 
+import "./create.css";
+
 export const CreateIcon = Sparkles;
 const OPEN_EVENT = "lr-create-ai";
 export function openCreateWithAi() {
@@ -41,10 +43,9 @@ export function buildPrompt(f: Form): string {
   return lines.join("\n");
 }
 
-const GRAD: CSSProperties = { background: "linear-gradient(135deg,#5b3df5,#ff4f8b)", color: "#fff", borderColor: "transparent" };
-const INPUT = "mt-1 w-full rounded-xl border-2 border-line bg-transparent px-3 py-2 text-sm";
-const BTN_PRIMARY = "inline-flex items-center gap-2 rounded-xl border-2 px-4 py-2 font-semibold disabled:opacity-50";
-const BTN_GHOST = "inline-flex items-center gap-2 rounded-xl border-2 border-line px-4 py-2 font-semibold";
+const INPUT = "cwa-input";
+const BTN_PRIMARY = "cwa-btn cwa-go";
+const BTN_GHOST = "cwa-btn";
 
 function TextField({ id, label, value, onChange, placeholder, rows, max = 300 }: { id: string; label: string; value: string; onChange: (v: string) => void; placeholder?: string; rows?: number; max?: number }) {
   return (
@@ -66,10 +67,45 @@ function Chips({ label, options, value, onPick }: { label: string; options: stri
       <div className="mt-2 flex flex-wrap gap-2">
         {options.map((o) => (
           <button key={o} type="button" aria-pressed={value === o} onClick={() => onPick(value === o ? "" : o)}
-            className="rounded-full border-2 border-line px-3 py-1 text-sm" style={value === o ? GRAD : undefined}>{o}</button>
+            className="cwa-chip">{o}</button>
         ))}
       </div>
     </fieldset>
+  );
+}
+
+const LOOK: Record<string, [string, string]> = {
+  "Golden hour": ["#ffb347", "#ff4f8b"], "Soft studio": ["#c9d6ff", "#8f7bff"], "Neon": ["#00f5d4", "#f72585"],
+  "Moody low-key": ["#1b1440", "#5b2a86"], "Bright daylight": ["#6ec6ff", "#ffe66d"], "Candlelight": ["#ff9e2c", "#5a1e0c"],
+  "Overcast": ["#9aa7b8", "#4b5870"], "Dramatic spotlight": ["#fff1c1", "#14102b"],
+};
+const IDEAS: Partial<Form>[] = [
+  { subject: "A red vintage bicycle leaning on a blue door, with a basket of flowers", setting: "A quiet coastal street", style: "Cinematic", light: "Golden hour", mood: "nostalgic", frame: "Eye level", ratio: "Portrait 4:5" },
+  { subject: "A giraffe wearing headphones, dancing on a rooftop", setting: "Nairobi skyline at night", style: "3D render", light: "Neon", mood: "joyful", frame: "Low angle", ratio: "Square 1:1" },
+  { subject: "A tiny wooden house floating on a cloud with a glowing window", setting: "A starry evening sky", style: "Watercolour", light: "Candlelight", mood: "dreamy", frame: "Wide landscape", ratio: "Landscape 16:9" },
+  { subject: "An astronaut planting a glowing tree", setting: "A silver desert on a distant moon", style: "Oil painting", light: "Dramatic spotlight", mood: "hopeful", frame: "Full body", ratio: "Story 9:16" },
+];
+
+function Stage({ form, filled }: { form: Form; filled: number }) {
+  const [a, b] = LOOK[form.light] ?? ["#5b3df5", "#ff4f8b"];
+  const ratio = form.ratio.split(" ").pop()?.replace(":", " / ");
+  const vars = { "--a": a, "--b": b, aspectRatio: form.ratio ? ratio : "4 / 5" } as CSSProperties;
+  return (
+    <div className="cwa-stage">
+      <div className="cwa-stars" aria-hidden />
+      <div className="cwa-float">
+        <div className="cwa-frame" data-style={form.style} style={vars}>
+          <div className="cwa-art" aria-hidden><i /><i /><i /></div>
+          <p className="cwa-words font-display">{form.subject.trim() || "Imagine anything"}</p>
+          {form.text.trim() && <p className="cwa-sign">{form.text}</p>}
+        </div>
+      </div>
+      <p className="cwa-tags">{[form.style, form.light, form.frame, form.mood].filter(Boolean).join(" · ") || "Your choices paint this canvas"}</p>
+      <div className="cwa-meter" role="meter" aria-label="Scene richness" aria-valuenow={filled} aria-valuemin={0} aria-valuemax={10}>
+        <span style={{ width: `${filled * 10}%` }} />
+      </div>
+      <p className="cwa-note">Scene richness {filled}/10 · mood preview, not the generated image</p>
+    </div>
   );
 }
 
@@ -140,8 +176,8 @@ export function CreateWithAI({ onBlank }: { onBlank: () => void }) {
 
   return (
     <dialog ref={dialog} aria-labelledby="cwa-title"
-      className="w-[min(680px,calc(100vw-24px))] max-h-[90vh] overflow-hidden rounded-3xl border-[3px] border-line bg-surface p-0 backdrop:bg-black/50">
-      <div className="max-h-[90vh] overflow-y-auto p-6">
+      className="cwa bg-surface">
+      <div className="cwa-scroll">
         <div className="flex items-start justify-between gap-4">
           <div>
             <p className="text-xs font-bold uppercase tracking-widest opacity-70">Step {step + 1} of 3</p>
@@ -149,9 +185,13 @@ export function CreateWithAI({ onBlank }: { onBlank: () => void }) {
           </div>
           <button type="button" aria-label="Close" onClick={close} className="rounded-full border-2 border-line p-2"><X size={18} /></button>
         </div>
+        <div className="cwa-body">
+        <Stage form={form} filled={filled} />
+        <div className="cwa-panel" key={step}>
 
         {step === 0 && (
           <div>
+            {!form.subject && <button type="button" className="cwa-btn cwa-go" onClick={() => setForm({ ...EMPTY, ...IDEAS[Math.floor(Math.random() * IDEAS.length)] })}><Sparkles size={16} /> Surprise me</button>}
             <TextField id="cwa-subject" label="What is in the picture? (required)" rows={2} max={400} value={form.subject}
               placeholder="A red vintage bicycle leaning on a blue door, with a basket of flowers" onChange={(v) => set("subject", v)} />
             <p className="mt-1 text-xs opacity-70">Say who or what, doing what, and how many. At least 8 characters.</p>
@@ -177,7 +217,7 @@ export function CreateWithAI({ onBlank }: { onBlank: () => void }) {
 
             <div className="mt-5 flex flex-wrap justify-between gap-3">
               <button type="button" onClick={() => { close(); onBlank(); }} className={BTN_GHOST}>Start blank instead</button>
-              <button type="button" disabled={!ready} onClick={() => setStep(1)} className={BTN_PRIMARY} style={GRAD}>Next</button>
+              <button type="button" disabled={!ready} onClick={() => setStep(1)} className={BTN_PRIMARY}>Next</button>
             </div>
           </div>
         )}
@@ -189,7 +229,7 @@ export function CreateWithAI({ onBlank }: { onBlank: () => void }) {
             {copied && <p className="text-xs opacity-70">Prompt copied.</p>}
             <div className="flex flex-wrap gap-3">
               <button type="button" onClick={() => void copy()} className={BTN_GHOST}><Copy size={16} /> Copy prompt</button>
-              <a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer" onClick={goGemini} className={BTN_PRIMARY} style={GRAD}>
+              <a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer" onClick={goGemini} className={BTN_PRIMARY}>
                 Open Gemini <ArrowUpRight size={16} />
               </a>
             </div>
@@ -209,12 +249,13 @@ export function CreateWithAI({ onBlank }: { onBlank: () => void }) {
             {error && <p role="alert" className="rounded-xl bg-red-500/10 p-3 text-red-600">{error}</p>}
             <div className="flex flex-wrap justify-between gap-3 pt-2">
               <button type="button" onClick={() => setStep(1)} className={BTN_GHOST}>Back to Gemini</button>
-              <button type="button" disabled={!picked.length || busy} onClick={() => void bringBack()} className={BTN_PRIMARY} style={GRAD}>
+              <button type="button" disabled={!picked.length || busy} onClick={() => void bringBack()} className={BTN_PRIMARY}>
                 {busy ? "Opening…" : "Open in editor"}
               </button>
             </div>
           </div>
         )}
+        </div></div>
       </div>
     </dialog>
   );
